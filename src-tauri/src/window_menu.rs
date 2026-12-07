@@ -28,6 +28,10 @@ fn create_file_menu(app: &mut App) -> Submenu<Wry> {
         .accelerator("CmdOrCtrl+Shift+S")
         .build(app)
         .unwrap();
+    let file_export_qcadesigner = MenuItemBuilder::new("Export to QCADesigner (.qca)")
+        .id("exportQCADesigner")
+        .build(app)
+        .unwrap();
     let file_export_figure = MenuItemBuilder::new("Export figure")
         .id("exportFigure")
         .accelerator("CmdOrCtrl+E")
@@ -48,6 +52,7 @@ fn create_file_menu(app: &mut App) -> Submenu<Wry> {
             &PredefinedMenuItem::separator(app).unwrap(),
             &file_save_file,
             &file_save_file_as,
+            &file_export_qcadesigner,
             &file_export_figure,
             &PredefinedMenuItem::separator(app).unwrap(),
             &settings,

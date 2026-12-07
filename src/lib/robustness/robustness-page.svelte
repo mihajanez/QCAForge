@@ -31,11 +31,17 @@
 	} from "$lib/globals";
 	import { lastDirectoryManager } from "$lib/last-directory";
 	import {
-		loadDesignFromFile,
+		DESIGN_OPEN_FILTERS,
+		readDesignFile,
 		serializeQCADesignFile,
 		type QCADesign,
 		type QCADesignFile,
 	} from "$lib/qca-design";
+	import {
+		getLogicModalityInfo,
+		minPolarizationCount,
+		resolveModality,
+	} from "$lib/logic-modality";
 	import {
 		loadSimulationModels,
 		type SimulationModel,
@@ -90,6 +96,7 @@
 		summarizeRun,
 		TRUTH_ANALYSIS_CSV,
 		validateColumns,
+		supportsModality,
 		type AxisInfo,
 		type ExpectedBehavior,
 		type RobustnessConfig,
@@ -164,10 +171,16 @@
 					? await basename(filename)
 					: "New design (unsaved)";
 			} else if (sourceFile) {
-				const file = await loadDesignFromFile(sourceFile);
+				const { designFile: file } = await readDesignFile(sourceFile);
 				const settings = file.design.simulation_settings;
 				settings.use_custom_input_sequence ??= false;
 				settings.custom_input_sequence ??= [];
+				// Same modality the Design view would show for this file.
+				settings.logic_modality = resolveModality(
+					settings.logic_modality,
+					minPolarizationCount(file.design.layers, file.design.cell_architectures),
+					settings.custom_input_sequence,
+				);
 				snapshot = file;
 				snapshotName = await basename(sourceFile);
 			}
@@ -181,7 +194,7 @@
 		const dir = await lastDirectoryManager.getDirectory("design");
 		const filename = await open({
 			title: "Analyze design",
-			filters: [{ name: "Design", extensions: ["qcd"] }],
+			filters: DESIGN_OPEN_FILTERS,
 			defaultPath: dir,
 		});
 		if (!filename) return;
@@ -210,6 +223,25 @@
 	});
 	let useYAxis = $state(true);
 	let expectedBehavior: ExpectedBehavior = $state("reference");
+
+	// The analysed design's logic modality decides which comparisons apply.
+	const snapshotModality = $derived(
+		snapshot
+			? resolveModality(
+					snapshot.design.simulation_settings.logic_modality,
+					minPolarizationCount(
+						snapshot.design.layers,
+						snapshot.design.cell_architectures,
+					),
+					snapshot.design.simulation_settings.custom_input_sequence ?? [],
+				)
+			: undefined,
+	);
+	const behaviorOptions = $derived(
+		EXPECTED_BEHAVIORS.filter(
+			(b) => !snapshotModality || supportsModality(b.id, snapshotModality),
+		),
+	);
 	let cellDelays: Record<string, number> = $state({});
 	let thresholds = $state({ ...DEFAULT_THRESHOLDS });
 	let keepFiles = $state(false);
@@ -268,6 +300,10 @@
 			errors.push("Choose two different parameters.");
 		const columnError = validateColumns(expectedBehavior, columns);
 		if (columnError) errors.push(columnError);
+		if (snapshotModality && !supportsModality(expectedBehavior, snapshotModality))
+			errors.push(
+				`This comparison is defined for ternary logic; the design uses ${getLogicModalityInfo(snapshotModality).name.toLowerCase()} logic.`,
+			);
 		return errors;
 	});
 
@@ -383,6 +419,7 @@
 			x: describeAxis(xAxis.parameter, xs),
 			y: ys ? describeAxis(yAxis.parameter, ys) : null,
 			expected_behavior: expectedBehavior,
+			logic_modality: snapshotModality,
 			config,
 			columns: [...columns],
 			reference_truth_table: null,
@@ -811,7 +848,7 @@
 									{EXPECTED_BEHAVIORS.find((b) => b.id === expectedBehavior)?.name}
 								</Select.Trigger>
 								<Select.Content>
-									{#each EXPECTED_BEHAVIORS as behavior}
+									{#each behaviorOptions as behavior}
 										<Select.Item value={behavior.id} label={behavior.name} />
 									{/each}
 								</Select.Content>
@@ -819,6 +856,13 @@
 							<p class="text-xs text-muted-foreground">
 								{EXPECTED_BEHAVIORS.find((b) => b.id === expectedBehavior)?.description}
 							</p>
+							{#if snapshotModality}
+								<p class="text-xs text-muted-foreground">
+									Truth tables are read and scored in
+									{getLogicModalityInfo(snapshotModality).name.toLowerCase()} logic
+									(set in the Design view).
+								</p>
+							{/if}
 							{#if columns.length > 0}
 								<div class="flex flex-col gap-1">
 									<p class="text-xs font-medium">

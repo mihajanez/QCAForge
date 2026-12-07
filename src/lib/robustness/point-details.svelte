@@ -11,6 +11,7 @@
 		type RobustnessRun,
 		type SweepPoint,
 	} from "./robustness";
+	import { sameState as sameLogicState } from "$lib/logic-modality";
 
 	interface Props {
 		run: RobustnessRun;
@@ -21,10 +22,10 @@
 
 	const isReference = $derived(run.expected_behavior === "reference");
 
-	// C and D are the same logic state (analyze_truth.py's _equivariance).
+	// In the run's logic modality (ternary: C and D are the same value, as in
+	// analyze_truth.py's _equivariance; quaternary: they differ).
 	function sameState(a: string | null, b: string | null): boolean {
-		const norm = (v: string) => (v === "D" ? "C" : v);
-		return a !== null && b !== null && norm(a) === norm(b);
+		return sameLogicState(run.logic_modality, a, b);
 	}
 
 	function expectedValue(row: number, column: number): string | null | undefined {

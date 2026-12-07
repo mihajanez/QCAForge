@@ -14,6 +14,12 @@
 	import { onMount } from "svelte";
 	import type { NewDesignConfig } from "$lib/qca-design";
 	import { lastSimulationModelManager } from "$lib/last-simulation-model";
+	import {
+		allowedModalities,
+		defaultModality,
+		getLogicModalityInfo,
+		type LogicModality,
+	} from "$lib/logic-modality";
 
 	interface Props {
 		isOpen: boolean;
@@ -26,6 +32,26 @@
 	let cellArchitectures: Map<string, CellArchitecture> = $state(new Map());
 	let selectedSimulationModel: string = $state("");
 	let selectedCellArchitecture: string = $state("");
+	let selectedModality: LogicModality = $state("binary");
+
+	// Logic values the chosen cells can carry (eight-dot cells: binary,
+	// ternary or quaternary; four-dot cells: binary).
+	const polarizationCount = $derived(
+		Math.max(
+			1,
+			Math.floor(
+				(cellArchitectures.get(selectedCellArchitecture)?.dot_count ??
+					4) / 4,
+			),
+		),
+	);
+	const modalityOptions = $derived(allowedModalities(polarizationCount));
+
+	// Choosing cells picks their usual modality (binary for four-dot,
+	// ternary for eight-dot cells); it can be changed afterwards.
+	$effect(() => {
+		selectedModality = defaultModality(polarizationCount);
+	});
 
 	// Default to whichever model the user picked last (if it's still
 	// available) rather than always resetting to the first model in the list.
@@ -55,6 +81,7 @@
 		const designConfig: NewDesignConfig = {
 			sim_model_id: selectedSimulationModel,
 			cell_architecture_id: selectedCellArchitecture,
+			logic_modality: selectedModality,
 		};
 
 		onCreateNewDesign(designConfig);
@@ -123,6 +150,29 @@
 					{/each}
 				</Select.Content>
 			</Select.Root>
+		</div>
+
+		<div class="flex flex-col gap-1.5">
+			<Label for="logic_modality">Logic</Label>
+			<Select.Root
+				type="single"
+				value={selectedModality}
+				onValueChange={(v) => (selectedModality = v as LogicModality)}
+			>
+				<Select.Trigger>
+					{getLogicModalityInfo(selectedModality).name}
+				</Select.Trigger>
+				<Select.Content>
+					{#each modalityOptions as modality}
+						<Select.Item value={modality.id}
+							>{modality.name}</Select.Item
+						>
+					{/each}
+				</Select.Content>
+			</Select.Root>
+			<p class="text-xs text-muted-foreground">
+				{getLogicModalityInfo(selectedModality).description}
+			</p>
 		</div>
 	</div>
 </BaseModal>

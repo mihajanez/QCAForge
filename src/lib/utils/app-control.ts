@@ -1,4 +1,7 @@
-import { QCA_DESIGN_FILE_EXTENSION } from "$lib/qca-design";
+import {
+	QCA_DESIGN_FILE_EXTENSION,
+	QCADESIGNER_FILE_EXTENSION,
+} from "$lib/qca-design";
 import { QCA_SIMULATION_FILE_EXTENSION } from "$lib/qca-simulation";
 import { emit } from "@tauri-apps/api/event";
 import {
@@ -23,7 +26,10 @@ export class AppControl {
 
 	static loadFileFromPath(filename: string) {
 		const extension = filename.split(".").pop()?.toLowerCase();
-		if (extension === QCA_DESIGN_FILE_EXTENSION)
+		if (
+			extension === QCA_DESIGN_FILE_EXTENSION ||
+			extension === QCADESIGNER_FILE_EXTENSION
+		)
 			AppControl.loadDesignFile(filename);
 		else if (extension === QCA_SIMULATION_FILE_EXTENSION)
 			AppControl.loadSimulationFile(filename);

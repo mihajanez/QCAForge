@@ -2,7 +2,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 [![Build and Test](https://github.com/mihajanez/QCAForge/actions/workflows/ci.yaml/badge.svg)](https://github.com/mihajanez/QCAForge/actions/workflows/ci.yaml)
 
-**QCAForge** is a desktop application for designing, simulating and analysing binary and ternary quantum-dot cellular automata (QCA). It is built with Tauri, Svelte and Rust and uses the simulation core QCACore of [QCASim](https://github.com/mihajanez/QCASim), so designs and results are interchangeable with the `qca-sim` command-line tool and its Python scripts.
+**QCAForge** is a desktop application for designing, simulating and analysing binary, ternary and quaternary quantum-dot cellular automata (QCA). It is built with Tauri, Svelte and Rust and uses the simulation core QCACore of [QCASim](https://github.com/mihajanez/QCASim), so designs and results are interchangeable with the `qca-sim` command-line tool and its Python scripts.
 
 ## Features
 
@@ -13,7 +13,9 @@ Create QCA structures in an interactive visual designer:
 
 - Cell architectures with any number of quantum dots per cell (binary four-dot and ternary eight-dot cells), several layers per design
 - Standard cells in four clock zones, input, output and fixed-polarization cells, cell labels
+- Logic modality per design: binary, ternary or quaternary. Eight-dot cells have four states (A, B, C, D); ternary logic treats the two zero states C and D as one value, quaternary logic keeps them apart
 - Designs saved in the open, documented QCD format; figure export of layouts as JPEG, SVG or PDF
+- **QCADesigner interoperability**: QCADesigner and QCADesigner-E designs (`.qca`) open directly (File → Open design) and designs with four-dot cells are written back with *Save as* or *File → Export to QCADesigner (.qca)*, so the same layout can be simulated and compared in both tools
 
 ### Simulation
 - Built-in simulation models: the bistable approximation and the quantum-mechanical ICHA model (intercellular Hartree approximation); settings dialogs are generated from the options of each model, e.g. the cell update order of the ICHA model

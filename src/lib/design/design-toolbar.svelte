@@ -27,6 +27,14 @@
 	import { QCA_SIMULATION_FILE_EXTENSION } from "$lib/qca-simulation";
 	import { exportModelParameters } from "$lib/model-parameters";
 	import { goto } from "$app/navigation";
+	import {
+		allowedModalities,
+		defaultModality,
+		getLogicModalityInfo,
+		minPolarizationCount,
+		numStates,
+		type LogicModality,
+	} from "$lib/logic-modality";
 
 	interface Props {
 		selected_model_id: string | undefined;
@@ -35,6 +43,7 @@
 		cell_architectures: Map<string, CellArchitecture>;
 		useCustomInputSequence: boolean;
 		customInputSequence: number[][];
+		logicModality: LogicModality;
 	}
 
 	let {
@@ -44,7 +53,36 @@
 		cell_architectures = $bindable(),
 		useCustomInputSequence = $bindable(),
 		customInputSequence = $bindable(),
+		logicModality = $bindable(),
 	}: Props = $props();
+
+	// Modalities every layer's cells can carry: binary for four-dot cells,
+	// binary, ternary or quaternary for eight-dot cells.
+	const modalityOptions = $derived(
+		allowedModalities(minPolarizationCount(layers, cell_architectures)),
+	);
+
+	// Keep the modality valid when a layer's cell architecture changes.
+	$effect(() => {
+		if (!modalityOptions.some((m) => m.id === logicModality)) {
+			logicModality = defaultModality(
+				minPolarizationCount(layers, cell_architectures),
+			);
+		}
+	});
+
+	function setLogicModality(value: string) {
+		const modality = value as LogicModality;
+		logicModality = modality;
+		const states = numStates(modality);
+		if (
+			customInputSequence.some((vector) => vector.some((s) => s >= states))
+		) {
+			toast.warning(
+				`The custom input sequence uses states that ${getLogicModalityInfo(modality).name.toLowerCase()} logic does not have; edit it in the input sequence settings before simulating.`,
+			);
+		}
+	}
 
 	// Modal state for simulation settings
 	let openSimOptionsModal: boolean = $state(false);
@@ -196,6 +234,7 @@
 			cell_architectures,
 			useCustomInputSequence,
 			customInputSequence,
+			logicModality,
 		)
 			.then((design) => {
 				startSimulation(design, resultFilename)
@@ -251,6 +290,29 @@
 <div class="py-1">
 	<div class="flex flex-row">
 		<div class="ml-auto flex items-center gap-2">
+			<!-- Logic modality: how many logic values the cells carry -->
+			<Select.Root
+				type="single"
+				value={logicModality}
+				onValueChange={setLogicModality}
+			>
+				<Select.Trigger class="w-44">
+					{getLogicModalityInfo(logicModality).name} logic
+				</Select.Trigger>
+				<Select.Content>
+					{#each modalityOptions as modality}
+						<Select.Item value={modality.id} label={`${modality.name} logic`}>
+							<div class="flex flex-col">
+								<span>{modality.name} logic</span>
+								<span class="text-xs text-muted-foreground"
+									>{modality.description}</span
+								>
+							</div>
+						</Select.Item>
+					{/each}
+				</Select.Content>
+			</Select.Root>
+
 			<!-- Simulation Model Dropdown -->
 			<Select.Root type="single" bind:value={selected_model_id}>
 				<Select.Trigger class="w-48">
@@ -333,5 +395,6 @@
 	{cell_architectures}
 	{useCustomInputSequence}
 	{customInputSequence}
+	{logicModality}
 	onApply={applyInputSequence}
 />

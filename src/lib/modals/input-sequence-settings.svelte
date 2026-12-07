@@ -16,6 +16,11 @@
 	import { design_filename } from "$lib/globals";
 	import { lastDirectoryManager } from "$lib/last-directory";
 	import {
+		numStates as modalityStates,
+		STATE_LETTERS,
+		type LogicModality,
+	} from "$lib/logic-modality";
+	import {
 		INPUT_SEQUENCE_FILE_EXTENSIONS,
 		parseInputSequence,
 		serializeInputSequence,
@@ -27,6 +32,7 @@
 		cell_architectures: Map<string, CellArchitecture>;
 		useCustomInputSequence: boolean;
 		customInputSequence: number[][];
+		logicModality: LogicModality;
 		onApply: (useCustom: boolean, sequence: number[][]) => void;
 	}
 
@@ -36,10 +42,11 @@
 		cell_architectures,
 		useCustomInputSequence,
 		customInputSequence,
+		logicModality,
 		onApply,
 	}: Props = $props();
 
-	const LETTERS = ["A", "B", "C", "D"];
+	const LETTERS = STATE_LETTERS;
 
 	interface InputCellInfo {
 		label: string;
@@ -51,13 +58,9 @@
 	// so a vector's positions line up with the right inputs.
 	function getInputCells(): InputCellInfo[] {
 		const result: InputCellInfo[] = [];
+		// Every input takes the values of the design's logic modality.
+		const numStates = modalityStates(logicModality);
 		layers.forEach((layer) => {
-			const architecture = cell_architectures.get(
-				layer.cell_architecture_id,
-			);
-			const numStates = architecture
-				? (architecture.dot_count / 4) * 2
-				: 2;
 			layer.cells.forEach((cell) => {
 				if (cell.typ === CellType.Input) {
 					result.push({

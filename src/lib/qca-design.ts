@@ -8,8 +8,36 @@ import {
 } from "./CellArchitecture";
 import { getVersion } from "@tauri-apps/api/app";
 import type { DesignViewProps } from "./components/design/design-view.svelte";
+import type { LogicModality } from "./logic-modality";
 
 export const QCA_DESIGN_FILE_EXTENSION = "qcd";
+/** QCADesigner / QCADesigner-E design files (binary, four-dot cells only). */
+export const QCADESIGNER_FILE_EXTENSION = "qca";
+
+/** File dialog filters for opening a design. */
+export const DESIGN_OPEN_FILTERS = [
+	{
+		name: "Design (QCAForge, QCADesigner)",
+		extensions: [QCA_DESIGN_FILE_EXTENSION, QCADESIGNER_FILE_EXTENSION],
+	},
+	{ name: "QCAForge design", extensions: [QCA_DESIGN_FILE_EXTENSION] },
+	{ name: "QCADesigner design", extensions: [QCADESIGNER_FILE_EXTENSION] },
+];
+
+/** File dialog filters for saving a design; the extension picks the format. */
+export const DESIGN_SAVE_FILTERS = [
+	{ name: "QCAForge design", extensions: [QCA_DESIGN_FILE_EXTENSION] },
+	{
+		name: "QCADesigner design (binary cells only)",
+		extensions: [QCADESIGNER_FILE_EXTENSION],
+	},
+];
+
+export function isQCADesignerFile(filename: string): boolean {
+	return (
+		filename.split(".").pop()?.toLowerCase() === QCADESIGNER_FILE_EXTENSION
+	);
+}
 
 export interface CommonSimulationModelSettings {
 	max_iterations: number;
@@ -26,6 +54,8 @@ export interface SimulationSettings {
 	simulation_model_settings: Map<string, SimulationModelSettings>;
 	use_custom_input_sequence: boolean;
 	custom_input_sequence: number[][];
+	/** Missing in designs saved before modalities existed (see logic-modality.ts). */
+	logic_modality?: LogicModality;
 }
 
 export interface QCADesign {
@@ -44,6 +74,7 @@ export interface QCADesignFile {
 export interface NewDesignConfig {
 	sim_model_id: string;
 	cell_architecture_id: string;
+	logic_modality?: LogicModality;
 }
 
 export function serializeQCADesignFile(qcaDesignFile: QCADesignFile): string {
@@ -93,6 +124,7 @@ export async function createDesign(
 	cell_architectures: Map<string, CellArchitecture>,
 	use_custom_input_sequence: boolean = false,
 	custom_input_sequence: number[][] = [],
+	logic_modality: LogicModality | undefined = undefined,
 ): Promise<QCADesign> {
 	let simulation_model_settings: Map<string, SimulationModelSettings> =
 		new Map();
@@ -114,6 +146,7 @@ export async function createDesign(
 			simulation_model_settings: simulation_model_settings,
 			use_custom_input_sequence: use_custom_input_sequence,
 			custom_input_sequence: custom_input_sequence,
+			...(logic_modality ? { logic_modality } : {}),
 		},
 	};
 }
@@ -167,6 +200,9 @@ export async function createDefaultQCADesignFile(
 		selected_simulation_model_id,
 		simulation_models,
 		cell_architectures,
+		false,
+		[],
+		newDesignConfig?.logic_modality,
 	);
 	return await createQCADesignFile(design, undefined);
 }
@@ -199,4 +235,71 @@ export function saveDesignToFile(
 				reject(error);
 			});
 	});
+}
+
+export interface QCADesignerImport {
+	designFile: QCADesignFile;
+	warnings: string[];
+}
+
+/**
+ * Reads a QCADesigner design (.qca) as a QCAForge design: binary logic, one
+ * layer per QCADesigner cell layer (11.5 nm apart), exact dot positions.
+ * QCAForge's default cell architectures are added so new layers can use
+ * them.
+ */
+export async function importQCADesignerFile(
+	filename: string,
+): Promise<QCADesignerImport> {
+	const result = (await invoke("import_qcadesigner_file", { filename })) as {
+		design: string;
+		warnings: string[];
+	};
+	const design = deserializeQCADesign(result.design);
+	generate_default_cell_architectures().forEach((architecture, id) => {
+		if (!design.cell_architectures.has(id))
+			design.cell_architectures.set(id, architecture);
+	});
+	const designFile = await createQCADesignFile(design, undefined);
+	return { designFile, warnings: result.warnings };
+}
+
+/**
+ * Writes a design as a QCADesigner design (.qca). Only four-dot (binary)
+ * cells can be written; returns notes on what was not carried over.
+ */
+export async function exportQCADesignerFile(
+	filename: string,
+	design: QCADesign,
+): Promise<string[]> {
+	const qcaDesign = JSON.parse(
+		serializeQCADesignFile({
+			qca_forge_version: "",
+			design,
+			designer_properties: createDefaultDesignViewProps(),
+		}),
+	).design;
+	return (await invoke("export_qcadesigner_file", {
+		filename,
+		qcaDesign,
+	})) as string[];
+}
+
+/** Writes a design in the format of the file's extension (.qcd or .qca). */
+export async function writeDesignFile(
+	filename: string,
+	designFile: QCADesignFile,
+): Promise<string[]> {
+	if (isQCADesignerFile(filename))
+		return exportQCADesignerFile(filename, designFile.design);
+	await saveDesignToFile(filename, designFile);
+	return [];
+}
+
+/** Reads a design in the format of the file's extension (.qcd or .qca). */
+export async function readDesignFile(
+	filename: string,
+): Promise<QCADesignerImport> {
+	if (isQCADesignerFile(filename)) return importQCADesignerFile(filename);
+	return { designFile: await loadDesignFromFile(filename), warnings: [] };
 }

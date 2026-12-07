@@ -9,6 +9,10 @@ import { RecentFilesManager } from "./recent-files";
 export const design_filename: Writable<string | undefined> =
 	writable(undefined);
 export const design: Writable<QCADesignFile> = writable();
+// Path of the QCADesigner file (.qca) the open design was imported from;
+// such a design has no design_filename until it is saved as a .qcd file.
+export const design_import_filename: Writable<string | undefined> =
+	writable(undefined);
 
 export const simulation_filename: Writable<string | undefined> =
 	writable(undefined);

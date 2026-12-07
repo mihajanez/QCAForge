@@ -21,17 +21,20 @@
 	import {
 		design,
 		design_filename,
+		design_import_filename,
 		recentFilesManager,
 		simulation,
 		simulation_filename,
 	} from "$lib/globals";
 	import {
 		createDefaultQCADesignFile,
-		deserializeQCADesignFile,
-		loadDesignFromFile,
+		DESIGN_OPEN_FILTERS,
+		isQCADesignerFile,
+		readDesignFile,
 		type NewDesignConfig,
 	} from "$lib/qca-design";
-	import { readTextFile } from "@tauri-apps/plugin-fs";
+	import { toast } from "svelte-sonner";
+	import { get } from "svelte/store";
 	import { basename } from "@tauri-apps/api/path";
 	import { getCurrentWebviewWindow } from "@tauri-apps/api/webviewWindow";
 	import { loadSimulationFromFile } from "$lib/qca-simulation";
@@ -63,16 +66,21 @@
 		if (isRobustnessRoute) robustnessVisited = true;
 	});
 
-	design_filename.subscribe((value) => {
-		const DESIGN_MODE = page.url.pathname.startsWith("/design");
+	function setDesignTitle(value: string | undefined, imported: boolean) {
 		if (value) {
 			basename(value).then((name) =>
-				appWindow.setTitle(`QCAForge - ${name}`),
+				appWindow.setTitle(
+					`QCAForge - ${name}${imported ? " (imported, not saved)" : ""}`,
+				),
 			);
 			recentFilesManager.fileOpened(value);
 		} else appWindow.setTitle(`QCAForge`);
-	});
+	}
 
+	design_filename.subscribe((value) => {
+		if (value) setDesignTitle(value, false);
+		else setDesignTitle(get(design_import_filename), true);
+	});
 	simulation_filename.subscribe((value) => {
 		const ANALYSIS_MODE = page.url.pathname.startsWith("/analysis");
 		if (value) {
@@ -86,6 +94,7 @@
 	function onCreateNewDesign(newDesignConfig: NewDesignConfig) {
 		createDefaultQCADesignFile(newDesignConfig).then((qcaDesignFile) => {
 			design.set(qcaDesignFile);
+			design_import_filename.set(undefined);
 			design_filename.set(undefined);
 			goto(`/design`);
 		});
@@ -95,23 +104,44 @@
 		isNewDesignOpen = true;
 	});
 
+	/**
+	 * Opens a QCAForge (.qcd) or QCADesigner (.qca) design. A QCADesigner
+	 * design is converted: it opens without a file name, so that saving
+	 * asks where to store it as a .qcd file (or as .qca again).
+	 */
+	function openDesign(filename: string) {
+		readDesignFile(filename)
+			.then(({ designFile, warnings }) => {
+				const imported = isQCADesignerFile(filename);
+				design_import_filename.set(imported ? filename : undefined);
+				design_filename.set(imported ? undefined : filename);
+				setDesignTitle(filename, imported);
+				design.set(designFile);
+				lastDirectoryManager.setDirectoryFromFilePath("design", filename);
+				if (imported)
+					basename(filename).then((name) =>
+						toast.success(`Imported QCADesigner design ${name}`, {
+							description: ["Binary logic.", ...warnings].join(" "),
+							duration: 8000,
+						}),
+					);
+				goto(`/design`);
+			})
+			.catch((error) => {
+				console.error("Failed to load design file:", filename, error);
+				toast.error(`Could not open the design: ${error}`);
+			});
+	}
+
 	listen(EVENT_OPEN_DESIGN, () => {
 		lastDirectoryManager.getDirectory("design").then((defaultPath) => {
 			open({
 				title: "Load design",
-				filters: [{ name: "Design", extensions: ["qcd"] }],
+				filters: DESIGN_OPEN_FILTERS,
 				defaultPath,
 			}).then((filename) => {
 				if (!filename) return;
-				readTextFile(filename as string).then((contents) => {
-					design_filename.set(filename as string);
-					design.set(deserializeQCADesignFile(contents));
-					lastDirectoryManager.setDirectoryFromFilePath(
-						"design",
-						filename as string,
-					);
-					goto(`/design`);
-				});
+				openDesign(filename as string);
 			});
 		});
 	});
@@ -141,17 +171,7 @@
 	});
 
 	listen(EVENT_OPEN_DESIGN_FILE, (event) => {
-		const filename = event.payload as string;
-		loadDesignFromFile(filename)
-			.then((designFile) => {
-				design_filename.set(filename);
-				design.set(designFile);
-				lastDirectoryManager.setDirectoryFromFilePath("design", filename);
-				goto(`/design`);
-			})
-			.catch(() => {
-				console.error("Failed to load design file:", filename);
-			});
+		openDesign(event.payload as string);
 	});
 
 	listen(EVENT_OPEN_SIMULATION_FILE, (event) => {

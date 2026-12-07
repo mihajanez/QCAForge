@@ -69,6 +69,8 @@ fn main() {
             run_sim_model,
             load_design_file,
             save_design_file,
+            import_qcadesigner_file,
+            export_qcadesigner_file,
             load_simulation_file,
             calculate_truth_table,
             run_robustness_analysis,

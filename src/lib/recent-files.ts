@@ -1,5 +1,8 @@
 import { load, Store } from "@tauri-apps/plugin-store";
-import { QCA_DESIGN_FILE_EXTENSION } from "./qca-design";
+import {
+	QCA_DESIGN_FILE_EXTENSION,
+	QCADESIGNER_FILE_EXTENSION,
+} from "./qca-design";
 import { QCA_SIMULATION_FILE_EXTENSION } from "./qca-simulation";
 
 export type RecentFileType = "design" | "simulation" | "other";
@@ -49,7 +52,11 @@ export class RecentFilesManager {
 	}
 
 	private getFileType(filename: string): RecentFileType {
-		if (filename.endsWith(QCA_DESIGN_FILE_EXTENSION)) {
+		const lower = filename.toLowerCase();
+		if (
+			lower.endsWith("." + QCA_DESIGN_FILE_EXTENSION) ||
+			lower.endsWith("." + QCADESIGNER_FILE_EXTENSION)
+		) {
 			return "design";
 		} else if (filename.endsWith(QCA_SIMULATION_FILE_EXTENSION)) {
 			return "simulation";

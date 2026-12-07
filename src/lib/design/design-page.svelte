@@ -9,6 +9,7 @@
 	import { listen } from "@tauri-apps/api/event";
 	import {
 		EVENT_EXPORT_FIGURE,
+		EVENT_EXPORT_QCADESIGNER,
 		EVENT_SAVE_FILE,
 		EVENT_SAVE_FILE_AS,
 	} from "$lib/utils/events";
@@ -17,23 +18,33 @@
 		createDesign,
 		createQCADesignFile,
 		deserializeQCADesignFile,
-		saveDesignToFile,
+		DESIGN_SAVE_FILTERS,
+		isQCADesignerFile,
+		QCA_DESIGN_FILE_EXTENSION,
+		QCADESIGNER_FILE_EXTENSION,
 		serializeQCADesignFile,
+		writeDesignFile,
 		type QCADesignFile,
 	} from "$lib/qca-design";
-	import { BaseDirectory, writeTextFile } from "@tauri-apps/plugin-fs";
 	import { save } from "@tauri-apps/plugin-dialog";
+	import { toast } from "svelte-sonner";
 	import {
 		design,
 		design_filename,
+		design_import_filename,
 		designSnapshotProvider,
 		visibleBottomPanels,
 	} from "$lib/globals";
+	import {
+		minPolarizationCount,
+		resolveModality,
+		type LogicModality,
+	} from "$lib/logic-modality";
 	import { page } from "$app/state";
 	import { get } from "svelte/store";
 	import { lastDirectoryManager } from "$lib/last-directory";
 	import { lastSimulationModelManager } from "$lib/last-simulation-model";
-	import { join } from "@tauri-apps/api/path";
+	import { basename, join } from "@tauri-apps/api/path";
 	import { type Layer } from "$lib/Layer.js";
 	import { type CellArchitecture } from "$lib/CellArchitecture";
 	import type { DesignViewProps } from "$lib/components/design/design-view.svelte";
@@ -50,6 +61,7 @@
 	let layers: Layer[] = $state([]);
 	let useCustomInputSequence: boolean = $state(false);
 	let customInputSequence: number[][] = $state([]);
+	let logicModality: LogicModality = $state("binary");
 
 	let simulation_models: Map<string, SimulationModel> = $state(
 		new Map<string, SimulationModel>(),
@@ -108,6 +120,11 @@
 			cur_design.simulation_settings.use_custom_input_sequence ?? false;
 		customInputSequence =
 			cur_design.simulation_settings.custom_input_sequence ?? [];
+		logicModality = resolveModality(
+			cur_design.simulation_settings.logic_modality,
+			minPolarizationCount(layers, cell_architectures),
+			customInputSequence,
+		);
 		setSimulationModels().then(() => {
 			const designModelId =
 				cur_design.simulation_settings.selected_simulation_model_id;
@@ -151,91 +168,19 @@
 		}
 
 		const unlistenSave = listen(EVENT_SAVE_FILE, () => {
-			new Promise((resolve: (value: string) => void, reject) => {
-				let filename = get(design_filename);
-				if (!filename) {
-					lastDirectoryManager
-						.getDirectory("design")
-						.then((dir) =>
-							dir ? join(dir, "New design.qcd") : "New design.qcd",
-						)
-						.then((defaultPath) =>
-							save({
-								defaultPath,
-								title: "Save design as",
-								filters: [{ name: "Design", extensions: ["qcd"] }],
-							}),
-						)
-						.then((filename) =>
-							filename ? resolve(filename as string) : reject(),
-						);
-				} else resolve(filename);
-			}).then((filename) => {
-				new Promise(async (resolve: (value: QCADesignFile) => void) => {
-					const design = await createDesign(
-						layers,
-						selected_model_id,
-						simulation_models,
-						cell_architectures,
-						useCustomInputSequence,
-						customInputSequence,
-					);
-					const designFile = await createQCADesignFile(
-						design,
-						designViewProps,
-					);
-					resolve(designFile);
-				}).then((designFile) => {
-					saveDesignToFile(filename, designFile);
-					design_filename.set(filename);
-					lastDirectoryManager.setDirectoryFromFilePath(
-						"design",
-						filename,
-					);
-				});
-			});
+			// This page stays mounted while other views are shown.
+			if (!get(design)) return;
+			const filename = get(design_filename);
+			if (filename) saveDesign(filename);
+			else saveDesignAs();
 		});
 		const unlistenSaveAs = listen(EVENT_SAVE_FILE_AS, () => {
-			lastDirectoryManager
-				.getDirectory("design")
-				.then((dir) =>
-					dir ? join(dir, "New design.qcd") : "New design.qcd",
-				)
-				.then((defaultPath) =>
-					save({
-						defaultPath,
-						title: "Save design as",
-						filters: [{ name: "Design", extensions: ["qcd"] }],
-					}),
-				)
-				.then((filename) => {
-					if (!filename) return;
-
-					new Promise(async (resolve: (value: QCADesignFile) => void) => {
-						const design = await createDesign(
-							layers,
-							selected_model_id,
-							simulation_models,
-							cell_architectures,
-						);
-						const designFile = await createQCADesignFile(
-							design,
-							designViewProps,
-						);
-						resolve(designFile);
-					}).then((designFile) => {
-						writeTextFile(
-							filename,
-							serializeQCADesignFile(designFile),
-							{ baseDir: BaseDirectory.Desktop },
-						);
-						design_filename.set(filename);
-						lastDirectoryManager.setDirectoryFromFilePath(
-							"design",
-							filename,
-						);
-					});
-				});
+			if (!get(design)) return;
+			saveDesignAs();
+		});
+		const unlistenExportQCADesigner = listen(EVENT_EXPORT_QCADESIGNER, () => {
+			if (!get(design)) return;
+			saveDesignAs(QCADESIGNER_FILE_EXTENSION);
 		});
 		const unlistenExportFigure = listen(EVENT_EXPORT_FIGURE, () => {
 			// This page stays mounted while other views are shown.
@@ -244,17 +189,7 @@
 		});
 
 		designSnapshotProvider.set(async () => {
-			const snapshot = await createQCADesignFile(
-				await createDesign(
-					layers,
-					selected_model_id,
-					simulation_models,
-					cell_architectures,
-					useCustomInputSequence,
-					customInputSequence,
-				),
-				designViewProps,
-			);
+			const snapshot = await currentDesignFile();
 			// Round-trip so later edits in the designer don't leak into it.
 			return deserializeQCADesignFile(serializeQCADesignFile(snapshot));
 		});
@@ -262,10 +197,82 @@
 		return () => {
 			unlistenSave.then((f) => f());
 			unlistenSaveAs.then((f) => f());
+			unlistenExportQCADesigner.then((f) => f());
 			unlistenExportFigure.then((f) => f());
 			designSnapshotProvider.set(undefined);
 		};
 	});
+
+	/** The design as currently edited, including unsaved changes. */
+	async function currentDesignFile(): Promise<QCADesignFile> {
+		return createQCADesignFile(
+			await createDesign(
+				layers,
+				selected_model_id,
+				simulation_models,
+				cell_architectures,
+				useCustomInputSequence,
+				customInputSequence,
+				logicModality,
+			),
+			designViewProps,
+		);
+	}
+
+	/**
+	 * Saves the design; the file's extension picks the format (.qcd, or .qca
+	 * for QCADesigner). A .qca file keeps the cells only, so the design keeps
+	 * its .qcd file name, if it has one.
+	 */
+	async function saveDesign(filename: string) {
+		try {
+			const warnings = await writeDesignFile(
+				filename,
+				await currentDesignFile(),
+			);
+			lastDirectoryManager.setDirectoryFromFilePath("design", filename);
+			if (isQCADesignerFile(filename)) {
+				toast.success(`Exported to QCADesigner: ${await basename(filename)}`, {
+					description: warnings.join(" ") || undefined,
+					duration: warnings.length ? 8000 : 4000,
+				});
+			} else {
+				design_import_filename.set(undefined);
+				design_filename.set(filename);
+			}
+		} catch (error) {
+			console.error(error);
+			toast.error(`Could not save the design: ${error}`);
+		}
+	}
+
+	async function saveDesignAs(extension: string = QCA_DESIGN_FILE_EXTENSION) {
+		const source = get(design_filename) ?? get(design_import_filename);
+		let name = source
+			? (await basename(source)).replace(/\.[^./\\]+$/, "")
+			: "New design";
+		// Don't offer to overwrite the QCADesigner file the design came from.
+		if (
+			extension === QCADESIGNER_FILE_EXTENSION &&
+			!get(design_filename) &&
+			get(design_import_filename)
+		)
+			name += "-qcaforge";
+		const dir = await lastDirectoryManager.getDirectory("design");
+		const defaultName = `${name}.${extension}`;
+		const filename = await save({
+			defaultPath: dir ? await join(dir, defaultName) : defaultName,
+			title:
+				extension === QCADESIGNER_FILE_EXTENSION
+					? "Export to QCADesigner"
+					: "Save design as",
+			filters:
+				extension === QCADESIGNER_FILE_EXTENSION
+					? [DESIGN_SAVE_FILTERS[1]]
+					: DESIGN_SAVE_FILTERS,
+		});
+		if (filename) await saveDesign(filename);
+	}
 
 	function setSimulationModels(): Promise<void> {
 		simulation_models.clear();
@@ -298,6 +305,7 @@
 		bind:cell_architectures
 		bind:useCustomInputSequence
 		bind:customInputSequence
+		bind:logicModality
 	/>
 
 	<Resizable.PaneGroup direction="horizontal">

@@ -1,6 +1,7 @@
 import { invoke } from "@tauri-apps/api/core";
 import { CellType } from "$lib/Cell";
 import type { QCADesign } from "$lib/qca-design";
+import type { LogicModality } from "$lib/logic-modality";
 
 export const EVENT_ROBUSTNESS_PROGRESS = "robustnessProgress";
 export const EVENT_ROBUSTNESS_POINT = "robustnessPoint";
@@ -24,6 +25,8 @@ export interface ExpectedBehaviorInfo {
 	id: ExpectedBehavior;
 	name: string;
 	description: string;
+	/** Logic modalities the comparison is defined for (all when missing). */
+	modalities?: LogicModality[];
 }
 
 /** Comparisons ported from QCASim's `scripts/analyze_truth.py`. */
@@ -38,19 +41,19 @@ export const EXPECTED_BEHAVIORS: ExpectedBehaviorInfo[] = [
 		id: "wire",
 		name: "Wire",
 		description:
-			"First column is the input; every other column must repeat it.",
+			"First column is the input; every other column must repeat it (in quaternary logic C and D must match exactly).",
 	},
 	{
 		id: "inverter",
 		name: "Inverter",
 		description:
-			"First column is the input; the last column must be its inverse.",
+			"First column is the input; the last column must be its inverse (A and B swap; ternary logic keeps C, quaternary logic swaps C and D).",
 	},
 	{
 		id: "majority",
 		name: "Majority gate",
 		description:
-			"Three input columns and one output column (tri-state majority).",
+			"Three input columns and one output column. Two equal inputs win; three different inputs give C in ternary logic and the dominant polarization in quaternary logic.",
 	},
 	{
 		id: "memory_cell",
@@ -60,13 +63,15 @@ export const EXPECTED_BEHAVIORS: ExpectedBehaviorInfo[] = [
 	{
 		id: "flipflop1",
 		name: "Flip-flop 1",
-		description: "Three columns (Flip, G1, Q).",
+		description: "Three columns (Flip, G1, Q). Ternary logic only.",
+		modalities: ["ternary"],
 	},
 	{
 		id: "ternary_flipflop",
 		name: "Ternary T flip-flop with reset",
 		description:
-			"Three columns (T, R, Q), scored sequentially: R = A resets Q to A; otherwise T = A holds, T = B toggles, T = C clears.",
+			"Three columns (T, R, Q), scored sequentially: R = A resets Q to A; otherwise T = A holds, T = B toggles, T = C clears. Ternary logic only.",
+		modalities: ["ternary"],
 	},
 ];
 
@@ -144,6 +149,7 @@ export interface RobustnessColumn {
 export interface RobustnessResult {
 	config: RobustnessConfig;
 	model_id: string;
+	logic_modality?: LogicModality | null;
 	nominal_x: number;
 	nominal_y: number | null;
 	columns: RobustnessColumn[];
@@ -177,6 +183,8 @@ export interface RobustnessRun {
 	x: AxisInfo;
 	y: AxisInfo | null;
 	expected_behavior?: ExpectedBehavior;
+	/** Logic modality the truth tables were read and scored in (missing in older runs). */
+	logic_modality?: LogicModality;
 	config?: RobustnessConfig;
 	columns: RobustnessColumn[];
 	reference_truth_table: TruthTableData | null;
@@ -327,6 +335,15 @@ export function getStoredColumns(design: QCADesign): RobustnessColumn[] {
 		}),
 	);
 	return columns;
+}
+
+/** Whether the comparison is defined for a design's logic modality. */
+export function supportsModality(
+	behavior: ExpectedBehavior,
+	modality: LogicModality,
+): boolean {
+	const info = EXPECTED_BEHAVIORS.find((b) => b.id === behavior);
+	return !info?.modalities || info.modalities.includes(modality);
 }
 
 /** Mirrors ExpectedBehavior::validate_columns in robustness.rs. */
