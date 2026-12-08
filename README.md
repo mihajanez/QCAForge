@@ -15,7 +15,7 @@ Create QCA structures in an interactive visual designer:
 - Standard cells in four clock zones, input, output and fixed-polarization cells, cell labels
 - Logic modality per design: binary, ternary or quaternary. Eight-dot cells have four states (A, B, C, D); ternary logic treats the two zero states C and D as one value, quaternary logic keeps them apart
 - Designs saved in the open, documented QCD format; figure export of layouts as JPEG, SVG or PDF
-- **QCADesigner interoperability**: QCADesigner and QCADesigner-E designs (`.qca`) open directly (File → Open design) and designs with four-dot cells are written back with *Save as* or *File → Export to QCADesigner (.qca)*, so the same layout can be simulated and compared in both tools
+- **QCADesigner interoperability**: QCADesigner and QCADesigner-E designs (`.qca`) open directly (File → Open design) and designs with four-dot cells are written back with *Save as* or *File → Export to QCADesigner (.qca)*, so the same layout can be simulated and compared in both tools; imported designs get QCADesigner's default bistable settings, with which QCAForge gives QCADesigner's results on the QCADesigner-E example circuits ([validation](https://github.com/mihajanez/QCASim/tree/feature/qcadesigner-modality/validation/qcadesigner))
 
 ### Simulation
 - Built-in simulation models: the bistable approximation and the quantum-mechanical ICHA model (intercellular Hartree approximation); settings dialogs are generated from the options of each model, e.g. the cell update order of the ICHA model
