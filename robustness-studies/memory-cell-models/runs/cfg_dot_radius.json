@@ -1,0 +1,1 @@
+{"x_axis": {"parameter": "geometry.dot_radius", "values": [14, 15, 16, 17, 18]}, "y_axis": null, "expected_behavior": "memory_cell", "cell_clock_delays": {}, "thresholds": {"clock": 0.05, "logical": 0.05, "value": 0.8}, "output_dir": null, "base_name": "v", "max_threads": 2}

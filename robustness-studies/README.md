@@ -26,6 +26,8 @@ diameter 10 nm, dot placement radius 14 nm).
 | `frida-campaign.tsv` | the complete campaign as a table for `hpc/frida/submit-campaign.sh` of QCASim |
 | `frida-order-campaign.tsv` | the global geometry sweeps, the memorizing cell and the flip-flop with every cell update order |
 | `results/frida-campaign/` | merged run files and `summary.tsv` of `frida-campaign.tsv`, computed on the FRIDA cluster |
+| `qcadesigner/` | operating regions of four QCADesigner-E example circuits (bistable and coherence vector model) over cell pitch and hold-phase tunnelling energy or temperature; see its README |
+| `memory-cell-models/` | the memorizing cell with the ICHA model in three cell update orders and with the coherence vector model; see its README |
 
 ## Studies
 
