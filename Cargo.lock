@@ -3281,7 +3281,7 @@ dependencies = [
 [[package]]
 name = "qca-core"
 version = "1.1.0"
-source = "git+https://github.com/mihajanez/QCASim.git?branch=feature/qcadesigner-modality#5659949b937d8254897f903d900da67a24ec3c9f"
+source = "git+https://github.com/mihajanez/QCASim.git?branch=master#5659949b937d8254897f903d900da67a24ec3c9f"
 dependencies = [
  "chrono",
  "log",
