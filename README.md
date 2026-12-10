@@ -30,6 +30,7 @@ Visualize and analyze simulation results:
 - Signal plot of clock signals and cell polarizations with zooming
 - Truth tables with per-cell clock delays
 - Structure view of the dot occupancies of all cells, with a timeline that can be scrubbed or played back
+- Energy dissipation (coherence vector model): the energy dissipated to the thermal bath per clock cycle and in total, the mean dissipated power and, per cell, the energy dissipated and exchanged with the clock and the neighbouring cells; the estimates agree with QCADesigner-E ([validation](https://github.com/mihajanez/QCASim/tree/master/validation/qcadesigner#energy-dissipation))
 
 ### Robustness analysis and HPC
 - Export of every numeric geometry, model and clock parameter of a design under a stable identifier

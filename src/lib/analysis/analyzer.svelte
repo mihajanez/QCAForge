@@ -17,6 +17,7 @@
 	import TimelineControl from "./timeline-control.svelte";
 	import DesignVisualProps from "./panels/design-visual-props.svelte";
 	import DesignVis from "./design-vis.svelte";
+	import EnergyVis, { loadEnergyReport } from "./energy-vis.svelte";
 
 	interface Props {
 		qcaSimulation: QCASimulation | undefined;
@@ -49,6 +50,13 @@
 			title: "Design View",
 			inputMode: InputType.CELL,
 			propsPanel: DesignVisualProps,
+		},
+		{
+			id: "energy",
+			component: EnergyVis,
+			title: "Energy",
+			inputMode: InputType.CELL,
+			propsPanel: undefined,
 		},
 	];
 
@@ -157,6 +165,24 @@
 			addPanel("linePlot");
 			addPanel("designView");
 			updateActiveTab("0");
+			// Simulations with an energy report (coherence vector model)
+			// also get the energy panel.
+			const sessionId = qcaSimulation.session_id;
+			const generation = resetGeneration;
+			loadEnergyReport(qcaSimulation.filename)
+				.then((report) => {
+					if (
+						report &&
+						qcaSimulation?.session_id === sessionId &&
+						resetGeneration === generation &&
+						!visuals.some((v: any) => v.id === "energy")
+					) {
+						const active = activeTab ?? "0";
+						addPanel("energy");
+						updateActiveTab(active);
+					}
+				})
+				.catch(() => {});
 		}
 	});
 
@@ -194,7 +220,8 @@
 	// The Design View panel colors the whole design from the simulation data
 	// directly - it has no notion of a per-panel input/output selection - so
 	// the Input Selector sidebar (and the input selection it drives) is only
-	// meaningful for the Line Plot and Truth Table panels.
+	// meaningful for the Line Plot and Truth Table panels (the Energy panel
+	// likewise covers every simulated cell).
 	function getActivePanelId(): string | undefined {
 		if (!activeTab) {
 			return undefined;
@@ -305,7 +332,7 @@
 			{/if}
 		</div>
 	</Resizable.Pane>
-	{#if getActivePanelId() !== "designView"}
+	{#if getActivePanelId() !== "designView" && getActivePanelId() !== "energy"}
 		<Resizable.Handle />
 		<Resizable.Pane defaultSize={15} minSize={10}>
 			<div class="h-full overflow-y-auto p-2 bg-sidebar">

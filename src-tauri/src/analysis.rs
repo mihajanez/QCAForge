@@ -1,6 +1,7 @@
 use qca_core::analysis::truth_table::{generate_truth_table, TruthTable};
 use qca_core::design::file::QCADesign;
 use qca_core::objects::cell::QCACellIndex;
+use qca_core::simulation::energy::QCAEnergyReport;
 use qca_core::simulation::file::{read_from_file, QCASimulationMetadata};
 use std::collections::HashMap;
 use std::fs::File;
@@ -98,6 +99,15 @@ pub fn load_simulation_file(
     let (design, data) = read_from_file(file)?;
 
     Ok((design, data.metadata))
+}
+
+/// Energy dissipation report of a simulation file, if its model produced one
+/// (the coherence vector model does).
+#[tauri::command]
+pub fn load_energy_report(filename: String) -> Result<Option<QCAEnergyReport>, String> {
+    let file = File::open(filename).map_err(|_err| "File cannot be opened")?;
+    let (_design, data) = read_from_file(file)?;
+    Ok(data.energy)
 }
 
 #[tauri::command]

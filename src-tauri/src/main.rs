@@ -72,6 +72,7 @@ fn main() {
             import_qcadesigner_file,
             export_qcadesigner_file,
             load_simulation_file,
+            load_energy_report,
             calculate_truth_table,
             run_robustness_analysis,
             cancel_robustness_analysis,
