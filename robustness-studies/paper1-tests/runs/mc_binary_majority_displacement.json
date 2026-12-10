@@ -1,0 +1,19 @@
+{
+  "x_axis": {
+    "parameter": "defects.displacement",
+    "values": "0:5:0.25"
+  },
+  "y_axis": {
+    "parameter": "defects.seed",
+    "values": "0:999:1"
+  },
+  "expected_behavior": "reference",
+  "cell_clock_delays": {
+    "y": 1
+  },
+  "thresholds": {
+    "clock": 0.05,
+    "logical": 0.05,
+    "value": 0.8
+  }
+}
