@@ -53,3 +53,12 @@ pub fn export_qcadesigner_file(
         .map_err(|e| format!("Failed to write file: {}", e))?;
     Ok(export.warnings)
 }
+
+/// Design rule check of a design (overlapping, undrivable or wrongly
+/// clocked cells, inputs and outputs), sorted by severity.
+#[tauri::command]
+pub fn check_design(
+    qca_design: qca_core::design::file::QCADesign,
+) -> Vec<qca_core::design::check::DesignIssue> {
+    qca_core::design::check::check_design(&qca_design)
+}

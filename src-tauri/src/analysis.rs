@@ -110,6 +110,19 @@ pub fn load_energy_report(filename: String) -> Result<Option<QCAEnergyReport>, S
     Ok(data.energy)
 }
 
+/// Writes the traces of a simulation file as CSV or as a Value Change Dump
+/// (format "csv" or "vcd").
+#[tauri::command]
+pub fn export_traces(filename: String, output: String, format: String) -> Result<(), String> {
+    let file = File::open(filename).map_err(|_err| "File cannot be opened")?;
+    let (design, data) = read_from_file(file)?;
+    let text = match format.as_str() {
+        "vcd" => qca_core::simulation::export::to_vcd(&design, &data),
+        _ => qca_core::simulation::export::to_csv(&design, &data),
+    };
+    std::fs::write(&output, text).map_err(|e| format!("Failed to write file: {}", e))
+}
+
 #[tauri::command]
 pub fn calculate_truth_table(
     filename: String,

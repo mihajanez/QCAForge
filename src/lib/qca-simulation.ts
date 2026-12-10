@@ -95,6 +95,15 @@ export interface QCASimulationMetadata {
 	duration: TimeDelta;
 	num_samples: number;
 	stored_cells: CellIndex[];
+	/** How the iterations converged (files from QCASim 1.4 on). */
+	convergence?: {
+		max_iterations: number;
+		total_iterations: number;
+		most_iterations: number;
+		unconverged_samples: number;
+		first_unconverged_sample: number | null;
+		warnings: string[];
+	};
 }
 
 function deserializeMetadata(str: string): QCASimulationMetadata {

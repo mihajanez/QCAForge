@@ -37,6 +37,8 @@ export interface Cell {
 	clock_phase_shift: number;
 	dot_probability_distribution: number[];
 	label?: string;
+	/** QCADesigner display mode of crossover and via cells (kept for export). */
+	mode?: "crossover" | "vertical";
 }
 
 export function serializeCell(cell: Cell): string {

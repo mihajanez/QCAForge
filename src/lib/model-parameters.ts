@@ -10,14 +10,16 @@ import { lastDirectoryManager } from "./last-directory";
 export const MODEL_PARAMETERS_FORMAT = "qcaforge-model-parameters";
 export const MODEL_PARAMETERS_FORMAT_VERSION = 1;
 
-export type ParameterGroup = "geometry" | "model" | "clock";
+export type ParameterGroup = "geometry" | "model" | "clock" | "defects";
 
 /**
  * A numeric design or simulation parameter. `id` is shared with the
  * robustness analysis backend and QCASim's `scripts/model_params.py`:
  * `geometry.cell_size`, `geometry.dot_radius`, `geometry.dot_diameter`,
  * `geometry.layer_z:<layer>`, `geometry.cell_offset_x:<label>`,
- * `geometry.cell_offset_y:<label>`, `model.<key>` and `clock.<key>`.
+ * `geometry.cell_offset_y:<label>`, `model.<key>`, `clock.<key>` and the
+ * random defects of a Monte Carlo study, `defects.displacement`,
+ * `defects.rotation`, `defects.missing` and `defects.seed`.
  */
 export interface ParameterDescriptor {
 	id: string;
@@ -36,7 +38,65 @@ export const PARAMETER_GROUP_NAMES: Record<ParameterGroup, string> = {
 	geometry: "Geometry",
 	model: "Model settings",
 	clock: "Clock generator settings",
+	defects: "Random defects (Monte Carlo)",
 };
+
+/**
+ * Random fabrication defects of the normal and output cells. Sweeping
+ * `defects.seed` over 0..N-1 (usually as the second axis) simulates N Monte
+ * Carlo samples of every defect level; each sample keeps its pattern of
+ * defects when their size is swept.
+ */
+export function defectParameters(): ParameterDescriptor[] {
+	return [
+		{
+			id: "defects.displacement",
+			group: "defects",
+			key: "displacement",
+			name: "Random cell displacement (standard deviation)",
+			description:
+				"Every normal and output cell is displaced by a Gaussian random amount in x and in y.",
+			unit: "nm",
+			min: 0,
+			whole_num: false,
+			value: 0,
+		},
+		{
+			id: "defects.rotation",
+			group: "defects",
+			key: "rotation",
+			name: "Random cell rotation (standard deviation)",
+			description:
+				"Every normal and output cell is rotated by a Gaussian random angle.",
+			unit: "°",
+			min: 0,
+			whole_num: false,
+			value: 0,
+		},
+		{
+			id: "defects.missing",
+			group: "defects",
+			key: "missing",
+			name: "Probability of a missing cell",
+			description: "Every normal cell is left out with this probability.",
+			min: 0,
+			max: 1,
+			whole_num: false,
+			value: 0,
+		},
+		{
+			id: "defects.seed",
+			group: "defects",
+			key: "seed",
+			name: "Monte Carlo sample",
+			description:
+				"Index of the random sample; sweep it over 0..N-1 for N samples per defect level.",
+			min: 0,
+			whole_num: true,
+			value: 0,
+		},
+	];
+}
 
 function optionParameters(
 	group: "model" | "clock",

@@ -21,6 +21,9 @@ Create QCA structures in an interactive visual designer:
 - Built-in simulation models: the bistable approximation, the time-dependent coherence vector model and the quantum-mechanical ICHA model (intercellular Hartree approximation); settings dialogs are generated from the options of each model, e.g. the cell update order of the ICHA model
 - All input combinations or a custom input sequence (editable table, CSV import and export) for sequential circuits
 - Simulation in the background with progress reporting; results saved as self-contained QCS files
+- Large designs use several cores in one simulation, with results identical for any number of cores; the ICHA model computes only the ground state of each cell (3-40 times faster than QCAForge 1.1)
+- Design check before every simulation: overlapping cells, cells that nothing can drive (no neighbour, or none in the same or the previous clock zone), clock phases and inputs and outputs
+- Every result records how its iterations converged; results with unconverged samples or a diverging integration are flagged when they are opened
 
 ### Analysis
 Visualize and analyze simulation results:
@@ -29,12 +32,14 @@ Visualize and analyze simulation results:
 
 - Signal plot of clock signals and cell polarizations with zooming
 - Truth tables with per-cell clock delays
+- Export of the clock and cell polarization traces as CSV or as a Value Change Dump (VCD) for waveform viewers
 - Structure view of the dot occupancies of all cells, with a timeline that can be scrubbed or played back
 - Energy dissipation (coherence vector model): the energy dissipated to the thermal bath per clock cycle and in total, the mean dissipated power and, per cell, the energy dissipated and exchanged with the clock and the neighbouring cells; the estimates agree with QCADesigner-E ([validation](https://github.com/mihajanez/QCASim/tree/master/validation/qcadesigner#energy-dissipation))
 
 ### Robustness analysis and HPC
 - Export of every numeric geometry, model and clock parameter of a design under a stable identifier
 - Sweeps of one or two of these parameters (cell size, dot radius, cell displacement, permittivity, update order, ...), with every variant simulated and scored against the expected logic behaviour (wire, inverter, majority gate, memorizing cell, flip-flops or the truth table of the nominal design)
+- Monte Carlo studies of random fabrication defects: random displacement and rotation of the cells and missing cells, swept in size over many seeded samples, with yield and confidence intervals from `qca-sim robustness summary --per-x`
 - Correctness heat maps and contour plots, per-variant truth tables, merged aggregate maps, CSV and figure export
 - **Export for cluster**: writes a Slurm job-array job for the [FRIDA](https://docs.rdc.si/) cluster (or any Slurm cluster), run by `qca-sim robustness` with the same engine as the application; see the [HPC guide](https://github.com/mihajanez/QCASim/blob/master/hpc/frida/README.md). Partial results of a running or finished job open together and are merged.
 - [`robustness-studies/`](robustness-studies/README.md) contains designs, sweep configurations and results of robustness studies of ternary QCA structures, including campaign tables for HPC clusters.

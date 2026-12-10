@@ -48,6 +48,7 @@
 	} from "$lib/SimulationModel";
 	import {
 		collectParameters,
+		defectParameters,
 		exportModelParameters,
 		formatParameterLabel,
 		type ParameterDescriptor,
@@ -146,11 +147,14 @@
 
 	const parameters: ParameterDescriptor[] = $derived(
 		snapshot
-			? collectParameters(
-					snapshot.design.layers,
-					snapshot.design.cell_architectures,
-					effectiveModel,
-				)
+			? [
+					...collectParameters(
+						snapshot.design.layers,
+						snapshot.design.cell_architectures,
+						effectiveModel,
+					),
+					...defectParameters(),
+				]
 			: [],
 	);
 	const columns = $derived(snapshot ? getStoredColumns(snapshot.design) : []);

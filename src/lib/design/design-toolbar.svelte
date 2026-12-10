@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { startSimulation } from "$lib/Simulation";
+	import { checkDesign } from "$lib/qca-design";
 	import type { SimulationModel } from "$lib/SimulationModel";
 	import { toast } from "svelte-sonner";
 	import { createDesign } from "$lib/qca-design";
@@ -236,7 +237,26 @@
 			customInputSequence,
 			logicModality,
 		)
-			.then((design) => {
+			.then(async (design) => {
+				// Layout problems are reported, but do not stop the simulation.
+				try {
+					const issues = (await checkDesign(design)).filter(
+						(issue) => issue.severity !== "Info",
+					);
+					if (issues.length > 0)
+						toast.warning(
+							`Design check: ${issues.length} ${issues.length === 1 ? "issue" : "issues"}`,
+							{
+								description: issues
+									.slice(0, 3)
+									.map((issue) => issue.message)
+									.join("\n"),
+								duration: 10000,
+							},
+						);
+				} catch (error) {
+					console.error("Design check failed:", error);
+				}
 				startSimulation(design, resultFilename)
 					.then((filename) => {
 						onSimulationCompleted(filename);

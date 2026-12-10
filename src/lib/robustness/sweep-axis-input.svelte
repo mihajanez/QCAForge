@@ -65,7 +65,7 @@
 			: undefined,
 	);
 	const groups = $derived(
-		(["geometry", "model", "clock"] as ParameterGroup[])
+		(["geometry", "model", "clock", "defects"] as ParameterGroup[])
 			.map((group) => ({
 				group,
 				items: parameters.filter(

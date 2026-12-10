@@ -18,6 +18,10 @@
 	import DesignVisualProps from "./panels/design-visual-props.svelte";
 	import DesignVis from "./design-vis.svelte";
 	import EnergyVis, { loadEnergyReport } from "./energy-vis.svelte";
+	import { toast } from "svelte-sonner";
+	import { invoke } from "@tauri-apps/api/core";
+	import { save } from "@tauri-apps/plugin-dialog";
+	import { Button } from "$lib/components/ui/button";
 
 	interface Props {
 		qcaSimulation: QCASimulation | undefined;
@@ -165,6 +169,21 @@
 			addPanel("linePlot");
 			addPanel("designView");
 			updateActiveTab("0");
+			// Results whose iterations did not converge, or whose model
+			// reported problems, are flagged when they are opened.
+			const convergence = qcaSimulation.metadata.convergence;
+			if (convergence) {
+				const notes = [...convergence.warnings];
+				if (convergence.unconverged_samples > 0)
+					notes.unshift(
+						`${convergence.unconverged_samples} of ${qcaSimulation.metadata.num_samples} samples did not converge within ${convergence.max_iterations} iterations (first: sample ${convergence.first_unconverged_sample}); their states are unreliable.`,
+					);
+				if (notes.length > 0)
+					toast.warning("These results may be unreliable", {
+						description: notes.join("\n"),
+						duration: 15000,
+					});
+			}
 			// Simulations with an energy report (coherence vector model)
 			// also get the energy panel.
 			const sessionId = qcaSimulation.session_id;
@@ -185,6 +204,34 @@
 				.catch(() => {});
 		}
 	});
+
+	async function exportTraces() {
+		if (!qcaSimulation) return;
+		const base = qcaSimulation.filename.replace(/\.[^./\\]+$/, "");
+		const output = await save({
+			defaultPath: `${base}.csv`,
+			title: "Export traces",
+			filters: [
+				{ name: "CSV", extensions: ["csv"] },
+				{
+					name: "Value Change Dump (waveform viewers)",
+					extensions: ["vcd"],
+				},
+			],
+		});
+		if (!output) return;
+		const format = output.toLowerCase().endsWith(".vcd") ? "vcd" : "csv";
+		try {
+			await invoke("export_traces", {
+				filename: qcaSimulation.filename,
+				output,
+				format,
+			});
+			toast.success(`Traces exported (${format.toUpperCase()})`);
+		} catch (error) {
+			toast.error(`Could not export the traces: ${error}`);
+		}
+	}
 
 	function updateActiveTab(value: string) {
 		activeTab = value;
@@ -311,6 +358,19 @@
 							{/each}
 						</DropdownMenu.Content>
 					</DropdownMenu.Root>
+					<Button
+						variant="ghost"
+						size="sm"
+						class="text-muted-foreground"
+						title="Export the clock and cell polarization traces as CSV or VCD"
+						onclick={exportTraces}
+					>
+						<Icon
+							icon="material-symbols:download"
+							class="h-4 w-4"
+						/>
+						Export traces
+					</Button>
 				</Tabs.List>
 				<div class="flex-1 min-h-0 flex items-stretch">
 					{#each visuals as { Component, props }, i (resetGeneration + "-" + i)}

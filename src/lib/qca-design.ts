@@ -285,6 +285,28 @@ export async function exportQCADesignerFile(
 	})) as string[];
 }
 
+export interface DesignIssue {
+	severity: "Error" | "Warning" | "Info";
+	code: string;
+	message: string;
+	cells: { layer: number; cell: number }[];
+}
+
+/**
+ * Design rule check (QCACore's design::check): overlapping cells, cells that
+ * nothing can drive, clock phases, inputs and outputs.
+ */
+export async function checkDesign(design: QCADesign): Promise<DesignIssue[]> {
+	const qcaDesign = JSON.parse(
+		serializeQCADesignFile({
+			qca_forge_version: "",
+			design,
+			designer_properties: createDefaultDesignViewProps(),
+		}),
+	).design;
+	return (await invoke("check_design", { qcaDesign })) as DesignIssue[];
+}
+
 /** Writes a design in the format of the file's extension (.qcd or .qca). */
 export async function writeDesignFile(
 	filename: string,
