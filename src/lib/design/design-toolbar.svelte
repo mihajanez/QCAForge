@@ -251,6 +251,7 @@
 									.slice(0, 3)
 									.map((issue) => issue.message)
 									.join("\n"),
+								descriptionClass: "whitespace-pre-line",
 								duration: 10000,
 							},
 						);
