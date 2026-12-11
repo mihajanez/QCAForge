@@ -1,0 +1,17 @@
+# Additional FRIDA tests for Paper 1 (QCASim >= 1.4.0), for hpc/frida/submit-campaign.sh of QCASim.
+# Submit from robustness-studies/:  ~/QCASim/hpc/frida/submit-campaign.sh frida-paper1-tests.tsv
+# name                          design                                                   configuration                                         options
+# 1. Strong scaling of one sweep over the CPUs of one task (693-point full-resolution grid of the ternary majority gate)
+scale_c001                      designs/majority.qcd                                     runs/full-grid/t1_majority.json                       -n 1 -c 1   -t 08:00:00
+scale_c004                      designs/majority.qcd                                     runs/full-grid/t1_majority.json                       -n 1 -c 4   -t 04:00:00
+scale_c016                      designs/majority.qcd                                     runs/full-grid/t1_majority.json                       -n 1 -c 16  -t 02:00:00
+scale_c064                      designs/majority.qcd                                     runs/full-grid/t1_majority.json                       -n 1 -c 64  -t 01:00:00
+scale_c128                      designs/majority.qcd                                     runs/full-grid/t1_majority.json                       -n 1 -c 128 -t 01:00:00
+# 2. The same 128 CPUs split into job-array tasks
+scale_n004_c032                 designs/majority.qcd                                     runs/full-grid/t1_majority.json                       -n 4  -c 32 -t 01:00:00
+scale_n016_c008                 designs/majority.qcd                                     runs/full-grid/t1_majority.json                       -n 16 -c 8  -t 01:00:00
+scale_n128_c001                 designs/majority.qcd                                     runs/full-grid/t1_majority.json                       -n 128 -c 1 -t 01:00:00
+# 3. Monte Carlo yield under random fabrication defects (common random numbers: one seed = one sample at every level)
+mc_binary_majority_displacement paper1-tests/designs/USE_charac_MAJ_classic_bistable_h003.qcd  paper1-tests/runs/mc_binary_majority_displacement.json  -c 32 -t 02:00:00
+mc_binary_majority_missing      paper1-tests/designs/USE_charac_MAJ_classic_bistable_h003.qcd  paper1-tests/runs/mc_binary_majority_missing.json       -c 32 -t 02:00:00
+mc_ternary_majority_displacement designs/majority.qcd                                    paper1-tests/runs/mc_ternary_majority_displacement.json -c 32 -t 04:00:00

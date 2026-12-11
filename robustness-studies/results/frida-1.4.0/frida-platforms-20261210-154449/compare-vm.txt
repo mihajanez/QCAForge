@@ -1,0 +1,7 @@
+sweep	points	accuracy_diff	truth_diff	time_ratio_a_over_b
+e1_inverter	189	0	0	0.74
+e1_line	189	0	0	0.70
+e1_line-clocked	189	0	0	0.75
+e1_majority	189	0	0	0.78
+e1_majority-diagonal	189	0	0	0.76
+e5_memory-cell	55	0	0	0.72

@@ -1,0 +1,2 @@
+name	points	grid	missing	errors	fully_correct	mean_accuracy	min_accuracy	simulation_core_hours	wall_s	slices	file
+e5_u3_memory-cell	55	55	0	0	5	0.5318	0.1250	1.056	157.7	1	/shared/home/miha.janez/qcasim-runs/frida-order-campaign-20261210-110940/e5_u3_memory-cell/run.json

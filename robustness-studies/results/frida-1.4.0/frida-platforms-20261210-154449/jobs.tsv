@@ -1,0 +1,7 @@
+name	run_dir	sweep_job	merge_job
+e1_inverter	/shared/workspace/lrss/miha.janez/paper1-1.4.0/frida-platforms-20261210-154449/e1_inverter	248110	248111
+e1_line-clocked	/shared/workspace/lrss/miha.janez/paper1-1.4.0/frida-platforms-20261210-154449/e1_line-clocked	248112	248114
+e1_line	/shared/workspace/lrss/miha.janez/paper1-1.4.0/frida-platforms-20261210-154449/e1_line	248115	248116
+e1_majority-diagonal	/shared/workspace/lrss/miha.janez/paper1-1.4.0/frida-platforms-20261210-154449/e1_majority-diagonal	248117	248118
+e1_majority	/shared/workspace/lrss/miha.janez/paper1-1.4.0/frida-platforms-20261210-154449/e1_majority	248119	248120
+e5_memory-cell	/shared/workspace/lrss/miha.janez/paper1-1.4.0/frida-platforms-20261210-154449/e5_memory-cell	248121	248122

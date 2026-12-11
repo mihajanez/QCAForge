@@ -1,0 +1,2 @@
+name	points	grid	missing	errors	fully_correct	mean_accuracy	min_accuracy	simulation_core_hours	wall_s	slices	file
+ff_update_order	4	4	0	0	0	0.6250	0.2222	0.092	160.9	4	/shared/home/miha.janez/qcasim-runs/frida-order-campaign-20261210-110940/ff_update_order/run.json

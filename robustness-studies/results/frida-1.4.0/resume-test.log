@@ -1,0 +1,28 @@
+nohup: ignoring input
+sweep job array: 249242
+t1_majority-diagonal: 693 points in 8 tasks x 1 CPUs on partition amd -> /shared/workspace/lrss/miha.janez/paper1-1.4.0/resume-test2
+merge job: 249243
+SUBMITTED /shared/workspace/lrss/miha.janez/paper1-1.4.0/resume-test2 249242 249243
+Fri Dec 11 17:34:11 UTC 2026
+tasks 0-3 running, cancelling in 120 s
+Fri Dec 11 17:36:11 UTC 2026
+cancelled 249242_[0-3]
+== merge after the interruption
+merged 4 run files: 345 of 693 points, 0 duplicates, 348 missing
+Error: "348 grid points are missing, e.g. (ix, iy) = (0, 0), (1, 0), (2, 0), (3, 0), (8, 0), (9, 0), (10, 0), (11, 0), (16, 0), (17, 0); rerun the failed tasks or pass --allow-incomplete"
+srun: error: api: task 0: Exited with exit code 1
+sweep job array: 249251
+resubmitting 4 of 8 tasks: 0,1,2,3
+merge job: 249255
+SUBMITTED /shared/workspace/lrss/miha.janez/paper1-1.4.0/resume-test2 249251 249255
+== comparison with the uninterrupted campaign
+sweep	points	accuracy_diff	truth_diff	time_ratio_a_over_b
+t1_majority-diagonal	693	0	0	0.61
+only in one of them: e1_inverter, e1_line, e1_line-clocked, e1_majority, e1_majority-diagonal, e2_inverter, e2_line, e2_majority, e2_majority-diagonal, e3_inverter, e3_line, e3_line-clocked, e3_majority, e3_majority-diagonal, e5_memory-cell, t1_inverter, t1_line, t1_line-clocked, t1_majority, t1_memory-cell, t2_ternary-flipflop, ternary-flipflop
+== resumed tasks
+qca-sim robustness: t1_majority-diagonal (87 of 693 points, slice 0/8, 16 threads on api), resuming with 68 finished points
+qca-sim robustness: t1_majority-diagonal (87 of 693 points, slice 1/8, 16 threads on api), resuming with 68 finished points
+qca-sim robustness: t1_majority-diagonal (87 of 693 points, slice 2/8, 16 threads on api), resuming with 66 finished points
+qca-sim robustness: t1_majority-diagonal (87 of 693 points, slice 3/8, 16 threads on api), resuming with 68 finished points
+Fri Dec 11 17:39:42 UTC 2026
+done

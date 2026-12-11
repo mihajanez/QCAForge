@@ -1,0 +1,2 @@
+name	points	grid	missing	errors	fully_correct	mean_accuracy	min_accuracy	simulation_core_hours	wall_s	slices	file
+mc_ternary_majority_displacement	2600	2600	0	0	1466	0.9310	0.0741	3.668	26.6	21	/shared/workspace/lrss/miha.janez/paper1-1.4.0/frida-paper1-tests-20261211-105754/mc_ternary_majority_displacement/run.json

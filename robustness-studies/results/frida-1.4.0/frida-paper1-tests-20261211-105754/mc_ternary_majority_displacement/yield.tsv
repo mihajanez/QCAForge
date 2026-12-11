@@ -1,0 +1,13 @@
+mc_ternary_majority_displacement	0	200	200	1.0000	0.9812	1.0000	1.0000	0
+mc_ternary_majority_displacement	0.25	200	200	1.0000	0.9812	1.0000	1.0000	0
+mc_ternary_majority_displacement	0.5	200	200	1.0000	0.9812	1.0000	1.0000	0
+mc_ternary_majority_displacement	0.75	200	197	0.9850	0.9568	0.9949	0.9994	0
+mc_ternary_majority_displacement	1	200	177	0.8850	0.8334	0.9221	0.9946	0
+mc_ternary_majority_displacement	1.25	200	148	0.7400	0.6751	0.7959	0.9850	0
+mc_ternary_majority_displacement	1.5	200	119	0.5950	0.5258	0.6606	0.9700	0
+mc_ternary_majority_displacement	1.75	200	89	0.4450	0.3778	0.5143	0.9452	0
+mc_ternary_majority_displacement	2	200	60	0.3000	0.2407	0.3668	0.9161	0
+mc_ternary_majority_displacement	2.25	200	30	0.1500	0.1071	0.2061	0.8776	0
+mc_ternary_majority_displacement	2.5	200	20	0.1000	0.0657	0.1494	0.8433	1
+mc_ternary_majority_displacement	2.75	200	14	0.0700	0.0422	0.1141	0.8056	0
+mc_ternary_majority_displacement	3	200	12	0.0600	0.0347	0.1019	0.7661	0

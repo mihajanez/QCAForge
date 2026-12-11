@@ -1,0 +1,2 @@
+name	points	grid	missing	errors	fully_correct	mean_accuracy	min_accuracy	simulation_core_hours	wall_s	slices	file
+mc_binary_majority_missing	6000	6000	0	0	2701	0.6992	0.0000	0.018	0.1	47	/shared/workspace/lrss/miha.janez/paper1-1.4.0/frida-paper1-tests-20261211-105754/mc_binary_majority_missing/run.json

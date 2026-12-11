@@ -1,0 +1,6 @@
+mc_binary_majority_missing	0	1000	1000	1.0000	0.9962	1.0000	1.0000	0
+mc_binary_majority_missing	0.01	1000	770	0.7700	0.7429	0.7950	0.8884	0
+mc_binary_majority_missing	0.02	1000	586	0.5860	0.5552	0.6161	0.7956	0
+mc_binary_majority_missing	0.05	1000	277	0.2770	0.2502	0.3056	0.6258	0
+mc_binary_majority_missing	0.1	1000	68	0.0680	0.0540	0.0853	0.4890	0
+mc_binary_majority_missing	0.2	1000	0	0.0000	0.0000	0.0038	0.3966	0

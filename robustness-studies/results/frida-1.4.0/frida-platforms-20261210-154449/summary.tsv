@@ -1,0 +1,7 @@
+name	points	grid	missing	errors	fully_correct	mean_accuracy	min_accuracy	simulation_core_hours	wall_s	slices	file
+e1_inverter	189	189	0	0	132	0.8452	0.0000	0.036	5.8	2	/shared/workspace/lrss/miha.janez/paper1-1.4.0/frida-platforms-20261210-154449/e1_inverter/run.json
+e1_line-clocked	189	189	0	0	123	0.8307	0.0000	0.020	2.2	2	/shared/workspace/lrss/miha.janez/paper1-1.4.0/frida-platforms-20261210-154449/e1_line-clocked/run.json
+e1_line	189	189	0	0	139	0.8614	0.1875	0.011	2.1	2	/shared/workspace/lrss/miha.janez/paper1-1.4.0/frida-platforms-20261210-154449/e1_line/run.json
+e1_majority-diagonal	189	189	0	0	165	0.9436	0.3704	0.104	13.9	2	/shared/workspace/lrss/miha.janez/paper1-1.4.0/frida-platforms-20261210-154449/e1_majority-diagonal/run.json
+e1_majority	189	189	0	0	138	0.8695	0.0000	0.151	20.1	2	/shared/workspace/lrss/miha.janez/paper1-1.4.0/frida-platforms-20261210-154449/e1_majority/run.json
+e5_memory-cell	55	55	0	0	13	0.5852	0.2500	0.072	17.5	1	/shared/workspace/lrss/miha.janez/paper1-1.4.0/frida-platforms-20261210-154449/e5_memory-cell/run.json

@@ -1,0 +1,3 @@
+sweep	points	accuracy_diff	truth_diff	time_ratio_a_over_b
+t1_majority-diagonal	693	0	0	0.60
+only in one of them: e1_inverter, e1_line, e1_line-clocked, e1_majority, e1_majority-diagonal, e2_inverter, e2_line, e2_majority, e2_majority-diagonal, e3_inverter, e3_line, e3_line-clocked, e3_majority, e3_majority-diagonal, e5_memory-cell, t1_inverter, t1_line, t1_line-clocked, t1_majority, t1_memory-cell, t2_ternary-flipflop, ternary-flipflop

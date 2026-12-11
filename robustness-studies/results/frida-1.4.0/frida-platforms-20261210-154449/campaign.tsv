@@ -1,0 +1,12 @@
+# The global geometry sweeps and the memorizing cell (rows e1_* and e5_* of frida-campaign.tsv), to compare
+# results across platforms with QCASim hpc/frida/compare-runs.py. Choose the platform on the command line:
+#   ~/QCASim/hpc/frida/submit-campaign.sh frida-platforms.tsv -- -p nxt     # aarch64 Grace Hopper nodes gh[1-2]
+#   ~/QCASim/hpc/frida/submit-campaign.sh frida-platforms.tsv -- -p frida   # Intel/AMD GPU nodes
+# results/vm-1.4.0/ holds the same sweeps computed with QCASim 1.4.0 on an Intel Xeon virtual machine.
+# name                 design                           configuration                      options
+e1_inverter            designs/inverter.qcd             runs/cfg_e1_inverter.json          -c 32
+e1_line-clocked        designs/line-clocked.qcd         runs/cfg_e1_line-clocked.json      -c 32
+e1_line                designs/line.qcd                 runs/cfg_e1_line.json              -c 32
+e1_majority-diagonal   designs/majority-diagonal.qcd    runs/cfg_e1_majority-diagonal.json -c 32
+e1_majority            designs/majority.qcd             runs/cfg_e1_majority.json          -c 32
+e5_memory-cell         designs/memory-cell.qcd          runs/cfg_e5_memory-cell.json       -c 32

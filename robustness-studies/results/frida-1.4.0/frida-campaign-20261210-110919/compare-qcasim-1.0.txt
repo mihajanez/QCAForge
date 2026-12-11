@@ -1,0 +1,28 @@
+sweep	points	accuracy_diff	truth_diff	time_ratio_a_over_b
+e1_inverter	189	0	0	0.10
+e1_line	189	0	3	0.18
+    x=50.0 y=28.0: accuracy 0.2500 vs 0.2500
+    x=55.0 y=30.0: accuracy 0.4375 vs 0.4375
+    x=60.0 y=30.0: accuracy 0.4375 vs 0.4375
+e1_line-clocked	189	0	0	0.35
+e1_majority	189	0	0	0.21
+e1_majority-diagonal	189	0	0	0.17
+e2_inverter	52	0	0	0.16
+e2_line	52	0	0	0.27
+e2_majority	52	0	0	0.28
+e2_majority-diagonal	52	0	0	0.27
+e3_inverter	13	0	0	0.12
+e3_line	13	0	0	0.16
+e3_line-clocked	13	0	0	0.41
+e3_majority	13	0	0	0.25
+e3_majority-diagonal	13	0	0	0.39
+e5_memory-cell	55	0	0	0.55
+t1_inverter	693	0	0	0.12
+t1_line	693	0	0	0.20
+t1_line-clocked	693	0	0	0.33
+t1_majority	693	0	0	0.25
+t1_majority-diagonal	693	1	1	0.23
+    x=53.125 y=21.5: accuracy 0.5556 vs 0.5926
+t1_memory-cell	693	0	0	0.56
+t2_ternary-flipflop	91	0	0	0.03
+ternary-flipflop	1	0	0	0.04

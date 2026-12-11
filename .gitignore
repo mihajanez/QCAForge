@@ -25,6 +25,7 @@ Claude outputs/
 # Local-only files: raw cluster run directories, archives, logs, git bundles, IDE settings
 robustness-studies/frida-results*/
 robustness-studies/*.tar.gz
+robustness-studies/results/*.tgz
 robustness-studies/*.log
 *.bundle
 .idea/

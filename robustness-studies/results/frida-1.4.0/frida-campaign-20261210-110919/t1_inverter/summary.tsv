@@ -1,0 +1,2 @@
+name	points	grid	missing	errors	fully_correct	mean_accuracy	min_accuracy	simulation_core_hours	wall_s	slices	file
+t1_inverter	693	693	0	0	546	0.8950	0.5000	0.216	8.8	6	/shared/home/miha.janez/qcasim-runs/frida-campaign-20261210-110919/t1_inverter/run.json

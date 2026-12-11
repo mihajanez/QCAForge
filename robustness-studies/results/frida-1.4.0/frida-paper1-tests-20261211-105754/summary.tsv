@@ -1,0 +1,12 @@
+name	points	grid	missing	errors	fully_correct	mean_accuracy	min_accuracy	simulation_core_hours	wall_s	slices	file
+scale_c001	693	693	0	0	578	0.9269	0.4815	0.578	2080.1	1	/shared/workspace/lrss/miha.janez/paper1-1.4.0/frida-paper1-tests-20261211-105754/scale_c001/run.json
+scale_c004	693	693	0	0	578	0.9269	0.4815	0.933	841.9	1	/shared/workspace/lrss/miha.janez/paper1-1.4.0/frida-paper1-tests-20261211-105754/scale_c004/run.json
+scale_c016	693	693	0	0	578	0.9269	0.4815	0.913	206.7	1	/shared/workspace/lrss/miha.janez/paper1-1.4.0/frida-paper1-tests-20261211-105754/scale_c016/run.json
+scale_c064	693	693	0	0	578	0.9269	0.4815	0.941	57.0	1	/shared/workspace/lrss/miha.janez/paper1-1.4.0/frida-paper1-tests-20261211-105754/scale_c064/run.json
+scale_c128	693	693	0	0	578	0.9269	0.4815	0.941	30.7	1	/shared/workspace/lrss/miha.janez/paper1-1.4.0/frida-paper1-tests-20261211-105754/scale_c128/run.json
+scale_n004_c032	693	693	0	0	578	0.9269	0.4815	0.937	31.3	4	/shared/workspace/lrss/miha.janez/paper1-1.4.0/frida-paper1-tests-20261211-105754/scale_n004_c032/run.json
+scale_n016_c008	693	693	0	0	578	0.9269	0.4815	0.928	31.6	16	/shared/workspace/lrss/miha.janez/paper1-1.4.0/frida-paper1-tests-20261211-105754/scale_n016_c008/run.json
+scale_n128_c001	693	693	0	0	578	0.9269	0.4815	0.730	30.0	128	/shared/workspace/lrss/miha.janez/paper1-1.4.0/frida-paper1-tests-20261211-105754/scale_n128_c001/run.json
+mc_binary_majority_displacement	21000	21000	0	0	5234	0.6538	0.0000	0.071	0.1	165	/shared/workspace/lrss/miha.janez/paper1-1.4.0/frida-paper1-tests-20261211-105754/mc_binary_majority_displacement/run.json
+mc_binary_majority_missing	6000	6000	0	0	2701	0.6992	0.0000	0.018	0.1	47	/shared/workspace/lrss/miha.janez/paper1-1.4.0/frida-paper1-tests-20261211-105754/mc_binary_majority_missing/run.json
+mc_ternary_majority_displacement	2600	2600	0	0	1466	0.9310	0.0741	3.668	26.6	21	/shared/workspace/lrss/miha.janez/paper1-1.4.0/frida-paper1-tests-20261211-105754/mc_ternary_majority_displacement/run.json
