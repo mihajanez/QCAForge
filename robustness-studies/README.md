@@ -28,6 +28,7 @@ diameter 10 nm, dot placement radius 14 nm).
 | `results/frida-campaign/` | merged run files and `summary.tsv` of `frida-campaign.tsv`, computed on the FRIDA cluster with QCASim 1.0 |
 | `frida-platforms.tsv` | the global geometry sweeps and the memorizing cell, to repeat on other node types (e.g. the aarch64 Grace Hopper nodes) and compare |
 | `results/vm-1.4.0/` | the same sweeps computed with QCASim 1.4.0 on a 2-vCPU Intel Xeon virtual machine |
+| `results/frida-1.4.0/` | both campaigns re-run on FRIDA with QCASim 1.4.0, the aarch64 comparison, strong and thread scaling, Monte Carlo yields and the interrupted-sweep test (see its `README.md`) |
 | `frida-paper1-tests.tsv` | further FRIDA tests (QCASim ≥ 1.4.0): strong scaling of one sweep over CPUs and job-array tasks, and Monte Carlo yield of a binary and a ternary majority gate under random defects |
 | `paper1-tests/` | designs and configurations of `frida-paper1-tests.tsv` (the binary majority gate with a hold-phase tunnelling energy of 0.03 meV) |
 | `scaling/` | `make_designs.sh` writes large tiled designs (up to 46,400 cells) for timing single simulations with 1 to 64 threads (`hpc/frida/qcasim-threads.sbatch` of QCASim) |
