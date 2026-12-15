@@ -1,0 +1,19 @@
+structure	rows	model	rows equal to ICHA	rows equal to ICHA (C = D)
+line	4	cv	4	4
+line	4	bistable_seq	4	4
+line	4	bistable_sim	4	4
+line-clocked	4	cv	4	4
+line-clocked	4	bistable_seq	4	4
+line-clocked	4	bistable_sim	4	4
+inverter	4	cv	4	4
+inverter	4	bistable_seq	4	4
+inverter	4	bistable_sim	4	4
+majority	27	cv	27	27
+majority	27	bistable_seq	27	27
+majority	27	bistable_sim	27	27
+majority-diagonal	27	cv	27	27
+majority-diagonal	27	bistable_seq	27	27
+majority-diagonal	27	bistable_sim	27	27
+memory-cell	16	cv	9	13
+memory-cell	16	bistable_seq	15	15
+memory-cell	16	bistable_sim	13	13
