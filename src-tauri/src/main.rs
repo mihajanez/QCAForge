@@ -14,6 +14,7 @@ struct BuildInfo {
     git_branch: String,
     version: String,
     qca_core_version: String,
+    qca_core_commit: String,
     debug: bool,
 }
 
@@ -172,6 +173,7 @@ fn get_build_info() -> BuildInfo {
         git_branch,
         version,
         qca_core_version: qca_core::QCA_CORE_VERSION.to_string(),
+        qca_core_commit: env!("QCA_CORE_COMMIT").to_string(),
         debug,
     }
 }

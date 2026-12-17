@@ -30,6 +30,8 @@
 			if (option.descriptor.type === "NumberInput") {
 				const value = parseFloat(data[option.unique_id]);
 				if (!isNaN(value)) settings[option.unique_id] = value;
+			} else if (option.descriptor.type === "BoolInput") {
+				settings[option.unique_id] = option.unique_id in data;
 			}
 		});
 		onExport?.({ ...model, model_settings: settings });
@@ -44,6 +46,8 @@
 				if (!isNaN(value)) {
 					model.model_settings[option.unique_id] = value;
 				}
+			} else if (option.descriptor.type === "BoolInput") {
+				model.model_settings[option.unique_id] = option.unique_id in data;
 			}
 		});
 		applyCallback();
@@ -112,6 +116,17 @@
 								<span>{option.descriptor.unit}</span>
 							{/if}
 						</div>
+					</div>
+				{:else if option.descriptor.type === "BoolInput"}
+					<div class="flex items-center gap-2" title={option.description}>
+						<input
+							type="checkbox"
+							id={option.unique_id}
+							name={option.unique_id}
+							class="size-4 accent-primary"
+							checked={Boolean(model.model_settings[option.unique_id])}
+						/>
+						<Label for={option.unique_id}>{option.name}</Label>
 					</div>
 				{/if}
 			{/if}

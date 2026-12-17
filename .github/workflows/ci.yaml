@@ -60,6 +60,9 @@ jobs:
       - name: Cache Rust dependencies
         uses: Swatinem/rust-cache@v2
 
+      - name: Use the newest QCASim (qca-core from its master branch)
+        run: cargo update -p qca-core
+
       - name: Check Rust formatting
         run: cargo fmt -- --check
 

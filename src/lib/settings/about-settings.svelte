@@ -80,7 +80,8 @@
 				<div class="space-y-2">
 					<Label>QCACore Version</Label>
 					<p class="text-sm text-muted-foreground font-mono">
-						{appInfo.buildInfo.qca_core_version}
+						{appInfo.buildInfo.qca_core_version}{#if appInfo.buildInfo.qca_core_commit}
+							({appInfo.buildInfo.qca_core_commit}){/if}
 					</p>
 				</div>
 				<div class="space-y-2">

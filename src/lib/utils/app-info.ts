@@ -13,6 +13,8 @@ export interface BuildInfo {
 	git_branch: string;
 	version: string;
 	qca_core_version: string;
+	/** QCACore commit from the lock file, empty if unknown */
+	qca_core_commit: string;
 	debug: boolean;
 }
 

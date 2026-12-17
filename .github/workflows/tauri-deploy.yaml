@@ -55,6 +55,9 @@ jobs:
       - name: Cache rust dependencies
         uses: Swatinem/rust-cache@v2
 
+      - name: Use the newest QCASim (qca-core from its master branch)
+        run: cargo update -p qca-core
+
       - name: Build Tauri
         uses: tauri-apps/tauri-action@v0
         env:

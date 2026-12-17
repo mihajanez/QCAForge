@@ -78,6 +78,16 @@ Releases up to v0.4.0 (2025) are also available from the original repository, [m
    ```
    This will launch the application in development mode with hot-reload enabled.
 
+### Simulation core
+
+QCAForge always follows the `master` branch of [QCASim](https://github.com/mihajanez/QCASim): `src-tauri/Cargo.toml` takes the `qca-core` crate from that branch, and the continuous-integration and release builds update it to the newest commit before building. `Cargo.lock` records the commit used for local builds; update it to the newest QCASim with
+
+```bash
+npm run update-core        # cargo update -p qca-core
+```
+
+The QCACore version and commit of a build are shown under Settings → About.
+
 ### Building for Production
 
 ```bash
