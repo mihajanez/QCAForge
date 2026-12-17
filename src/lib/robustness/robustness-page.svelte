@@ -97,9 +97,16 @@
 		summarizeRun,
 		TRUTH_ANALYSIS_CSV,
 		validateColumns,
+		validateFsm,
+		builtinFsmSpecs,
+		cellCriticality,
+		scoredModalities,
 		supportsModality,
+		DEFAULT_MIN_DOT_CLEARANCE,
 		type AxisInfo,
 		type ExpectedBehavior,
+		type FsmSpec,
+		type PlotMetric,
 		type RobustnessConfig,
 		type RobustnessProgress,
 		type RobustnessRun,
@@ -227,6 +234,46 @@
 	});
 	let useYAxis = $state(true);
 	let expectedBehavior: ExpectedBehavior = $state("reference");
+	// Finite-state machine of the "fsm" behaviour: a built-in one or a file.
+	let fsmSpecs: [string, FsmSpec][] = $state([]);
+	let fsmChoice = $state("");
+	let fsmFileSpec: FsmSpec | undefined = $state();
+	let fsmMode: "observed" | "strict" = $state("observed");
+	let fsmInitial = $state("");
+	const fsmSpec = $derived.by((): FsmSpec | undefined => {
+		const base =
+			fsmChoice === "file"
+				? fsmFileSpec
+				: fsmSpecs.find(([name]) => name === fsmChoice)?.[1];
+		if (!base) return undefined;
+		return { ...base, mode: fsmMode, initial: fsmInitial.trim() || null };
+	});
+	$effect(() => {
+		builtinFsmSpecs()
+			.then((specs) => {
+				fsmSpecs = specs;
+				if (!fsmChoice && specs.length) fsmChoice = specs[0][0];
+			})
+			.catch(() => {});
+	});
+	async function loadFsmFile() {
+		const path = await open({
+			multiple: false,
+			filters: [{ name: "FSM specification", extensions: ["json"] }],
+		});
+		if (typeof path !== "string") return;
+		try {
+			fsmFileSpec = JSON.parse(await readTextFile(path)) as FsmSpec;
+			fsmChoice = "file";
+		} catch (e) {
+			toast.error(`Invalid FSM specification: ${e}`);
+		}
+	}
+	// Physical validity and numerical checks.
+	let checkClearance = $state(true);
+	let minDotClearance = $state(DEFAULT_MIN_DOT_CLEARANCE);
+	let checkOrders: number[] = $state([]);
+	let substepFactor = $state(1);
 
 	// The analysed design's logic modality decides which comparisons apply.
 	const snapshotModality = $derived(
@@ -304,6 +351,12 @@
 			errors.push("Choose two different parameters.");
 		const columnError = validateColumns(expectedBehavior, columns);
 		if (columnError) errors.push(columnError);
+		if (expectedBehavior === "fsm") {
+			const fsmError = validateFsm(fsmSpec, columns);
+			if (fsmError) errors.push(fsmError);
+		}
+		if (checkClearance && !(minDotClearance >= 0))
+			errors.push("The minimum dot clearance must not be negative.");
 		if (snapshotModality && !supportsModality(expectedBehavior, snapshotModality))
 			errors.push(
 				`This comparison is defined for ternary logic; the design uses ${getLogicModalityInfo(snapshotModality).name.toLowerCase()} logic.`,
@@ -400,6 +453,12 @@
 			base_name: baseName,
 			designer_properties: snapshot?.designer_properties ?? {},
 			max_threads: maxThreads > 0 ? maxThreads : null,
+			min_dot_clearance: checkClearance ? minDotClearance : null,
+			sensitivity: {
+				update_orders: [...checkOrders],
+				substep_factor: substepFactor > 1 ? Math.round(substepFactor) : null,
+			},
+			fsm: expectedBehavior === "fsm" ? (fsmSpec ?? null) : null,
 		};
 		return config;
 	}
@@ -660,7 +719,14 @@
 	let figureWidth = $state(800);
 	let figureHeight = $state(500);
 
-	const grid = $derived(run ? buildGrid(run) : undefined);
+	let plotMetric: PlotMetric = $state("accuracy");
+	const runModalities = $derived(run ? scoredModalities(run) : []);
+	$effect(() => {
+		if (plotMetric !== "accuracy" && !runModalities.includes(plotMetric))
+			plotMetric = "accuracy";
+	});
+	const grid = $derived(run ? buildGrid(run, plotMetric) : undefined);
+	const criticality = $derived(run ? cellCriticality(run) : undefined);
 	const xLabel = $derived(xLabelOverride || formatAxisLabel(run?.x) || "x");
 	const yLabel = $derived(yLabelOverride || formatAxisLabel(run?.y) || "y");
 	const nominal = $derived(
@@ -671,7 +737,7 @@
 	const selectedPoint = $derived(
 		selected && grid ? grid.points[selected.iy]?.[selected.ix] : undefined,
 	);
-	const summary = $derived(run ? summarizeRun(run) : undefined);
+	const summary = $derived(run ? summarizeRun(run, plotMetric) : undefined);
 
 	async function exportFigure() {
 		if (!run || !grid) {
@@ -698,6 +764,10 @@
 				colorScheme,
 				showValues,
 				nominal,
+				valueLabel:
+					plotMetric === "accuracy"
+						? "Accuracy"
+						: `${getLogicModalityInfo(plotMetric).name} accuracy`,
 			});
 			if (filename.toLowerCase().endsWith(".png")) {
 				await writeFile(filename, await svgToPng(markup, figureWidth, figureHeight));
@@ -860,6 +930,51 @@
 							<p class="text-xs text-muted-foreground">
 								{EXPECTED_BEHAVIORS.find((b) => b.id === expectedBehavior)?.description}
 							</p>
+							{#if expectedBehavior === "fsm"}
+								<div class="flex flex-col gap-2 rounded-md border p-2">
+									<div class="flex items-center gap-2">
+										<select
+											class="h-8 flex-1 rounded-md border border-input bg-background px-2 text-sm"
+											bind:value={fsmChoice}
+											disabled={running}
+										>
+											{#each fsmSpecs as [name, spec]}
+												<option value={name}>{spec.name || name}</option>
+											{/each}
+											{#if fsmFileSpec}
+												<option value="file">{fsmFileSpec.name || "Loaded specification"}</option>
+											{/if}
+										</select>
+										<Button size="sm" variant="secondary" onclick={loadFsmFile} disabled={running}>
+											Load…
+										</Button>
+									</div>
+									{#if fsmSpec}
+										<p class="text-xs text-muted-foreground">
+											Inputs {fsmSpec.inputs.join(", ")}; outputs {fsmSpec.outputs.join(", ")};
+											{fsmSpec.transitions.length} transition rules.
+										</p>
+									{/if}
+									<div class="flex items-center gap-2">
+										<Label for="fsm-mode" class="flex-1 text-xs">State of each row</Label>
+										<select
+											id="fsm-mode"
+											class="h-8 rounded-md border border-input bg-background px-2 text-xs"
+											bind:value={fsmMode}
+											disabled={running}
+										>
+											<option value="observed">from the previous outputs</option>
+											<option value="strict">from the machine (strict)</option>
+										</select>
+									</div>
+									{#if fsmMode === "strict"}
+										<div class="flex items-center gap-2">
+											<Label for="fsm-initial" class="flex-1 text-xs">Initial state (empty: unknown)</Label>
+											<Input id="fsm-initial" class="h-8 w-20 px-2" bind:value={fsmInitial} disabled={running} />
+										</div>
+									{/if}
+								</div>
+							{/if}
 							{#if snapshotModality}
 								<p class="text-xs text-muted-foreground">
 									Truth tables are read and scored in
@@ -931,6 +1046,41 @@
 							<div class="flex items-center gap-2">
 								<Label for="threads" class="flex-1 text-sm">Parallel simulations</Label>
 								<Input id="threads" type="number" min="1" step="1" class="h-8 w-20 px-2" bind:value={maxThreads} disabled={running} />
+							</div>
+							<div class="flex items-center gap-2">
+								<Checkbox id="check-clearance" bind:checked={checkClearance} disabled={running} />
+								<Label for="check-clearance" class="flex-1 text-sm" title="Variants whose quantum dots overlap, or are closer than this gap between their surfaces, are marked physically invalid and not simulated">
+									Skip variants with overlapping dots; minimum gap (nm)
+								</Label>
+								<Input type="number" min="0" step="0.5" class="h-8 w-20 px-2" bind:value={minDotClearance} disabled={running || !checkClearance} />
+							</div>
+							<div class="flex flex-col gap-1">
+								<p class="text-sm" title="Every variant is simulated again with these settings; a point whose outputs change is marked as numerically sensitive">
+									Numerical checks of every variant
+								</p>
+								<div class="flex flex-wrap items-center gap-3 text-xs">
+									{#each [["Sequential", 0], ["Reverse", 1], ["Random", 2], ["Simultaneous", 3]] as [name, order]}
+										<label class="flex items-center gap-1">
+											<input
+												type="checkbox"
+												class="size-3.5 accent-primary"
+												checked={checkOrders.includes(order as number)}
+												onchange={(e) => {
+													const on = (e.target as HTMLInputElement).checked;
+													checkOrders = on
+														? [...checkOrders, order as number].sort()
+														: checkOrders.filter((o) => o !== order);
+												}}
+												disabled={running}
+											/>
+											{name} order
+										</label>
+									{/each}
+								</div>
+								<div class="flex items-center gap-2">
+									<Label for="substep-factor" class="flex-1 text-xs">Also with sub-steps × (1: no)</Label>
+									<Input id="substep-factor" type="number" min="1" step="1" class="h-8 w-20 px-2" bind:value={substepFactor} disabled={running} />
+								</div>
 							</div>
 							<div class="flex items-center gap-2">
 								<Checkbox id="keep-files" bind:checked={keepFiles} disabled={running} />
@@ -1080,10 +1230,31 @@
 								{#if summary.failed > 0}
 									· <span class="text-destructive">{summary.failed} failed</span>
 								{/if}
+								{#if summary.invalid > 0}
+									· <span title="Physically invalid geometry (overlapping dots): not simulated">{summary.invalid} invalid</span>
+								{/if}
+								{#if summary.sensitive > 0}
+									· <span class="text-destructive" title="The outputs change with the cell update order or the time step">{summary.sensitive} numerically sensitive</span>
+								{/if}
+								{#if summary.unconverged > 0}
+									· <span title="Points with samples or sub-steps that did not converge">{summary.unconverged} unconverged</span>
+								{/if}
 								{#if run.cancelled}· cancelled{/if}
 							</p>
 						{/if}
 					</div>
+					{#if runModalities.length > 1}
+						<select
+							class="h-8 rounded-md border border-input bg-background px-2 text-sm"
+							title="Score shown: the run's own, or that of the rows whose inputs are values of a logic modality"
+							bind:value={plotMetric}
+						>
+							<option value="accuracy">Accuracy</option>
+							{#each runModalities as modality}
+								<option value={modality}>{getLogicModalityInfo(modality).name}</option>
+							{/each}
+						</select>
+					{/if}
 					{#if run?.y}
 						<Select.Root
 							type="single"
@@ -1142,6 +1313,9 @@
 							{showValues}
 							{nominal}
 							{selected}
+							valueLabel={plotMetric === "accuracy"
+								? "Accuracy"
+								: `${getLogicModalityInfo(plotMetric).name} accuracy`}
 							onSelect={(ix, iy) => (selected = { ix, iy })}
 						/>
 					{:else}
@@ -1164,6 +1338,32 @@
 				<p class="mb-2 font-semibold">Selected point</p>
 				{#if run}
 					<PointDetails {run} point={selectedPoint} />
+					{#if criticality}
+						<p class="mb-1 mt-4 font-semibold">Cell criticality</p>
+						<p class="mb-2 text-xs text-muted-foreground">
+							Defects of each normal cell that break the circuit.
+						</p>
+						<table class="w-full text-xs">
+							<thead>
+								<tr class="text-left text-muted-foreground">
+									<th>Cell</th>
+									<th>Position</th>
+									<th class="text-right">Failing</th>
+								</tr>
+							</thead>
+							<tbody>
+								{#each [...criticality].sort((a, b) => (b.criticality || 0) - (a.criticality || 0)) as c}
+									<tr title={c.failingDefects.join(", ")}>
+										<td>{c.cell.label || `${c.cell.index.layer}-${c.cell.index.cell}`} (#{c.cell.ordinal})</td>
+										<td>{c.cell.position[0]}, {c.cell.position[1]}</td>
+										<td class="text-right" class:text-destructive={c.failing > 0}>
+											{c.failing}/{c.defects}
+										</td>
+									</tr>
+								{/each}
+							</tbody>
+						</table>
+					{/if}
 				{:else}
 					<p class="text-sm text-muted-foreground">No analysis loaded.</p>
 				{/if}

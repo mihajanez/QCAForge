@@ -7,6 +7,7 @@ use qca_core::analysis::robustness::{
     merge_runs, run_sweep, RobustnessConfig, RobustnessProgress, RobustnessResult, RobustnessRun,
     SweepObserver, SweepOptions, SweepPoint,
 };
+use qca_core::analysis::fsm::{builtin_spec, FsmSpec, BUILTIN_SPECS};
 use qca_core::design::file::QCADesign;
 use serde::Serialize;
 use serde_json::Value;
@@ -64,6 +65,15 @@ pub fn run_robustness_analysis(
     );
     state.running.store(false, Ordering::SeqCst);
     result
+}
+
+/// The built-in finite-state machines of QCACore, by name.
+#[tauri::command]
+pub fn builtin_fsm_specs() -> Vec<(String, FsmSpec)> {
+    BUILTIN_SPECS
+        .iter()
+        .filter_map(|name| builtin_spec(name).map(|spec| (name.to_string(), spec)))
+        .collect()
 }
 
 #[tauri::command]

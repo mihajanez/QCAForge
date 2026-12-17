@@ -1,4 +1,4 @@
-import { expect, test, vi } from "vitest";
+import { describe, expect, it, test, vi } from "vitest";
 
 // Opens a Tauri store on import, which is unavailable in tests.
 vi.mock("$lib/last-directory", () => ({ lastDirectoryManager: {} }));
@@ -12,6 +12,10 @@ import {
 	rangeValues,
 	runToCsv,
 	validateColumns,
+	cellCriticality,
+	scoredModalities,
+	summarizeRun,
+	type RobustnessRun,
 } from "$lib/robustness/robustness";
 import { collectParameters } from "$lib/model-parameters";
 import { createCellArchitecture } from "$lib/CellArchitecture";
@@ -210,4 +214,64 @@ test("cluster job export", () => {
 	expect(script).toContain("--name 'it'\"'\"'s a test' \\\n");
 	expect(script).toContain("--tasks 3 \\\n");
 	expect(script.trimEnd().endsWith("design.qcd sweep.json")).toBe(true);
+});
+
+describe("criticality, modalities and invalid points", () => {
+	const point = (ix: number, iy: number, accuracy: number | null, extra = {}) => ({
+		ix,
+		iy,
+		x: ix - 1,
+		y: iy,
+		accuracy,
+		error: null,
+		truth_table: null,
+		row_accuracy: [],
+		design_file: null,
+		simulation_file: null,
+		duration_ms: 0,
+		...extra,
+	});
+	const run = {
+		format: "qcaforge-robustness-analysis",
+		version: 1,
+		name: "defects",
+		created_at: "",
+		x: { parameter: "defects.cell", name: "Defective cell", values: [-1, 0, 1] },
+		y: { parameter: "defects.kind", name: "Defect", values: [0, 1] },
+		columns: [],
+		reference_truth_table: null,
+		cancelled: false,
+		duration_ms: 0,
+		defect_cells: [
+			{ ordinal: 0, index: { layer: 0, cell: 2 }, label: "M", position: [0, 0] },
+			{ ordinal: 1, index: { layer: 0, cell: 3 }, position: [60, 0] },
+		],
+		points: [
+			point(0, 0, 1),
+			point(0, 1, 1),
+			point(1, 0, 0.5, { modality_accuracy: { binary: 1, ternary: 0.5 } }),
+			point(1, 1, 1, { modality_accuracy: { binary: 1, ternary: 1 } }),
+			point(2, 0, null, { invalid: "Invalid geometry" }),
+			point(2, 1, 0.25, { sensitivity: { checks: [], sensitive: true } }),
+		],
+	} as unknown as RobustnessRun;
+
+	it("computes the per-cell criticality", () => {
+		const c = cellCriticality(run)!;
+		expect(c[0].defects).toBe(2);
+		expect(c[0].failing).toBe(1);
+		expect(c[0].failingDefects).toEqual(["missing"]);
+		expect(c[1].defects).toBe(1);
+		expect(c[1].failingDefects).toEqual(["stuck at A"]);
+	});
+
+	it("plots the accuracy of a logic modality", () => {
+		expect(scoredModalities(run)).toEqual(["binary", "ternary"]);
+		const grid = buildGrid(run, "ternary");
+		expect(grid.values[0][1]).toBe(0.5);
+		expect(grid.values[0][0]).toBeNull();
+		const summary = summarizeRun(run);
+		expect(summary.invalid).toBe(1);
+		expect(summary.sensitive).toBe(1);
+	});
 });

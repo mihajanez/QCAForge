@@ -38,7 +38,7 @@ export const PARAMETER_GROUP_NAMES: Record<ParameterGroup, string> = {
 	geometry: "Geometry",
 	model: "Model settings",
 	clock: "Clock generator settings",
-	defects: "Random defects (Monte Carlo)",
+	defects: "Defects (Monte Carlo and enumeration)",
 };
 
 /**
@@ -94,6 +94,39 @@ export function defectParameters(): ParameterDescriptor[] {
 			min: 0,
 			whole_num: true,
 			value: 0,
+		},
+		{
+			id: "defects.cell",
+			group: "defects",
+			key: "cell",
+			name: "Defective cell (enumeration)",
+			description:
+				"Number of a normal cell (0..N-1 in layer and cell order; -1 none) that is made defective as defects.kind says; sweep it over every cell for a criticality map.",
+			min: -1,
+			whole_num: true,
+			value: -1,
+		},
+		{
+			id: "defects.kind",
+			group: "defects",
+			key: "kind",
+			name: "Defect of the defective cell",
+			description: "0 missing, 1 to 4 stuck at A, B, C or D.",
+			min: 0,
+			max: 4,
+			whole_num: true,
+			value: 0,
+		},
+		{
+			id: "defects.cell2",
+			group: "defects",
+			key: "cell2",
+			name: "Second missing cell (enumeration)",
+			description:
+				"Number of a second normal cell that is missing (-1 none), for double defects.",
+			min: -1,
+			whole_num: true,
+			value: -1,
 		},
 	];
 }

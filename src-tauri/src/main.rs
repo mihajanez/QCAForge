@@ -79,6 +79,7 @@ fn main() {
             calculate_truth_table,
             run_robustness_analysis,
             cancel_robustness_analysis,
+            builtin_fsm_specs,
             merge_robustness_runs,
             startup_frontend_ready,
             set_log_level,

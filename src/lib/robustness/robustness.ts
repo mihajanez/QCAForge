@@ -19,7 +19,8 @@ export type ExpectedBehavior =
 	| "majority"
 	| "memory_cell"
 	| "flipflop1"
-	| "ternary_flipflop";
+	| "ternary_flipflop"
+	| "fsm";
 
 export interface ExpectedBehaviorInfo {
 	id: ExpectedBehavior;
@@ -73,7 +74,73 @@ export const EXPECTED_BEHAVIORS: ExpectedBehaviorInfo[] = [
 			"Three columns (T, R, Q), scored sequentially: R = A resets Q to A; otherwise T = A holds, T = B toggles, T = C clears. Ternary logic only.",
 		modalities: ["ternary"],
 	},
+	{
+		id: "fsm",
+		name: "Finite-state machine",
+		description:
+			"Sequential circuits: every row moves a finite-state machine (a built-in one or a JSON specification) to its next state, whose outputs the row must show.",
+	},
 ];
+
+/** A finite-state machine specification (see qca_core::analysis::fsm). */
+export interface FsmSpec {
+	name?: string;
+	inputs: string[];
+	outputs: string[];
+	states?: string[];
+	initial?: string | null;
+	mode?: "observed" | "strict";
+	transitions: {
+		from?: string | string[];
+		inputs?: Record<string, string>;
+		equal?: [string, string];
+		differ?: [string, string];
+		next: string;
+	}[];
+	output?: Record<string, Record<string, string>>;
+}
+
+/** Numerical checks of every variant (other update orders, finer time steps). */
+export interface SensitivityConfig {
+	update_orders?: number[];
+	substep_factor?: number | null;
+}
+
+export interface SensitivityResult {
+	checks: {
+		setting: string;
+		differing_rows: number;
+		unconverged: number;
+		error?: string | null;
+	}[];
+	sensitive: boolean;
+}
+
+export interface PointMargins {
+	polarization_min: number;
+	polarization_mean: number;
+	energy_min?: number | null;
+	energy_mean?: number | null;
+}
+
+export interface DefectCellInfo {
+	ordinal: number;
+	index: { layer: number; cell: number };
+	label?: string | null;
+	position: [number, number];
+}
+
+/** Names of the values of `defects.kind`. */
+export const DEFECT_TYPE_NAMES = [
+	"missing",
+	"stuck at A",
+	"stuck at B",
+	"stuck at C",
+	"stuck at D",
+];
+
+/** Default smallest gap between dot surfaces (nm) of a valid variant. */
+export const DEFAULT_MIN_DOT_CLEARANCE = 0;
 
 export interface TruthTableThresholds {
 	clock: number;
@@ -105,6 +172,10 @@ export interface RobustnessConfig {
 	max_threads: number | null;
 	/** Only this slice of the sweep (set by `qca-sim robustness run --slice`). */
 	slice?: SweepSlice | null;
+	/** Smallest gap between dot surfaces (nm); null turns the check off. */
+	min_dot_clearance?: number | null;
+	sensitivity?: SensitivityConfig;
+	fsm?: FsmSpec | null;
 }
 
 /** Every `count`-th point of the sweep grid, starting at point `index`. */
@@ -139,6 +210,14 @@ export interface SweepPoint {
 	design_file: string | null;
 	simulation_file: string | null;
 	duration_ms: number;
+	unconverged_samples?: number;
+	unconverged_substeps?: number;
+	/** Why the variant is physically invalid (not simulated). */
+	invalid?: string | null;
+	/** Accuracy in each logic modality the inputs cover. */
+	modality_accuracy?: Partial<Record<LogicModality, number>>;
+	margins?: PointMargins | null;
+	sensitivity?: SensitivityResult | null;
 }
 
 export interface RobustnessColumn {
@@ -157,6 +236,7 @@ export interface RobustnessResult {
 	points: SweepPoint[];
 	cancelled: boolean;
 	duration_ms: number;
+	defect_cells?: DefectCellInfo[];
 }
 
 export interface RobustnessProgress {
@@ -197,6 +277,8 @@ export interface RobustnessRun {
 	cpu_ms?: number;
 	/** The slices (cluster array tasks) a merged run was combined from. */
 	slices?: RunSliceInfo[];
+	/** The cells `defects.cell` selects (defect enumerations). */
+	defect_cells?: DefectCellInfo[];
 }
 
 export interface MergedRuns {
@@ -372,7 +454,27 @@ export function validateColumns(
 			return n === 3
 				? undefined
 				: `Needs exactly 3 input/output cells, the design has ${n}.`;
+		case "fsm":
+			return n >= 1 ? undefined : "The design needs input/output cells.";
 	}
+}
+
+/** Mirrors FsmSpec::compile: the labels the machine uses must be columns. */
+export function validateFsm(
+	spec: FsmSpec | null | undefined,
+	columns: RobustnessColumn[],
+): string | undefined {
+	if (!spec) return "Choose a built-in machine or load a specification.";
+	const labels = new Set(columns.map((c) => c.label));
+	const missing = [...spec.inputs, ...spec.outputs].filter((l) => !labels.has(l));
+	if (missing.length)
+		return `The machine uses ${missing.join(", ")}, which ${missing.length === 1 ? "is" : "are"} not an input/output label of the design.`;
+	return undefined;
+}
+
+/** Built-in finite-state machines of QCACore. */
+export function builtinFsmSpecs(): Promise<[string, FsmSpec][]> {
+	return invoke("builtin_fsm_specs");
 }
 
 export function runRobustnessAnalysis(
@@ -517,7 +619,29 @@ export interface AccuracyGrid {
 	points: (SweepPoint | undefined)[][];
 }
 
-export function buildGrid(run: RobustnessRun): AccuracyGrid {
+/** What the plot shows: the run's own accuracy or that in one logic modality. */
+export type PlotMetric = "accuracy" | LogicModality;
+
+export function pointMetric(point: SweepPoint, metric: PlotMetric): number | null {
+	if (metric === "accuracy") return point.accuracy;
+	return point.modality_accuracy?.[metric] ?? null;
+}
+
+/** Logic modalities that points of the run were scored in. */
+export function scoredModalities(run: RobustnessRun): LogicModality[] {
+	const found = new Set<LogicModality>();
+	for (const p of run.points)
+		for (const m of Object.keys(p.modality_accuracy ?? {}))
+			found.add(m as LogicModality);
+	return (["binary", "ternary", "quaternary"] as LogicModality[]).filter((m) =>
+		found.has(m),
+	);
+}
+
+export function buildGrid(
+	run: RobustnessRun,
+	metric: PlotMetric = "accuracy",
+): AccuracyGrid {
 	const xs = run.x.values;
 	const ys = run.y?.values;
 	const rows = ys?.length ?? 1;
@@ -530,24 +654,81 @@ export function buildGrid(run: RobustnessRun): AccuracyGrid {
 	);
 	for (const point of run.points) {
 		if (point.iy >= rows || point.ix >= xs.length) continue;
-		values[point.iy][point.ix] = point.accuracy;
+		values[point.iy][point.ix] = pointMetric(point, metric);
 		points[point.iy][point.ix] = point;
 	}
 	return { xs, ys, values, points };
 }
 
-export function summarizeRun(run: RobustnessRun) {
+export function summarizeRun(run: RobustnessRun, metric: PlotMetric = "accuracy") {
 	const accuracies = run.points
-		.map((p) => p.accuracy)
+		.map((p) => pointMetric(p, metric))
 		.filter((a): a is number => a !== null);
 	const failed = run.points.filter((p) => p.error).length;
 	return {
 		count: run.points.length,
 		failed,
+		invalid: run.points.filter((p) => p.invalid).length,
+		sensitive: run.points.filter((p) => p.sensitivity?.sensitive).length,
+		unconverged: run.points.filter(
+			(p) => (p.unconverged_samples ?? 0) + (p.unconverged_substeps ?? 0) > 0,
+		).length,
 		fullyCorrect: accuracies.filter((a) => a >= 1 - 1e-9).length,
 		mean: accuracies.length
 			? accuracies.reduce((a, b) => a + b, 0) / accuracies.length
 			: undefined,
 		min: accuracies.length ? Math.min(...accuracies) : undefined,
 	};
+}
+
+export interface CellCriticality {
+	cell: DefectCellInfo;
+	defects: number;
+	failing: number;
+	criticality: number;
+	meanAccuracy: number;
+	failingDefects: string[];
+}
+
+/** Per-cell criticality of a defect enumeration (mirrors qca_core's cell_criticality). */
+export function cellCriticality(run: RobustnessRun): CellCriticality[] | undefined {
+	const onX = run.x.parameter === "defects.cell";
+	const onY = run.y?.parameter === "defects.cell";
+	if ((!onX && !onY) || !run.defect_cells?.length) return undefined;
+	const other = onX ? run.y : run.x;
+	const result: CellCriticality[] = run.defect_cells.map((cell) => ({
+		cell,
+		defects: 0,
+		failing: 0,
+		criticality: NaN,
+		meanAccuracy: NaN,
+		failingDefects: [],
+	}));
+	const sums = result.map(() => 0);
+	for (const p of run.points) {
+		const cellValue = onX ? p.x : (p.y ?? -1);
+		const otherValue = onX ? p.y : p.x;
+		if (cellValue < -0.5 || p.accuracy === null) continue;
+		const i = Math.round(cellValue);
+		const entry = result[i];
+		if (!entry) continue;
+		entry.defects++;
+		sums[i] += p.accuracy;
+		if (p.accuracy < 1 - 1e-9) {
+			entry.failing++;
+			let name = "missing";
+			if (other?.parameter === "defects.kind" && otherValue !== null)
+				name = DEFECT_TYPE_NAMES[Math.round(otherValue)] ?? "?";
+			else if (other?.parameter === "defects.cell2" && otherValue !== null && otherValue >= 0)
+				name = `missing with cell ${Math.round(otherValue)}`;
+			entry.failingDefects.push(name);
+		}
+	}
+	result.forEach((entry, i) => {
+		if (entry.defects > 0) {
+			entry.meanAccuracy = sums[i] / entry.defects;
+			entry.criticality = entry.failing / entry.defects;
+		}
+	});
+	return result;
 }

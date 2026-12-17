@@ -22,8 +22,9 @@ Create QCA structures in an interactive visual designer:
 - All input combinations or a custom input sequence (editable table, CSV import and export) for sequential circuits
 - Simulation in the background with progress reporting; results saved as self-contained QCS files
 - Large designs use several cores in one simulation, with results identical for any number of cores; the ICHA model computes only the ground state of each cell (3-40 times faster than QCAForge 1.1)
-- Design check before every simulation: overlapping cells, cells that nothing can drive (no neighbour, or none in the same or the previous clock zone), clock phases and inputs and outputs
-- Every result records how its iterations converged; results with unconverged samples or a diverging integration are flagged when they are opened
+- Physically consistent quasi-static switching: hold-phase latching (ICHA, bistable and coherence vector models) and time sub-steps between the recorded samples (ICHA and bistable models), so that results do not depend on the cell update order or the time resolution
+- Design check before every simulation: overlapping cells and overlapping quantum dots, cells that nothing can drive (no neighbour, or none in the same or the previous clock zone), clock phases and inputs and outputs
+- Every result records how its iterations converged; results with unconverged samples or sub-steps or a diverging integration are flagged when they are opened
 
 ### Analysis
 Visualize and analyze simulation results:
@@ -38,9 +39,12 @@ Visualize and analyze simulation results:
 
 ### Robustness analysis and HPC
 - Export of every numeric geometry, model and clock parameter of a design under a stable identifier
-- Sweeps of one or two of these parameters (cell size, dot radius, cell displacement, permittivity, update order, ...), with every variant simulated and scored against the expected logic behaviour (wire, inverter, majority gate, memorizing cell, flip-flops or the truth table of the nominal design)
+- Sweeps of one or two of these parameters (cell size, dot radius, cell displacement, permittivity, update order, sub-steps, ...), with every variant simulated and scored against the expected logic behaviour (wire, inverter, majority gate, memorizing cell, flip-flops, a finite-state machine for sequential circuits, or the truth table of the nominal design)
+- Every point scored at once in each logic modality its inputs cover (binary, ternary and quaternary maps of one quaternary sweep), with its polarization and energy margins
+- Variants with overlapping quantum dots are marked physically invalid and not simulated; optional numerical checks resimulate every variant with other update orders and finer time steps and mark numerically sensitive points
+- Exhaustive enumeration of single and double cell defects (missing, stuck at A-D) with a per-cell criticality table
 - Monte Carlo studies of random fabrication defects: random displacement and rotation of the cells and missing cells, swept in size over many seeded samples, with yield and confidence intervals from `qca-sim robustness summary --per-x`
-- Correctness heat maps and contour plots, per-variant truth tables, merged aggregate maps, CSV and figure export
+- Correctness heat maps and contour plots, per-variant truth tables, merged aggregate maps, CSV and figure export; journal figures and LaTeX tables from run files with QCASim's `scripts/publication.py`
 - **Export for cluster**: writes a Slurm job-array job for the [FRIDA](https://docs.rdc.si/) cluster (or any Slurm cluster), run by `qca-sim robustness` with the same engine as the application; see the [HPC guide](https://github.com/mihajanez/QCASim/blob/master/hpc/frida/README.md). Partial results of a running or finished job open together and are merged.
 - [`robustness-studies/`](robustness-studies/README.md) contains designs, sweep configurations and results of robustness studies of ternary QCA structures, including campaign tables for HPC clusters.
 

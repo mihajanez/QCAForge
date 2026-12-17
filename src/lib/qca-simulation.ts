@@ -102,6 +102,9 @@ export interface QCASimulationMetadata {
 		most_iterations: number;
 		unconverged_samples: number;
 		first_unconverged_sample: number | null;
+		/** Intermediate time sub-steps that did not converge (QCASim 1.5). */
+		unconverged_substeps?: number;
+		first_unconverged_substep_sample?: number | null;
 		warnings: string[];
 	};
 }

@@ -178,6 +178,10 @@
 					notes.unshift(
 						`${convergence.unconverged_samples} of ${qcaSimulation.metadata.num_samples} samples did not converge within ${convergence.max_iterations} iterations (first: sample ${convergence.first_unconverged_sample}); their states are unreliable.`,
 					);
+				if ((convergence.unconverged_substeps ?? 0) > 0)
+					notes.push(
+						`${convergence.unconverged_substeps} intermediate time sub-steps did not converge (first in sample ${convergence.first_unconverged_substep_sample}); the switching between samples may be unreliable.`,
+					);
 				if (notes.length > 0)
 					toast.warning("These results may be unreliable", {
 						description: notes.join("\n"),

@@ -43,6 +43,8 @@ export interface PlotOptions {
 	selected?: { ix: number; iy: number };
 	palette: PlotPalette;
 	fontSize?: number;
+	/** Colour bar title (default "Accuracy"). */
+	valueLabel?: string;
 }
 
 export interface PlotHandlers {
@@ -231,7 +233,18 @@ export function drawAccuracyPlot(
 						.attr("width", cw + 0.5)
 						.attr("height", ch + 0.5)
 						.attr("fill", fill);
-					if (point?.error) {
+					if (point?.invalid) {
+						plot.append("text")
+							.attr("x", x + cw / 2)
+							.attr("y", y + ch / 2)
+							.attr("text-anchor", "middle")
+							.attr("dominant-baseline", "central")
+							.attr("fill", palette.foreground)
+							.attr("opacity", 0.55)
+							.text("⊘")
+							.append("title")
+							.text(point.invalid);
+					} else if (point?.error) {
 						plot.append("text")
 							.attr("x", x + cw / 2)
 							.attr("y", y + ch / 2)
@@ -240,7 +253,19 @@ export function drawAccuracyPlot(
 							.attr("fill", palette.error)
 							.attr("font-weight", "bold")
 							.text("×");
-					} else if (
+					}
+					if (point?.sensitivity?.sensitive) {
+						// Numerically sensitive: a corner mark.
+						const size = Math.min(cw, ch) * 0.35;
+						plot.append("path")
+							.attr("d", `M${x + cw - size},${y} L${x + cw},${y} L${x + cw},${y + size} Z`)
+							.attr("fill", palette.error)
+							.append("title")
+							.text("The outputs change with the update order or the time step");
+					}
+					if (
+						!point?.invalid &&
+						!point?.error &&
 						options.showValues &&
 						value !== null &&
 						cw > fontSize * 2.4 &&
@@ -309,7 +334,7 @@ export function drawAccuracyPlot(
 			.attr("transform", `translate(${barX + barW + 44},${h / 2}) rotate(90)`)
 			.attr("text-anchor", "middle")
 			.attr("fill", palette.foreground)
-			.text("Accuracy");
+			.text(options.valueLabel ?? "Accuracy");
 	} else {
 		const values = grid.values[0] ?? [];
 		const extent = d3.extent(grid.xs) as [number, number];

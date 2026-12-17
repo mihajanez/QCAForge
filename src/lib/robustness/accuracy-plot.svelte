@@ -19,6 +19,7 @@
 		showValues: boolean;
 		nominal?: { x: number; y?: number };
 		selected?: { ix: number; iy: number };
+		valueLabel?: string;
 		onSelect?: (ix: number, iy: number) => void;
 	}
 
@@ -31,6 +32,7 @@
 		showValues,
 		nominal,
 		selected,
+		valueLabel,
 		onSelect,
 	}: Props = $props();
 
@@ -87,6 +89,7 @@
 				showValues,
 				nominal,
 				selected,
+				valueLabel,
 				palette: themePalette(),
 			},
 			{

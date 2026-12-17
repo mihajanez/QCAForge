@@ -53,11 +53,56 @@
 					? "–"
 					: `${(point.accuracy * 100).toFixed(1)} %`}
 			</dd>
+			{#each Object.entries(point.modality_accuracy ?? {}) as [modality, value]}
+				<dt class="text-muted-foreground capitalize">{modality} rows</dt>
+				<dd>{(value * 100).toFixed(1)} %</dd>
+			{/each}
+			{#if point.margins}
+				<dt class="text-muted-foreground" title="How far the output polarization exceeds what a value needs (negative: an output cannot be read)">Polarization margin</dt>
+				<dd>min {point.margins.polarization_min.toFixed(3)}, mean {point.margins.polarization_mean.toFixed(3)}</dd>
+				{#if point.margins.energy_min !== null && point.margins.energy_min !== undefined}
+					<dt class="text-muted-foreground" title="How far the lowest charge configuration of another logic state lies above that of the output's state, in the field of its neighbours">Energy margin</dt>
+					<dd>min {point.margins.energy_min.toPrecision(3)} meV, mean {point.margins.energy_mean?.toPrecision(3)} meV</dd>
+				{/if}
+			{/if}
+			{#if (point.unconverged_samples ?? 0) > 0 || (point.unconverged_substeps ?? 0) > 0}
+				<dt class="text-muted-foreground">Unconverged</dt>
+				<dd class="text-destructive">
+					{point.unconverged_samples ?? 0} samples, {point.unconverged_substeps ?? 0} sub-steps
+				</dd>
+			{/if}
 			{#if point.duration_ms > 0}
 				<dt class="text-muted-foreground">Simulation time</dt>
 				<dd>{(point.duration_ms / 1000).toFixed(2)} s</dd>
 			{/if}
 		</dl>
+
+		{#if point.invalid}
+			<p class="rounded-md border p-2 text-muted-foreground">
+				Not simulated: {point.invalid}
+			</p>
+		{/if}
+
+		{#if point.sensitivity}
+			<div class="rounded-md border p-2 {point.sensitivity.sensitive ? 'border-destructive' : ''}">
+				<p class={point.sensitivity.sensitive ? "font-medium text-destructive" : "font-medium"}>
+					{point.sensitivity.sensitive
+						? "Numerically sensitive: the outputs change"
+						: "Not numerically sensitive"}
+				</p>
+				<ul class="text-xs text-muted-foreground">
+					{#each point.sensitivity.checks as check}
+						<li>
+							{check.setting}:
+							{check.error
+								? check.error
+								: `${check.differing_rows} row${check.differing_rows === 1 ? "" : "s"} differ`}
+							{#if check.unconverged > 0}({check.unconverged} unconverged){/if}
+						</li>
+					{/each}
+				</ul>
+			</div>
+		{/if}
 
 		{#if point.error}
 			<p class="rounded-md border border-destructive p-2 text-destructive">
