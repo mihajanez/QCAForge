@@ -1,0 +1,5 @@
+task 0 of 1 on ana, 16 CPUs
+qca-sim robustness: smoke_p1_memory-cell_conv-substeps (16 of 16 points, 16 threads on ana)
+[    48.5 s] 16/16 points (100.0 %)
+wrote /shared/workspace/lrss/miha.janez/qcasim-runs/00-smoke-20261218-071938/smoke_p1_memory-cell_conv-substeps/parts/run.json: 16 points, 0 errors, wall 48.5 s, simulation time 397.3 s
+warning: 1 points have samples that did not converge within the iteration limit

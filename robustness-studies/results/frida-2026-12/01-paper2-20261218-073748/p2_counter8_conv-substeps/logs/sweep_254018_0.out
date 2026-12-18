@@ -1,0 +1,4 @@
+task 0 of 1 on api, 20 CPUs
+qca-sim robustness: p2_counter8_conv-substeps (16 of 16 points, 20 threads on api)
+[    42.2 s] 17/17 points (100.0 %)
+wrote /shared/workspace/lrss/miha.janez/qcasim-runs/01-paper2-20261218-073748/p2_counter8_conv-substeps/parts/run.json: 16 points, 0 errors, wall 42.2 s, simulation time 206.5 s

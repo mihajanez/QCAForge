@@ -1,0 +1,4 @@
+merged 2 run files: 143 of 143 points, 0 duplicates, 0 missing
+wrote /shared/workspace/lrss/miha.janez/qcasim-runs/03-paper1-check-20261218-073858/p1_memory-cell_fine/run.json: 0 fully correct, 0 with errors; simulation time 0.53 core-hours, longest slice 62.7 s
+name	points	grid	missing	errors	fully_correct	mean_accuracy	min_accuracy	simulation_core_hours	wall_s	slices	file	invalid	unconverged	sensitive	correct_binary	correct_ternary	correct_quaternary	min_polarization_margin	min_energy_margin_meV
+p1_memory-cell_fine	143	143	0	0	0	0.6765	0.2500	0.529	62.7	2	/shared/workspace/lrss/miha.janez/qcasim-runs/03-paper1-check-20261218-073858/p1_memory-cell_fine/run.json	52	0	0	2	0	-	0.1000	0.0017

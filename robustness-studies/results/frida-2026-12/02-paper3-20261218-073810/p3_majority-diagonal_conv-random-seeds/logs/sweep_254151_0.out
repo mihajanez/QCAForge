@@ -1,0 +1,4 @@
+task 0 of 1 on api, 20 CPUs
+qca-sim robustness: p3_majority-diagonal_conv-random-seeds (40 of 40 points, 20 threads on api)
+[    34.2 s] 40/40 points (100.0 %)
+wrote /shared/workspace/lrss/miha.janez/qcasim-runs/02-paper3-20261218-073810/p3_majority-diagonal_conv-random-seeds/parts/run.json: 40 points, 0 errors, wall 34.2 s, simulation time 680.5 s

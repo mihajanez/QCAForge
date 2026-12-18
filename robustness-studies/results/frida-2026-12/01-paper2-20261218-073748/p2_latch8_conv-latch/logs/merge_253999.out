@@ -1,0 +1,4 @@
+merged 1 run files: 24 of 24 points, 0 duplicates, 0 missing
+wrote /shared/workspace/lrss/miha.janez/qcasim-runs/01-paper2-20261218-073748/p2_latch8_conv-latch/run.json: 16 fully correct, 0 with errors; simulation time 0.12 core-hours, longest slice 47.5 s
+name	points	grid	missing	errors	fully_correct	mean_accuracy	min_accuracy	simulation_core_hours	wall_s	slices	file	invalid	unconverged	sensitive	correct_binary	correct_ternary	correct_quaternary	min_polarization_margin	min_energy_margin_meV
+p2_latch8_conv-latch	24	24	0	0	16	0.8264	0.4583	0.122	47.5	1	/shared/workspace/lrss/miha.janez/qcasim-runs/01-paper2-20261218-073748/p2_latch8_conv-latch/run.json	0	1	0	16	16	16	-0.0283	0.0067

@@ -1,0 +1,4 @@
+merged 1 run files: 20 of 20 points, 0 duplicates, 0 missing
+wrote /shared/workspace/lrss/miha.janez/qcasim-runs/02-paper3-20261218-073810/p3_line_conv-nolatch-samples/run.json: 0 fully correct, 0 with errors; simulation time 0.01 core-hours, longest slice 4.7 s
+name	points	grid	missing	errors	fully_correct	mean_accuracy	min_accuracy	simulation_core_hours	wall_s	slices	file	invalid	unconverged	sensitive	correct_binary	correct_ternary	correct_quaternary	min_polarization_margin	min_energy_margin_meV
+p3_line_conv-nolatch-samples	20	20	0	0	0	0.7500	0.7500	0.011	4.7	1	/shared/workspace/lrss/miha.janez/qcasim-runs/02-paper3-20261218-073810/p3_line_conv-nolatch-samples/run.json	0	0	0	20	20	0	0.1000	0.0479

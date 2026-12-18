@@ -1,0 +1,2 @@
+name	points	grid	missing	errors	fully_correct	mean_accuracy	min_accuracy	simulation_core_hours	wall_s	slices	file	invalid	unconverged	sensitive	correct_binary	correct_ternary	correct_quaternary	min_polarization_margin	min_energy_margin_meV
+p2_counter8_geometry	143	143	0	0	38	0.6003	0.1667	0.385	45.6	2	/shared/workspace/lrss/miha.janez/qcasim-runs/01-paper2-20261218-073748/p2_counter8_geometry/run.json	52	0	0	38	38	38	0.1000	-0.2906

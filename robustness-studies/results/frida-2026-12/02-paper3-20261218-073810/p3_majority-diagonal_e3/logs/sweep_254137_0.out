@@ -1,0 +1,5 @@
+task 0 of 1 on api, 13 CPUs
+qca-sim robustness: p3_majority-diagonal_e3 (13 of 13 points, 13 threads on api)
+[    27.3 s] 13/13 points (100.0 %)
+[    27.3 s] 13/13 points (100.0 %)
+wrote /shared/workspace/lrss/miha.janez/qcasim-runs/02-paper3-20261218-073810/p3_majority-diagonal_e3/parts/run.json: 13 points, 0 errors, wall 27.2 s, simulation time 291.9 s

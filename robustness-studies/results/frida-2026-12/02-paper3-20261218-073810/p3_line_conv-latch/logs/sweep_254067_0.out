@@ -1,0 +1,4 @@
+task 0 of 1 on api, 20 CPUs
+qca-sim robustness: p3_line_conv-latch (24 of 24 points, 20 threads on api)
+[     3.2 s] 24/24 points (100.0 %)
+wrote /shared/workspace/lrss/miha.janez/qcasim-runs/02-paper3-20261218-073810/p3_line_conv-latch/parts/run.json: 24 points, 0 errors, wall 3.2 s, simulation time 41.0 s

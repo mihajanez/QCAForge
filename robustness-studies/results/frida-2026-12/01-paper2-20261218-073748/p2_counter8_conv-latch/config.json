@@ -1,0 +1,29 @@
+{
+ "x_axis": {
+  "parameter": "model.hold_latch_energy",
+  "values": [
+   -1,
+   0,
+   0.005,
+   0.01,
+   0.02,
+   0.05
+  ]
+ },
+ "y_axis": {
+  "parameter": "model.update_order",
+  "values": [
+   0,
+   1,
+   2,
+   3
+  ]
+ },
+ "expected_behavior": "reference",
+ "cell_clock_delays": {},
+ "thresholds": {
+  "clock": 0.05,
+  "logical": 0.05,
+  "value": 0.8
+ }
+}

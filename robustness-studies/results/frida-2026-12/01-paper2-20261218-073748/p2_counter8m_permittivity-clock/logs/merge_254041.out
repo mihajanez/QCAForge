@@ -1,0 +1,4 @@
+merged 1 run files: 65 of 65 points, 0 duplicates, 0 missing
+wrote /shared/workspace/lrss/miha.janez/qcasim-runs/01-paper2-20261218-073748/p2_counter8m_permittivity-clock/run.json: 65 fully correct, 0 with errors; simulation time 0.25 core-hours, longest slice 44.0 s
+name	points	grid	missing	errors	fully_correct	mean_accuracy	min_accuracy	simulation_core_hours	wall_s	slices	file	invalid	unconverged	sensitive	correct_binary	correct_ternary	correct_quaternary	min_polarization_margin	min_energy_margin_meV
+p2_counter8m_permittivity-clock	65	65	0	0	65	1.0000	1.0000	0.249	44.0	1	/shared/workspace/lrss/miha.janez/qcasim-runs/01-paper2-20261218-073748/p2_counter8m_permittivity-clock/run.json	0	0	0	65	65	65	0.1000	0.0014

@@ -1,0 +1,9 @@
+task 1 of 4 on api, 32 CPUs
+qca-sim robustness: p3_majority_mc (325 of 1300 points, slice 1/4, 32 threads on api)
+[    60.1 s] slice 1/4: 32/325 points (17.5 %), ETA 283 s
+[   120.1 s] slice 1/4: 96/325 points (35.9 %), ETA 214 s
+[   180.2 s] slice 1/4: 160/325 points (53.2 %), ETA 158 s
+[   240.4 s] slice 1/4: 220/325 points (71.6 %), ETA 95 s
+[   300.6 s] slice 1/4: 276/325 points (89.1 %), ETA 37 s
+[   349.2 s] slice 1/4: 325/325 points (100.0 %)
+wrote /shared/workspace/lrss/miha.janez/qcasim-runs/02-paper3-20261218-073810/p3_majority_mc/parts/run.part-1-of-4.json: 325 points, 0 errors, wall 349.2 s, simulation time 10689.1 s

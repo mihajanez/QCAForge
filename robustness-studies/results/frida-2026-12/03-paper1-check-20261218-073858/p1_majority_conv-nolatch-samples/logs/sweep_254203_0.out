@@ -1,0 +1,5 @@
+task 0 of 1 on api, 20 CPUs
+qca-sim robustness: p1_majority_conv-nolatch-samples (20 of 20 points, 20 threads on api)
+[    60.1 s] 16/20 points (97.0 %), ETA 2 s
+[    77.8 s] 20/20 points (100.0 %)
+wrote /shared/workspace/lrss/miha.janez/qcasim-runs/03-paper1-check-20261218-073858/p1_majority_conv-nolatch-samples/parts/run.json: 20 points, 0 errors, wall 77.8 s, simulation time 621.6 s

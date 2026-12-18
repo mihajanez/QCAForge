@@ -1,0 +1,10 @@
+task 0 of 1 on api, 91 CPUs
+qca-sim robustness: p1_ternary-flipflop_t2 (91 of 91 points, 91 threads on api)
+[    60.0 s] 26/91 points (51.9 %), ETA 56 s
+[   120.2 s] 34/91 points (74.4 %), ETA 41 s
+[   180.2 s] 54/91 points (90.5 %), ETA 19 s
+[   240.4 s] 75/91 points (97.9 %), ETA 5 s
+[   300.5 s] 90/91 points (99.9 %), ETA 0 s
+[   315.9 s] 91/91 points (100.0 %)
+wrote /shared/workspace/lrss/miha.janez/qcasim-runs/03-paper1-check-20261218-073858/p1_ternary-flipflop_t2/parts/run.json: 91 points, 0 errors, wall 315.9 s, simulation time 12482.7 s
+warning: 3 points have samples that did not converge within the iteration limit

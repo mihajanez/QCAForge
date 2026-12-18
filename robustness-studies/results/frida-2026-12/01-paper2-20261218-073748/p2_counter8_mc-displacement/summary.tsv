@@ -1,0 +1,2 @@
+name	points	grid	missing	errors	fully_correct	mean_accuracy	min_accuracy	simulation_core_hours	wall_s	slices	file	invalid	unconverged	sensitive	correct_binary	correct_ternary	correct_quaternary	min_polarization_margin	min_energy_margin_meV
+p2_counter8_mc-displacement	2600	2600	0	0	1125	0.6512	0.0000	9.311	155.6	8	/shared/workspace/lrss/miha.janez/qcasim-runs/01-paper2-20261218-073748/p2_counter8_mc-displacement/run.json	0	0	0	1127	1125	1125	0.1000	0.0006

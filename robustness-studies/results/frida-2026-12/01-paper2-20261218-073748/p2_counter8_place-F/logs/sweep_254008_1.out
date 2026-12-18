@@ -1,0 +1,5 @@
+task 1 of 3 on api, 32 CPUs
+qca-sim robustness: p2_counter8_place-F (96 of 289 points, slice 1/3, 32 threads on api)
+[    44.7 s] slice 1/3: 97/97 points (100.0 %)
+[    44.7 s] slice 1/3: 97/97 points (100.0 %)
+wrote /shared/workspace/lrss/miha.janez/qcasim-runs/01-paper2-20261218-073748/p2_counter8_place-F/parts/run.part-1-of-3.json: 96 points, 0 errors, wall 44.7 s, simulation time 1128.5 s

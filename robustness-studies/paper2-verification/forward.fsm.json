@@ -1,0 +1,429 @@
+{
+ "name": "forward (bitwise majority, loop map)",
+ "inputs": [
+  "X",
+  "Z"
+ ],
+ "outputs": [
+  "M",
+  "Q"
+ ],
+ "states": [
+  "A",
+  "B",
+  "C",
+  "D"
+ ],
+ "mode": "strict",
+ "transitions": [
+  {
+   "equal": [
+    "X",
+    "Z"
+   ],
+   "next": "$X"
+  },
+  {
+   "from": "A",
+   "inputs": {
+    "X": "A",
+    "Z": "B"
+   },
+   "next": "D"
+  },
+  {
+   "from": "A",
+   "inputs": {
+    "X": "A",
+    "Z": "C"
+   },
+   "next": "A"
+  },
+  {
+   "from": "A",
+   "inputs": {
+    "X": "A",
+    "Z": "D"
+   },
+   "next": "D"
+  },
+  {
+   "from": "A",
+   "inputs": {
+    "X": "B",
+    "Z": "A"
+   },
+   "next": "D"
+  },
+  {
+   "from": "A",
+   "inputs": {
+    "X": "B",
+    "Z": "C"
+   },
+   "next": "B"
+  },
+  {
+   "from": "A",
+   "inputs": {
+    "X": "B",
+    "Z": "D"
+   },
+   "next": "D"
+  },
+  {
+   "from": "A",
+   "inputs": {
+    "X": "C",
+    "Z": "A"
+   },
+   "next": "A"
+  },
+  {
+   "from": "A",
+   "inputs": {
+    "X": "C",
+    "Z": "B"
+   },
+   "next": "B"
+  },
+  {
+   "from": "A",
+   "inputs": {
+    "X": "C",
+    "Z": "D"
+   },
+   "next": "D"
+  },
+  {
+   "from": "A",
+   "inputs": {
+    "X": "D",
+    "Z": "A"
+   },
+   "next": "D"
+  },
+  {
+   "from": "A",
+   "inputs": {
+    "X": "D",
+    "Z": "B"
+   },
+   "next": "D"
+  },
+  {
+   "from": "A",
+   "inputs": {
+    "X": "D",
+    "Z": "C"
+   },
+   "next": "D"
+  },
+  {
+   "from": "B",
+   "inputs": {
+    "X": "A",
+    "Z": "B"
+   },
+   "next": "C"
+  },
+  {
+   "from": "B",
+   "inputs": {
+    "X": "A",
+    "Z": "C"
+   },
+   "next": "C"
+  },
+  {
+   "from": "B",
+   "inputs": {
+    "X": "A",
+    "Z": "D"
+   },
+   "next": "A"
+  },
+  {
+   "from": "B",
+   "inputs": {
+    "X": "B",
+    "Z": "A"
+   },
+   "next": "C"
+  },
+  {
+   "from": "B",
+   "inputs": {
+    "X": "B",
+    "Z": "C"
+   },
+   "next": "C"
+  },
+  {
+   "from": "B",
+   "inputs": {
+    "X": "B",
+    "Z": "D"
+   },
+   "next": "B"
+  },
+  {
+   "from": "B",
+   "inputs": {
+    "X": "C",
+    "Z": "A"
+   },
+   "next": "C"
+  },
+  {
+   "from": "B",
+   "inputs": {
+    "X": "C",
+    "Z": "B"
+   },
+   "next": "C"
+  },
+  {
+   "from": "B",
+   "inputs": {
+    "X": "C",
+    "Z": "D"
+   },
+   "next": "C"
+  },
+  {
+   "from": "B",
+   "inputs": {
+    "X": "D",
+    "Z": "A"
+   },
+   "next": "A"
+  },
+  {
+   "from": "B",
+   "inputs": {
+    "X": "D",
+    "Z": "B"
+   },
+   "next": "B"
+  },
+  {
+   "from": "B",
+   "inputs": {
+    "X": "D",
+    "Z": "C"
+   },
+   "next": "C"
+  },
+  {
+   "from": "C",
+   "inputs": {
+    "X": "A",
+    "Z": "B"
+   },
+   "next": "A"
+  },
+  {
+   "from": "C",
+   "inputs": {
+    "X": "A",
+    "Z": "C"
+   },
+   "next": "A"
+  },
+  {
+   "from": "C",
+   "inputs": {
+    "X": "A",
+    "Z": "D"
+   },
+   "next": "A"
+  },
+  {
+   "from": "C",
+   "inputs": {
+    "X": "B",
+    "Z": "A"
+   },
+   "next": "A"
+  },
+  {
+   "from": "C",
+   "inputs": {
+    "X": "B",
+    "Z": "C"
+   },
+   "next": "C"
+  },
+  {
+   "from": "C",
+   "inputs": {
+    "X": "B",
+    "Z": "D"
+   },
+   "next": "D"
+  },
+  {
+   "from": "C",
+   "inputs": {
+    "X": "C",
+    "Z": "A"
+   },
+   "next": "A"
+  },
+  {
+   "from": "C",
+   "inputs": {
+    "X": "C",
+    "Z": "B"
+   },
+   "next": "C"
+  },
+  {
+   "from": "C",
+   "inputs": {
+    "X": "C",
+    "Z": "D"
+   },
+   "next": "A"
+  },
+  {
+   "from": "C",
+   "inputs": {
+    "X": "D",
+    "Z": "A"
+   },
+   "next": "A"
+  },
+  {
+   "from": "C",
+   "inputs": {
+    "X": "D",
+    "Z": "B"
+   },
+   "next": "D"
+  },
+  {
+   "from": "C",
+   "inputs": {
+    "X": "D",
+    "Z": "C"
+   },
+   "next": "A"
+  },
+  {
+   "from": "D",
+   "inputs": {
+    "X": "A",
+    "Z": "B"
+   },
+   "next": "B"
+  },
+  {
+   "from": "D",
+   "inputs": {
+    "X": "A",
+    "Z": "C"
+   },
+   "next": "C"
+  },
+  {
+   "from": "D",
+   "inputs": {
+    "X": "A",
+    "Z": "D"
+   },
+   "next": "D"
+  },
+  {
+   "from": "D",
+   "inputs": {
+    "X": "B",
+    "Z": "A"
+   },
+   "next": "B"
+  },
+  {
+   "from": "D",
+   "inputs": {
+    "X": "B",
+    "Z": "C"
+   },
+   "next": "B"
+  },
+  {
+   "from": "D",
+   "inputs": {
+    "X": "B",
+    "Z": "D"
+   },
+   "next": "B"
+  },
+  {
+   "from": "D",
+   "inputs": {
+    "X": "C",
+    "Z": "A"
+   },
+   "next": "C"
+  },
+  {
+   "from": "D",
+   "inputs": {
+    "X": "C",
+    "Z": "B"
+   },
+   "next": "B"
+  },
+  {
+   "from": "D",
+   "inputs": {
+    "X": "C",
+    "Z": "D"
+   },
+   "next": "B"
+  },
+  {
+   "from": "D",
+   "inputs": {
+    "X": "D",
+    "Z": "A"
+   },
+   "next": "D"
+  },
+  {
+   "from": "D",
+   "inputs": {
+    "X": "D",
+    "Z": "B"
+   },
+   "next": "B"
+  },
+  {
+   "from": "D",
+   "inputs": {
+    "X": "D",
+    "Z": "C"
+   },
+   "next": "B"
+  }
+ ],
+ "output": {
+  "A": {
+   "M": "A",
+   "Q": "D"
+  },
+  "B": {
+   "M": "B",
+   "Q": "C"
+  },
+  "C": {
+   "M": "C",
+   "Q": "A"
+  },
+  "D": {
+   "M": "D",
+   "Q": "B"
+  }
+ }
+}

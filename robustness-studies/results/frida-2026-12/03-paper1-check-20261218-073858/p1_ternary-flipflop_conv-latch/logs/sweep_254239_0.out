@@ -1,0 +1,9 @@
+task 0 of 1 on api, 40 CPUs
+qca-sim robustness: p1_ternary-flipflop_conv-latch (24 of 24 points, 40 threads on api)
+[    60.0 s] 0/24 points (26.6 %), ETA 166 s
+[   120.0 s] 0/24 points (54.2 %), ETA 101 s
+[   180.1 s] 8/24 points (80.4 %), ETA 44 s
+[   240.1 s] 16/24 points (97.1 %), ETA 7 s
+[   297.2 s] 24/24 points (100.0 %)
+wrote /shared/workspace/lrss/miha.janez/qcasim-runs/03-paper1-check-20261218-073858/p1_ternary-flipflop_conv-latch/parts/run.json: 24 points, 0 errors, wall 297.2 s, simulation time 5167.2 s
+warning: 5 points have samples that did not converge within the iteration limit

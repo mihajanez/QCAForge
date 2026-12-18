@@ -1,0 +1,5 @@
+task 3 of 4 on api, 32 CPUs
+qca-sim robustness: p3_line-clocked_mc (325 of 1300 points, slice 3/4, 32 threads on api)
+[    17.2 s] slice 3/4: 325/325 points (100.0 %)
+[    17.2 s] slice 3/4: 325/325 points (100.0 %)
+wrote /shared/workspace/lrss/miha.janez/qcasim-runs/02-paper3-20261218-073810/p3_line-clocked_mc/parts/run.part-3-of-4.json: 325 points, 0 errors, wall 17.2 s, simulation time 515.4 s

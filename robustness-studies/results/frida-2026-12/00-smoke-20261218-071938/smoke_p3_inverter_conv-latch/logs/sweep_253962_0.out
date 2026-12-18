@@ -1,0 +1,4 @@
+task 0 of 1 on ana, 24 CPUs
+qca-sim robustness: smoke_p3_inverter_conv-latch (24 of 24 points, 24 threads on ana)
+[     9.4 s] 24/24 points (100.0 %)
+wrote /shared/workspace/lrss/miha.janez/qcasim-runs/00-smoke-20261218-071938/smoke_p3_inverter_conv-latch/parts/run.json: 24 points, 0 errors, wall 9.4 s, simulation time 144.8 s

@@ -1,0 +1,20 @@
+{
+ "x_axis": {
+  "parameter": "model.update_seed",
+  "values": "1:20:1"
+ },
+ "y_axis": {
+  "parameter": "model.time_substeps",
+  "values": [
+   1,
+   4
+  ]
+ },
+ "expected_behavior": "wire",
+ "cell_clock_delays": {},
+ "thresholds": {
+  "clock": 0.05,
+  "logical": 0.05,
+  "value": 0.8
+ }
+}

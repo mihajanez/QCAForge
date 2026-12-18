@@ -1,0 +1,4 @@
+task 0 of 1 on api, 20 CPUs
+qca-sim robustness: p2_counter8_conv-random-seeds (40 of 40 points, 20 threads on api)
+[    29.3 s] 41/41 points (100.0 %)
+wrote /shared/workspace/lrss/miha.janez/qcasim-runs/01-paper2-20261218-073748/p2_counter8_conv-random-seeds/parts/run.json: 40 points, 0 errors, wall 29.3 s, simulation time 361.5 s

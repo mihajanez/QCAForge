@@ -1,0 +1,2 @@
+name	points	grid	missing	errors	fully_correct	mean_accuracy	min_accuracy	simulation_core_hours	wall_s	slices	file	invalid	unconverged	sensitive	correct_binary	correct_ternary	correct_quaternary	min_polarization_margin	min_energy_margin_meV
+p2_counter8_conv-nolatch-samples	20	20	0	0	19	0.9979	0.9583	0.160	80.2	1	/shared/workspace/lrss/miha.janez/qcasim-runs/01-paper2-20261218-073748/p2_counter8_conv-nolatch-samples/run.json	0	5	0	20	19	19	0.1000	0.0028

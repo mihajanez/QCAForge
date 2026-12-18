@@ -1,0 +1,6 @@
+# Smoke test on the dev partition: checks that qca-sim knows hold_latch_energy and time_substeps.
+# Submit from this directory:  ~/QCASim/hpc/frida/submit-campaign.sh 00-smoke.tsv
+# name                                       design                                         configuration                                    options
+smoke_p2_latch8_conv-substeps                designs/p2/latch8.qcd                          sweeps/conv/p2_substeps.json                     -p dev -n 1 -c 16 -t 00:30:00
+smoke_p3_inverter_conv-latch                 designs/p3/inverter.qcd                        sweeps/conv/p3_inverter_latch.json               -p dev -n 1 -c 24 -t 00:30:00
+smoke_p1_memory-cell_conv-substeps           designs/p1/memory-cell.qcd                     sweeps/conv/p1_memory-cell_substeps.json         -p dev -n 1 -c 16 -t 00:30:00

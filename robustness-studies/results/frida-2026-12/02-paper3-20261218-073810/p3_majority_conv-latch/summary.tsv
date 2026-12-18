@@ -1,0 +1,2 @@
+name	points	grid	missing	errors	fully_correct	mean_accuracy	min_accuracy	simulation_core_hours	wall_s	slices	file	invalid	unconverged	sensitive	correct_binary	correct_ternary	correct_quaternary	min_polarization_margin	min_energy_margin_meV
+p3_majority_conv-latch	24	24	0	0	24	1.0000	1.0000	0.323	98.5	1	/shared/workspace/lrss/miha.janez/qcasim-runs/02-paper3-20261218-073810/p3_majority_conv-latch/run.json	0	0	0	24	24	24	0.0011	0.0538

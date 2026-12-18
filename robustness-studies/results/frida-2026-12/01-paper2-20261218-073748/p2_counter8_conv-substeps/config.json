@@ -1,0 +1,27 @@
+{
+ "x_axis": {
+  "parameter": "model.time_substeps",
+  "values": [
+   1,
+   2,
+   4,
+   8
+  ]
+ },
+ "y_axis": {
+  "parameter": "model.update_order",
+  "values": [
+   0,
+   1,
+   2,
+   3
+  ]
+ },
+ "expected_behavior": "reference",
+ "cell_clock_delays": {},
+ "thresholds": {
+  "clock": 0.05,
+  "logical": 0.05,
+  "value": 0.8
+ }
+}

@@ -1,0 +1,6 @@
+task 0 of 2 on api, 32 CPUs
+qca-sim robustness: p2_counter8_mc-missing (250 of 500 points, slice 0/2, 32 threads on api)
+[    60.2 s] slice 0/2: 146/251 points (64.4 %), ETA 33 s
+[    92.9 s] slice 0/2: 251/251 points (100.0 %)
+[    92.9 s] slice 0/2: 251/251 points (100.0 %)
+wrote /shared/workspace/lrss/miha.janez/qcasim-runs/01-paper2-20261218-073748/p2_counter8_mc-missing/parts/run.part-0-of-2.json: 250 points, 0 errors, wall 92.9 s, simulation time 2564.8 s

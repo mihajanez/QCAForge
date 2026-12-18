@@ -1,0 +1,8 @@
+task 0 of 1 on api, 40 CPUs
+qca-sim robustness: p1_ternary-flipflop_conv-random-seeds (40 of 40 points, 40 threads on api)
+[    60.1 s] 9/40 points (61.3 %), ETA 38 s
+[   120.1 s] 20/40 points (75.8 %), ETA 38 s
+[   180.2 s] 20/40 points (90.6 %), ETA 19 s
+[   240.4 s] 36/40 points (99.7 %), ETA 1 s
+[   244.8 s] 40/40 points (100.0 %)
+wrote /shared/workspace/lrss/miha.janez/qcasim-runs/03-paper1-check-20261218-073858/p1_ternary-flipflop_conv-random-seeds/parts/run.json: 40 points, 0 errors, wall 244.8 s, simulation time 5542.5 s

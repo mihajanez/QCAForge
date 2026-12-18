@@ -1,0 +1,46 @@
+# Paper 1 (Array) check: ternary building blocks, memorizing cell and T flip-flop with latching and sub-steps.
+# Submit from this directory:  ~/QCASim/hpc/frida/submit-campaign.sh 03-paper1-check.tsv
+# name                                       design                                         configuration                                    options
+p1_line_e1                                   designs/p1/line.qcd                            sweeps/p1/e1_line.json                           -c 32 -t 04:00:00
+p1_line_conv-substeps                        designs/p1/line.qcd                            sweeps/conv/p1_line_substeps.json                -n 1 -c 20 -t 04:00:00
+p1_line_conv-samples                         designs/p1/line.qcd                            sweeps/conv/p1_line_samples.json                 -n 1 -c 20 -t 08:00:00
+p1_line_conv-latch                           designs/p1/line.qcd                            sweeps/conv/p1_line_latch.json                   -n 1 -c 20 -t 04:00:00
+p1_line_conv-nolatch-samples                 designs/p1/line_nolatch.qcd                    sweeps/conv/p1_line_nolatch-samples.json         -n 1 -c 20 -t 08:00:00
+p1_line_conv-random-seeds                    designs/p1/line_random.qcd                     sweeps/conv/p1_line_random-seeds.json            -n 1 -c 20 -t 04:00:00
+p1_line-clocked_e1                           designs/p1/line-clocked.qcd                    sweeps/p1/e1_line-clocked.json                   -c 32 -t 04:00:00
+p1_line-clocked_conv-substeps                designs/p1/line-clocked.qcd                    sweeps/conv/p1_line-clocked_substeps.json        -n 1 -c 20 -t 04:00:00
+p1_line-clocked_conv-samples                 designs/p1/line-clocked.qcd                    sweeps/conv/p1_line-clocked_samples.json         -n 1 -c 20 -t 08:00:00
+p1_line-clocked_conv-latch                   designs/p1/line-clocked.qcd                    sweeps/conv/p1_line-clocked_latch.json           -n 1 -c 20 -t 04:00:00
+p1_line-clocked_conv-nolatch-samples         designs/p1/line-clocked_nolatch.qcd            sweeps/conv/p1_line-clocked_nolatch-samples.json -n 1 -c 20 -t 08:00:00
+p1_line-clocked_conv-random-seeds            designs/p1/line-clocked_random.qcd             sweeps/conv/p1_line-clocked_random-seeds.json    -n 1 -c 20 -t 04:00:00
+p1_inverter_e1                               designs/p1/inverter.qcd                        sweeps/p1/e1_inverter.json                       -c 32 -t 04:00:00
+p1_inverter_conv-substeps                    designs/p1/inverter.qcd                        sweeps/conv/p1_inverter_substeps.json            -n 1 -c 20 -t 04:00:00
+p1_inverter_conv-samples                     designs/p1/inverter.qcd                        sweeps/conv/p1_inverter_samples.json             -n 1 -c 20 -t 08:00:00
+p1_inverter_conv-latch                       designs/p1/inverter.qcd                        sweeps/conv/p1_inverter_latch.json               -n 1 -c 20 -t 04:00:00
+p1_inverter_conv-nolatch-samples             designs/p1/inverter_nolatch.qcd                sweeps/conv/p1_inverter_nolatch-samples.json     -n 1 -c 20 -t 08:00:00
+p1_inverter_conv-random-seeds                designs/p1/inverter_random.qcd                 sweeps/conv/p1_inverter_random-seeds.json        -n 1 -c 20 -t 04:00:00
+p1_majority_e1                               designs/p1/majority.qcd                        sweeps/p1/e1_majority.json                       -c 32 -t 04:00:00
+p1_majority_conv-substeps                    designs/p1/majority.qcd                        sweeps/conv/p1_majority_substeps.json            -n 1 -c 20 -t 04:00:00
+p1_majority_conv-samples                     designs/p1/majority.qcd                        sweeps/conv/p1_majority_samples.json             -n 1 -c 20 -t 08:00:00
+p1_majority_conv-latch                       designs/p1/majority.qcd                        sweeps/conv/p1_majority_latch.json               -n 1 -c 20 -t 04:00:00
+p1_majority_conv-nolatch-samples             designs/p1/majority_nolatch.qcd                sweeps/conv/p1_majority_nolatch-samples.json     -n 1 -c 20 -t 08:00:00
+p1_majority_conv-random-seeds                designs/p1/majority_random.qcd                 sweeps/conv/p1_majority_random-seeds.json        -n 1 -c 20 -t 04:00:00
+p1_majority-diagonal_e1                      designs/p1/majority-diagonal.qcd               sweeps/p1/e1_majority-diagonal.json              -c 32 -t 04:00:00
+p1_majority-diagonal_conv-substeps           designs/p1/majority-diagonal.qcd               sweeps/conv/p1_majority-diagonal_substeps.json   -n 1 -c 20 -t 04:00:00
+p1_majority-diagonal_conv-samples            designs/p1/majority-diagonal.qcd               sweeps/conv/p1_majority-diagonal_samples.json    -n 1 -c 20 -t 08:00:00
+p1_majority-diagonal_conv-latch              designs/p1/majority-diagonal.qcd               sweeps/conv/p1_majority-diagonal_latch.json      -n 1 -c 20 -t 04:00:00
+p1_majority-diagonal_conv-nolatch-samples    designs/p1/majority-diagonal_nolatch.qcd       sweeps/conv/p1_majority-diagonal_nolatch-samples.json -n 1 -c 20 -t 08:00:00
+p1_majority-diagonal_conv-random-seeds       designs/p1/majority-diagonal_random.qcd        sweeps/conv/p1_majority-diagonal_random-seeds.json -n 1 -c 20 -t 04:00:00
+p1_memory-cell_e5                            designs/p1/memory-cell.qcd                     sweeps/p1/e5_memory-cell.json                    -n 1 -c 55 -t 04:00:00
+p1_memory-cell_fine                          designs/p1/memory-cell.qcd                     sweeps/p1/fine_memory-cell.json                  -c 32 -t 04:00:00
+p1_memory-cell_conv-substeps                 designs/p1/memory-cell.qcd                     sweeps/conv/p1_memory-cell_substeps.json         -n 1 -c 20 -t 04:00:00
+p1_memory-cell_conv-samples                  designs/p1/memory-cell.qcd                     sweeps/conv/p1_memory-cell_samples.json          -n 1 -c 20 -t 08:00:00
+p1_memory-cell_conv-latch                    designs/p1/memory-cell.qcd                     sweeps/conv/p1_memory-cell_latch.json            -n 1 -c 20 -t 04:00:00
+p1_memory-cell_conv-nolatch-samples          designs/p1/memory-cell_nolatch.qcd             sweeps/conv/p1_memory-cell_nolatch-samples.json  -n 1 -c 20 -t 08:00:00
+p1_memory-cell_conv-random-seeds             designs/p1/memory-cell_random.qcd              sweeps/conv/p1_memory-cell_random-seeds.json     -n 1 -c 20 -t 04:00:00
+p1_ternary-flipflop_t2                       designs/p1/ternary-flipflop-reset.qcd          sweeps/p1/t2_ternary-flipflop.json               -n 1 -c 91 -t 04:00:00
+p1_ternary-flipflop_conv-substeps            designs/p1/ternary-flipflop-reset.qcd          sweeps/conv/p1_ternary-flipflop_substeps.json    -n 1 -c 40 -t 04:00:00
+p1_ternary-flipflop_conv-samples             designs/p1/ternary-flipflop-reset.qcd          sweeps/conv/p1_ternary-flipflop_samples.json     -n 1 -c 20 -t 06:00:00
+p1_ternary-flipflop_conv-latch               designs/p1/ternary-flipflop-reset.qcd          sweeps/conv/p1_ternary-flipflop_latch.json       -n 1 -c 40 -t 04:00:00
+p1_ternary-flipflop_conv-nolatch-samples     designs/p1/ternary-flipflop-reset_nolatch.qcd  sweeps/conv/p1_ternary-flipflop_nolatch-samples.json -n 1 -c 20 -t 06:00:00
+p1_ternary-flipflop_conv-random-seeds        designs/p1/ternary-flipflop-reset_random.qcd   sweeps/conv/p1_ternary-flipflop_random-seeds.json -n 1 -c 40 -t 04:00:00

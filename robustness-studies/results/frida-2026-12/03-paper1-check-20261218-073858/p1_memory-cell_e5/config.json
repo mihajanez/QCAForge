@@ -1,0 +1,17 @@
+{
+ "x_axis": {
+  "parameter": "geometry.cell_size",
+  "values": "50:150:10"
+ },
+ "y_axis": {
+  "parameter": "geometry.dot_radius",
+  "values": "14:30:4"
+ },
+ "expected_behavior": "memory_cell",
+ "cell_clock_delays": {},
+ "thresholds": {
+  "clock": 0.05,
+  "logical": 0.05,
+  "value": 0.8
+ }
+}

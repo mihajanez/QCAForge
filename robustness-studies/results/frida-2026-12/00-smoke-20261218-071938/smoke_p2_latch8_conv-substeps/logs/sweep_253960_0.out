@@ -1,0 +1,4 @@
+task 0 of 1 on ana, 16 CPUs
+qca-sim robustness: smoke_p2_latch8_conv-substeps (16 of 16 points, 16 threads on ana)
+[    44.6 s] 17/17 points (100.0 %)
+wrote /shared/workspace/lrss/miha.janez/qcasim-runs/00-smoke-20261218-071938/smoke_p2_latch8_conv-substeps/parts/run.json: 16 points, 0 errors, wall 44.6 s, simulation time 224.0 s

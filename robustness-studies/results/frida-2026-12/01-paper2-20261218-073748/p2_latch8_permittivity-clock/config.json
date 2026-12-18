@@ -1,0 +1,23 @@
+{
+ "x_axis": {
+  "parameter": "model.relative_permitivity",
+  "values": "9:15:0.5"
+ },
+ "y_axis": {
+  "parameter": "clock.amplitude_max",
+  "values": [
+   1,
+   1.5,
+   2,
+   3,
+   4
+  ]
+ },
+ "expected_behavior": "reference",
+ "cell_clock_delays": {},
+ "thresholds": {
+  "clock": 0.05,
+  "logical": 0.05,
+  "value": 0.8
+ }
+}

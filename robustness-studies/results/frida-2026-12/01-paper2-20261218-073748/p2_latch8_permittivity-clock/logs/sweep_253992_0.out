@@ -1,0 +1,4 @@
+task 0 of 1 on api, 32 CPUs
+qca-sim robustness: p2_latch8_permittivity-clock (65 of 65 points, 32 threads on api)
+[    44.4 s] 66/66 points (100.0 %)
+wrote /shared/workspace/lrss/miha.janez/qcasim-runs/01-paper2-20261218-073748/p2_latch8_permittivity-clock/parts/run.json: 65 points, 0 errors, wall 44.4 s, simulation time 910.7 s

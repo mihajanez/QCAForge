@@ -1,0 +1,39 @@
+# Paper 2 (Results in Engineering): 8-cell latch, counter and mirrored counter, ICHA with hold-phase latching and 4 sub-steps.
+# Submit from this directory:  ~/QCASim/hpc/frida/submit-campaign.sh 01-paper2.tsv
+# name                                       design                                         configuration                                    options
+p2_latch8_geometry                           designs/p2/latch8.qcd                          sweeps/p2/geometry.json                          -c 32 -t 04:00:00
+p2_latch8_place-Q                            designs/p2/latch8.qcd                          sweeps/p2/place-Q.json                           -c 32 -t 04:00:00
+p2_latch8_place-F                            designs/p2/latch8.qcd                          sweeps/p2/place-F.json                           -c 32 -t 04:00:00
+p2_latch8_place-N                            designs/p2/latch8.qcd                          sweeps/p2/place-N.json                           -c 32 -t 04:00:00
+p2_latch8_mc-displacement                    designs/p2/latch8.qcd                          sweeps/p2/mc-displacement.json                   -n 8 -c 32 -t 04:00:00
+p2_latch8_mc-missing                         designs/p2/latch8.qcd                          sweeps/p2/mc-missing.json                        -n 2 -c 32 -t 04:00:00
+p2_latch8_permittivity-clock                 designs/p2/latch8.qcd                          sweeps/p2/permittivity-clock.json                -n 1 -c 32 -t 04:00:00
+p2_latch8_conv-substeps                      designs/p2/latch8.qcd                          sweeps/conv/p2_substeps.json                     -n 1 -c 20 -t 04:00:00
+p2_latch8_conv-samples                       designs/p2/latch8.qcd                          sweeps/conv/p2_samples.json                      -n 1 -c 20 -t 08:00:00
+p2_latch8_conv-latch                         designs/p2/latch8.qcd                          sweeps/conv/p2_latch.json                        -n 1 -c 20 -t 04:00:00
+p2_latch8_conv-nolatch-samples               designs/p2/latch8_nolatch.qcd                  sweeps/conv/p2_nolatch-samples.json              -n 1 -c 20 -t 08:00:00
+p2_latch8_conv-random-seeds                  designs/p2/latch8_random.qcd                   sweeps/conv/p2_random-seeds.json                 -n 1 -c 20 -t 04:00:00
+p2_counter8_geometry                         designs/p2/counter8.qcd                        sweeps/p2/geometry.json                          -c 32 -t 04:00:00
+p2_counter8_place-Q                          designs/p2/counter8.qcd                        sweeps/p2/place-Q.json                           -c 32 -t 04:00:00
+p2_counter8_place-F                          designs/p2/counter8.qcd                        sweeps/p2/place-F.json                           -c 32 -t 04:00:00
+p2_counter8_place-N                          designs/p2/counter8.qcd                        sweeps/p2/place-N.json                           -c 32 -t 04:00:00
+p2_counter8_mc-displacement                  designs/p2/counter8.qcd                        sweeps/p2/mc-displacement.json                   -n 8 -c 32 -t 04:00:00
+p2_counter8_mc-missing                       designs/p2/counter8.qcd                        sweeps/p2/mc-missing.json                        -n 2 -c 32 -t 04:00:00
+p2_counter8_permittivity-clock               designs/p2/counter8.qcd                        sweeps/p2/permittivity-clock.json                -n 1 -c 32 -t 04:00:00
+p2_counter8_conv-substeps                    designs/p2/counter8.qcd                        sweeps/conv/p2_substeps.json                     -n 1 -c 20 -t 04:00:00
+p2_counter8_conv-samples                     designs/p2/counter8.qcd                        sweeps/conv/p2_samples.json                      -n 1 -c 20 -t 08:00:00
+p2_counter8_conv-latch                       designs/p2/counter8.qcd                        sweeps/conv/p2_latch.json                        -n 1 -c 20 -t 04:00:00
+p2_counter8_conv-nolatch-samples             designs/p2/counter8_nolatch.qcd                sweeps/conv/p2_nolatch-samples.json              -n 1 -c 20 -t 08:00:00
+p2_counter8_conv-random-seeds                designs/p2/counter8_random.qcd                 sweeps/conv/p2_random-seeds.json                 -n 1 -c 20 -t 04:00:00
+p2_counter8m_geometry                        designs/p2/counter8m.qcd                       sweeps/p2/geometry.json                          -c 32 -t 04:00:00
+p2_counter8m_place-Q                         designs/p2/counter8m.qcd                       sweeps/p2/place-Q.json                           -c 32 -t 04:00:00
+p2_counter8m_place-F                         designs/p2/counter8m.qcd                       sweeps/p2/place-F.json                           -c 32 -t 04:00:00
+p2_counter8m_place-N                         designs/p2/counter8m.qcd                       sweeps/p2/place-N.json                           -c 32 -t 04:00:00
+p2_counter8m_mc-displacement                 designs/p2/counter8m.qcd                       sweeps/p2/mc-displacement.json                   -n 8 -c 32 -t 04:00:00
+p2_counter8m_mc-missing                      designs/p2/counter8m.qcd                       sweeps/p2/mc-missing.json                        -n 2 -c 32 -t 04:00:00
+p2_counter8m_permittivity-clock              designs/p2/counter8m.qcd                       sweeps/p2/permittivity-clock.json                -n 1 -c 32 -t 04:00:00
+p2_counter8m_conv-substeps                   designs/p2/counter8m.qcd                       sweeps/conv/p2_substeps.json                     -n 1 -c 20 -t 04:00:00
+p2_counter8m_conv-samples                    designs/p2/counter8m.qcd                       sweeps/conv/p2_samples.json                      -n 1 -c 20 -t 08:00:00
+p2_counter8m_conv-latch                      designs/p2/counter8m.qcd                       sweeps/conv/p2_latch.json                        -n 1 -c 20 -t 04:00:00
+p2_counter8m_conv-nolatch-samples            designs/p2/counter8m_nolatch.qcd               sweeps/conv/p2_nolatch-samples.json              -n 1 -c 20 -t 08:00:00
+p2_counter8m_conv-random-seeds               designs/p2/counter8m_random.qcd                sweeps/conv/p2_random-seeds.json                 -n 1 -c 20 -t 04:00:00

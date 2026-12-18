@@ -1,0 +1,4 @@
+task 1 of 2 on api, 32 CPUs
+qca-sim robustness: p1_memory-cell_fine (71 of 143 points, slice 1/2, 32 threads on api)
+[    49.3 s] slice 1/2: 71/71 points (100.0 %)
+wrote /shared/workspace/lrss/miha.janez/qcasim-runs/03-paper1-check-20261218-073858/p1_memory-cell_fine/parts/run.part-1-of-2.json: 71 points, 0 errors, wall 49.3 s, simulation time 898.9 s

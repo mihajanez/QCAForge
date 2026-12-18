@@ -31,3 +31,4 @@ robustness-studies/*.log
 .idea/
 /src-tauri/2
 /app/
+__pycache__/

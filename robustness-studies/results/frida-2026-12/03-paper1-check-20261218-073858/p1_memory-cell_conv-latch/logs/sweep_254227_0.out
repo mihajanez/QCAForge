@@ -1,0 +1,6 @@
+task 0 of 1 on api, 20 CPUs
+qca-sim robustness: p1_memory-cell_conv-latch (24 of 24 points, 20 threads on api)
+[    60.1 s] 19/24 points (98.1 %), ETA 1 s
+[    65.8 s] 24/24 points (100.0 %)
+wrote /shared/workspace/lrss/miha.janez/qcasim-runs/03-paper1-check-20261218-073858/p1_memory-cell_conv-latch/parts/run.json: 24 points, 0 errors, wall 65.8 s, simulation time 738.6 s
+warning: 1 points have samples that did not converge within the iteration limit

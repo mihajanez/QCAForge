@@ -1,0 +1,5 @@
+task 1 of 2 on api, 32 CPUs
+qca-sim robustness: p2_latch8_mc-missing (250 of 500 points, slice 1/2, 32 threads on api)
+[    60.0 s] slice 1/2: 130/251 points (56.6 %), ETA 46 s
+[   104.9 s] slice 1/2: 251/251 points (100.0 %)
+wrote /shared/workspace/lrss/miha.janez/qcasim-runs/01-paper2-20261218-073748/p2_latch8_mc-missing/parts/run.part-1-of-2.json: 250 points, 0 errors, wall 104.9 s, simulation time 2913.8 s

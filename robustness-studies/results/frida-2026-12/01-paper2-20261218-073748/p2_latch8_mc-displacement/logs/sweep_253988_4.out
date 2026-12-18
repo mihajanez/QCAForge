@@ -1,0 +1,6 @@
+task 4 of 8 on api, 32 CPUs
+qca-sim robustness: p2_latch8_mc-displacement (325 of 2600 points, slice 4/8, 32 threads on api)
+[    60.2 s] slice 4/8: 97/326 points (35.9 %), ETA 108 s
+[   120.4 s] slice 4/8: 225/326 points (77.2 %), ETA 36 s
+[   158.5 s] slice 4/8: 326/326 points (100.0 %)
+wrote /shared/workspace/lrss/miha.janez/qcasim-runs/01-paper2-20261218-073748/p2_latch8_mc-displacement/parts/run.part-4-of-8.json: 325 points, 0 errors, wall 158.5 s, simulation time 4519.8 s

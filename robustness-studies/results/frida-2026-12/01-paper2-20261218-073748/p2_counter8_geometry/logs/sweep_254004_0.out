@@ -1,0 +1,4 @@
+task 0 of 2 on api, 32 CPUs
+qca-sim robustness: p2_counter8_geometry (72 of 143 points, slice 0/2, 32 threads on api)
+[    45.1 s] slice 0/2: 73/73 points (100.0 %)
+wrote /shared/workspace/lrss/miha.janez/qcasim-runs/01-paper2-20261218-073748/p2_counter8_geometry/parts/run.part-0-of-2.json: 72 points, 0 errors, wall 45.1 s, simulation time 704.6 s

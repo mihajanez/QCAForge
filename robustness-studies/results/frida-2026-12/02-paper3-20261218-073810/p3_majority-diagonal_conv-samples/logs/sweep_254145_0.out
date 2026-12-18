@@ -1,0 +1,8 @@
+task 0 of 1 on api, 20 CPUs
+qca-sim robustness: p3_majority-diagonal_conv-samples (20 of 20 points, 20 threads on api)
+[    60.0 s] 10/20 points (74.4 %), ETA 21 s
+[   120.1 s] 15/20 points (93.1 %), ETA 9 s
+[   180.3 s] 19/20 points (99.8 %), ETA 0 s
+[   184.6 s] 20/20 points (100.0 %)
+wrote /shared/workspace/lrss/miha.janez/qcasim-runs/02-paper3-20261218-073810/p3_majority-diagonal_conv-samples/parts/run.json: 20 points, 0 errors, wall 184.6 s, simulation time 1542.8 s
+warning: 3 points have samples that did not converge within the iteration limit

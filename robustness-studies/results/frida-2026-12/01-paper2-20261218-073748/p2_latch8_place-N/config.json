@@ -1,0 +1,17 @@
+{
+ "x_axis": {
+  "parameter": "geometry.cell_offset_x:N",
+  "values": "-12:12:1.5"
+ },
+ "y_axis": {
+  "parameter": "geometry.cell_offset_y:N",
+  "values": "-12:12:1.5"
+ },
+ "expected_behavior": "reference",
+ "cell_clock_delays": {},
+ "thresholds": {
+  "clock": 0.05,
+  "logical": 0.05,
+  "value": 0.8
+ }
+}

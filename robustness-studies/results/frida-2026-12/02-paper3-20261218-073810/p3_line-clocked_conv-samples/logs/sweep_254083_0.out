@@ -1,0 +1,4 @@
+task 0 of 1 on api, 20 CPUs
+qca-sim robustness: p3_line-clocked_conv-samples (20 of 20 points, 20 threads on api)
+[    19.8 s] 20/20 points (100.0 %)
+wrote /shared/workspace/lrss/miha.janez/qcasim-runs/02-paper3-20261218-073810/p3_line-clocked_conv-samples/parts/run.json: 20 points, 0 errors, wall 19.8 s, simulation time 113.7 s

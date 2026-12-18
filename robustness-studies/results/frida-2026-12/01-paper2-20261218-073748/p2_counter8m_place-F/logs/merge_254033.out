@@ -1,0 +1,4 @@
+merged 3 run files: 289 of 289 points, 0 duplicates, 0 missing
+wrote /shared/workspace/lrss/miha.janez/qcasim-runs/01-paper2-20261218-073748/p2_counter8m_place-F/run.json: 8 fully correct, 0 with errors; simulation time 1.13 core-hours, longest slice 60.0 s
+name	points	grid	missing	errors	fully_correct	mean_accuracy	min_accuracy	simulation_core_hours	wall_s	slices	file	invalid	unconverged	sensitive	correct_binary	correct_ternary	correct_quaternary	min_polarization_margin	min_energy_margin_meV
+p2_counter8m_place-F	289	289	0	0	8	0.3878	0.1250	1.134	60.0	3	/shared/workspace/lrss/miha.janez/qcasim-runs/01-paper2-20261218-073748/p2_counter8m_place-F/run.json	0	0	0	8	8	8	0.1000	0.0024

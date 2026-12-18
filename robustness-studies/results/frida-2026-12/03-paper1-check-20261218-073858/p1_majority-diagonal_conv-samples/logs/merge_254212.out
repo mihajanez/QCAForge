@@ -1,0 +1,4 @@
+merged 1 run files: 20 of 20 points, 0 duplicates, 0 missing
+wrote /shared/workspace/lrss/miha.janez/qcasim-runs/03-paper1-check-20261218-073858/p1_majority-diagonal_conv-samples/run.json: 2 fully correct, 0 with errors; simulation time 0.20 core-hours, longest slice 79.6 s
+name	points	grid	missing	errors	fully_correct	mean_accuracy	min_accuracy	simulation_core_hours	wall_s	slices	file	invalid	unconverged	sensitive	correct_binary	correct_ternary	correct_quaternary	min_polarization_margin	min_energy_margin_meV
+p1_majority-diagonal_conv-samples	20	20	0	0	2	0.7944	0.6296	0.196	79.6	1	/shared/workspace/lrss/miha.janez/qcasim-runs/03-paper1-check-20261218-073858/p1_majority-diagonal_conv-samples/run.json	0	5	0	18	2	-	0.1000	-0.0000

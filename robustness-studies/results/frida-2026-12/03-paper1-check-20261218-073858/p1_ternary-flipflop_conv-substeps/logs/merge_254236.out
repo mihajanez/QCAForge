@@ -1,0 +1,4 @@
+merged 1 run files: 16 of 16 points, 0 duplicates, 0 missing
+wrote /shared/workspace/lrss/miha.janez/qcasim-runs/03-paper1-check-20261218-073858/p1_ternary-flipflop_conv-substeps/run.json: 0 fully correct, 0 with errors; simulation time 0.68 core-hours, longest slice 412.2 s
+name	points	grid	missing	errors	fully_correct	mean_accuracy	min_accuracy	simulation_core_hours	wall_s	slices	file	invalid	unconverged	sensitive	correct_binary	correct_ternary	correct_quaternary	min_polarization_margin	min_energy_margin_meV
+p1_ternary-flipflop_conv-substeps	16	16	0	0	0	0.6562	0.2222	0.675	412.2	1	/shared/workspace/lrss/miha.janez/qcasim-runs/03-paper1-check-20261218-073858/p1_ternary-flipflop_conv-substeps/run.json	0	7	0	-	0	-	0.1000	0.0180

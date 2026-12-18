@@ -1,0 +1,6 @@
+task 0 of 1 on api, 20 CPUs
+qca-sim robustness: p2_latch8_conv-samples (20 of 20 points, 20 threads on api)
+[    60.1 s] 15/21 points (88.3 %), ETA 8 s
+[   120.1 s] 20/21 points (99.8 %), ETA 0 s
+[   124.9 s] 21/21 points (100.0 %)
+wrote /shared/workspace/lrss/miha.janez/qcasim-runs/01-paper2-20261218-073748/p2_latch8_conv-samples/parts/run.json: 20 points, 0 errors, wall 124.9 s, simulation time 824.1 s

@@ -1,0 +1,4 @@
+name	run_dir	sweep_job	merge_job
+smoke_p2_latch8_conv-substeps	/shared/workspace/lrss/miha.janez/qcasim-runs/00-smoke-20261218-071938/smoke_p2_latch8_conv-substeps	253960	253961
+smoke_p3_inverter_conv-latch	/shared/workspace/lrss/miha.janez/qcasim-runs/00-smoke-20261218-071938/smoke_p3_inverter_conv-latch	253962	253963
+smoke_p1_memory-cell_conv-substeps	/shared/workspace/lrss/miha.janez/qcasim-runs/00-smoke-20261218-071938/smoke_p1_memory-cell_conv-substeps	253964	253965

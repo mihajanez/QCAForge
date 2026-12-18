@@ -1,0 +1,19 @@
+task 0 of 1 on api, 20 CPUs
+qca-sim robustness: p1_ternary-flipflop_conv-nolatch-samples (20 of 20 points, 20 threads on api)
+[    60.0 s] 0/20 points (26.4 %), ETA 167 s
+[   120.2 s] 5/20 points (47.9 %), ETA 131 s
+[   180.2 s] 6/20 points (61.2 %), ETA 114 s
+[   240.3 s] 10/20 points (70.5 %), ETA 101 s
+[   300.4 s] 11/20 points (77.7 %), ETA 86 s
+[   360.5 s] 12/20 points (83.7 %), ETA 70 s
+[   420.6 s] 14/20 points (88.7 %), ETA 54 s
+[   480.8 s] 15/20 points (92.3 %), ETA 40 s
+[   540.8 s] 17/20 points (95.0 %), ETA 28 s
+[   600.9 s] 17/20 points (96.5 %), ETA 22 s
+[   660.9 s] 17/20 points (97.9 %), ETA 14 s
+[   721.1 s] 19/20 points (99.2 %), ETA 6 s
+[   781.1 s] 19/20 points (99.5 %), ETA 4 s
+[   841.1 s] 19/20 points (100.0 %), ETA 0 s
+[   845.2 s] 20/20 points (100.0 %)
+wrote /shared/workspace/lrss/miha.janez/qcasim-runs/03-paper1-check-20261218-073858/p1_ternary-flipflop_conv-nolatch-samples/parts/run.json: 20 points, 0 errors, wall 845.2 s, simulation time 6452.7 s
+warning: 6 points have samples that did not converge within the iteration limit

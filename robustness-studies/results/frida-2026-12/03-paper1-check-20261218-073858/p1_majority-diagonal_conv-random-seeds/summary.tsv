@@ -1,0 +1,2 @@
+name	points	grid	missing	errors	fully_correct	mean_accuracy	min_accuracy	simulation_core_hours	wall_s	slices	file	invalid	unconverged	sensitive	correct_binary	correct_ternary	correct_quaternary	min_polarization_margin	min_energy_margin_meV
+p1_majority-diagonal_conv-random-seeds	40	40	0	0	0	0.7407	0.6296	0.080	14.6	1	/shared/workspace/lrss/miha.janez/qcasim-runs/03-paper1-check-20261218-073858/p1_majority-diagonal_conv-random-seeds/run.json	0	0	0	25	0	-	0.1000	0.0108

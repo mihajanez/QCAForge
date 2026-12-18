@@ -1,0 +1,4 @@
+merged 4 run files: 1300 of 1300 points, 0 duplicates, 0 missing
+wrote /shared/workspace/lrss/miha.janez/qcasim-runs/02-paper3-20261218-073810/p3_line_mc/run.json: 0 fully correct, 0 with errors; simulation time 0.60 core-hours, longest slice 19.2 s
+name	points	grid	missing	errors	fully_correct	mean_accuracy	min_accuracy	simulation_core_hours	wall_s	slices	file	invalid	unconverged	sensitive	correct_binary	correct_ternary	correct_quaternary	min_polarization_margin	min_energy_margin_meV
+p3_line_mc	1300	1300	0	0	0	0.5874	0.2500	0.597	19.2	4	/shared/workspace/lrss/miha.janez/qcasim-runs/02-paper3-20261218-073810/p3_line_mc/run.json	0	1	0	674	674	0	0.1000	0.0001

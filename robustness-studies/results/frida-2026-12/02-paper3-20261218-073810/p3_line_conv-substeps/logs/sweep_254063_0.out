@@ -1,0 +1,4 @@
+task 0 of 1 on api, 20 CPUs
+qca-sim robustness: p3_line_conv-substeps (16 of 16 points, 20 threads on api)
+[     2.7 s] 16/16 points (100.0 %)
+wrote /shared/workspace/lrss/miha.janez/qcasim-runs/02-paper3-20261218-073810/p3_line_conv-substeps/parts/run.json: 16 points, 0 errors, wall 2.7 s, simulation time 20.7 s

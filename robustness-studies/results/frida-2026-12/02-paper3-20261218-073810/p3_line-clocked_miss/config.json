@@ -1,0 +1,26 @@
+{
+ "x_axis": {
+  "parameter": "defects.missing",
+  "values": [
+   0,
+   0.02,
+   0.05,
+   0.1,
+   0.2,
+   0.3
+  ]
+ },
+ "y_axis": {
+  "parameter": "defects.seed",
+  "values": "0:99:1"
+ },
+ "expected_behavior": "wire",
+ "cell_clock_delays": {
+  "Out": 1
+ },
+ "thresholds": {
+  "clock": 0.05,
+  "logical": 0.05,
+  "value": 0.8
+ }
+}

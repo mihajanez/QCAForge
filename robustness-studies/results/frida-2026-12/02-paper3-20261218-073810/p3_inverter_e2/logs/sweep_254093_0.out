@@ -1,0 +1,4 @@
+task 0 of 1 on api, 32 CPUs
+qca-sim robustness: p3_inverter_e2 (52 of 52 points, 32 threads on api)
+[     5.7 s] 52/52 points (100.0 %)
+wrote /shared/workspace/lrss/miha.janez/qcasim-runs/02-paper3-20261218-073810/p3_inverter_e2/parts/run.json: 52 points, 0 errors, wall 5.7 s, simulation time 125.4 s

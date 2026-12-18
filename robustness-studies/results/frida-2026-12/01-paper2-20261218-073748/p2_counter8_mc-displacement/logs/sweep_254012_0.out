@@ -1,0 +1,6 @@
+task 0 of 8 on api, 32 CPUs
+qca-sim robustness: p2_counter8_mc-displacement (325 of 2600 points, slice 0/8, 32 threads on api)
+[    60.2 s] slice 0/8: 129/326 points (43.6 %), ETA 78 s
+[   120.3 s] slice 0/8: 289/326 points (93.3 %), ETA 9 s
+[   134.4 s] slice 0/8: 326/326 points (100.0 %)
+wrote /shared/workspace/lrss/miha.janez/qcasim-runs/01-paper2-20261218-073748/p2_counter8_mc-displacement/parts/run.part-0-of-8.json: 325 points, 0 errors, wall 134.4 s, simulation time 3815.0 s

@@ -1,0 +1,5 @@
+task 0 of 1 on api, 55 CPUs
+qca-sim robustness: p1_memory-cell_e5 (55 of 55 points, 55 threads on api)
+[    53.5 s] 55/55 points (100.0 %)
+wrote /shared/workspace/lrss/miha.janez/qcasim-runs/03-paper1-check-20261218-073858/p1_memory-cell_e5/parts/run.json: 55 points, 0 errors, wall 53.5 s, simulation time 997.9 s
+warning: 4 points have samples that did not converge within the iteration limit

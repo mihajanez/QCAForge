@@ -1,0 +1,4 @@
+merged 2 run files: 600 of 600 points, 0 duplicates, 0 missing
+wrote /shared/workspace/lrss/miha.janez/qcasim-runs/02-paper3-20261218-073810/p3_majority-diagonal_miss/run.json: 366 fully correct, 0 with errors; simulation time 3.27 core-hours, longest slice 206.2 s
+name	points	grid	missing	errors	fully_correct	mean_accuracy	min_accuracy	simulation_core_hours	wall_s	slices	file	invalid	unconverged	sensitive	correct_binary	correct_ternary	correct_quaternary	min_polarization_margin	min_energy_margin_meV
+p3_majority-diagonal_miss	600	600	0	0	366	0.7604	0.1875	3.268	206.2	2	/shared/workspace/lrss/miha.janez/qcasim-runs/02-paper3-20261218-073810/p3_majority-diagonal_miss/run.json	0	0	0	366	366	366	-0.8196	-0.0009

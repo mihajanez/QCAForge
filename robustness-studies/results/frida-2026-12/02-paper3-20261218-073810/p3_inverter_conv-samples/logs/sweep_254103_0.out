@@ -1,0 +1,4 @@
+task 0 of 1 on api, 20 CPUs
+qca-sim robustness: p3_inverter_conv-samples (20 of 20 points, 20 threads on api)
+[    27.4 s] 20/20 points (100.0 %)
+wrote /shared/workspace/lrss/miha.janez/qcasim-runs/02-paper3-20261218-073810/p3_inverter_conv-samples/parts/run.json: 20 points, 0 errors, wall 27.4 s, simulation time 233.9 s

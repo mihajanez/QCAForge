@@ -1,0 +1,5 @@
+task 0 of 3 on api, 32 CPUs
+qca-sim robustness: p2_latch8_place-N (97 of 289 points, slice 0/3, 32 threads on api)
+[    60.1 s] slice 0/3: 97/98 points (100.0 %), ETA 0 s
+[    60.6 s] slice 0/3: 98/98 points (100.0 %)
+wrote /shared/workspace/lrss/miha.janez/qcasim-runs/01-paper2-20261218-073748/p2_latch8_place-N/parts/run.part-0-of-3.json: 97 points, 0 errors, wall 60.6 s, simulation time 1326.7 s
