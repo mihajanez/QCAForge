@@ -10,7 +10,7 @@ import { lastDirectoryManager } from "./last-directory";
 export const MODEL_PARAMETERS_FORMAT = "qcaforge-model-parameters";
 export const MODEL_PARAMETERS_FORMAT_VERSION = 1;
 
-export type ParameterGroup = "geometry" | "model" | "clock" | "defects";
+export type ParameterGroup = "geometry" | "model" | "clock" | "defects" | "zones";
 
 /**
  * A numeric design or simulation parameter. `id` is shared with the
@@ -39,7 +39,55 @@ export const PARAMETER_GROUP_NAMES: Record<ParameterGroup, string> = {
 	model: "Model settings",
 	clock: "Clock generator settings",
 	defects: "Defects (Monte Carlo and enumeration)",
+	zones: "Clock zones",
 };
+
+/**
+ * Clock-zone parameters (QCACore 1.6): `zones.cell` moves one normal or
+ * output cell (0..N-1 in signal order; -1 none) by `zones.shift` quarter
+ * periods; `zones.assignment` selects one of the layout's causal clock-zone
+ * assignments (0 = the original).
+ */
+export function zoneParameters(cells: number, assignments: number): ParameterDescriptor[] {
+	if (cells === 0) return [];
+	return [
+		{
+			id: "zones.cell",
+			group: "zones",
+			key: "cell",
+			name: "Cell moved to another clock zone",
+			description:
+				"Number of a normal or output cell (0..N-1 in signal order from the inputs; -1 none) that zones.shift moves; sweep it over every cell, with zones.shift over -1 and 1, for a clock-zone sensitivity map.",
+			min: -1,
+			max: cells - 1,
+			whole_num: true,
+			value: -1,
+		},
+		{
+			id: "zones.shift",
+			group: "zones",
+			key: "shift",
+			name: "Clock-zone shift of the moved cell",
+			description: "Quarter periods by which zones.cell moves (positive: later).",
+			min: -3,
+			max: 3,
+			whole_num: true,
+			value: 0,
+		},
+		{
+			id: "zones.assignment",
+			group: "zones",
+			key: "assignment",
+			name: "Clock-zone assignment",
+			description:
+				"One of the causal clock-zone assignments of the layout (zones counted along the signal path, at most one quarter period per cell; 0 = the original); sweep it over all of them with the cell update order as the second parameter to find the assignments that work in every order.",
+			min: 0,
+			max: Math.max(0, assignments - 1),
+			whole_num: true,
+			value: 0,
+		},
+	];
+}
 
 /**
  * Random fabrication defects of the normal and output cells. Sweeping
@@ -127,6 +175,17 @@ export function defectParameters(): ParameterDescriptor[] {
 			min: -1,
 			whole_num: true,
 			value: -1,
+		},
+		{
+			id: "defects.mask",
+			group: "defects",
+			key: "mask",
+			name: "Missing cells (bit mask, enumeration)",
+			description:
+				"Bit k set: normal cell k (as in defects.cell) is missing; sweep it over 0..2^N-1 for every deletion pattern of N cells.",
+			min: 0,
+			whole_num: true,
+			value: 0,
 		},
 	];
 }

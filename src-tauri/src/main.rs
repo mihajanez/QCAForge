@@ -81,6 +81,7 @@ fn main() {
             cancel_robustness_analysis,
             builtin_fsm_specs,
             merge_robustness_runs,
+            zone_search_info,
             startup_frontend_ready,
             set_log_level,
             get_log_level,

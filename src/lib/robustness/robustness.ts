@@ -130,6 +130,39 @@ export interface DefectCellInfo {
 	position: [number, number];
 }
 
+/** A cell that the clock-zone parameters can move (QCACore 1.6). */
+export interface ZoneCellInfo {
+	ordinal: number;
+	index: { layer: number; cell: number };
+	label?: string | null;
+	position: [number, number];
+	/** Clock zone in the original layout (0-3). */
+	zone: number;
+	/** Zone counted along the signal path from the inputs. */
+	absolute_zone: number;
+	predecessors?: number[];
+	is_output: boolean;
+}
+
+/** A causal clock-zone assignment of the movable cells. */
+export interface ZoneAssignment {
+	ordinal: number;
+	absolute_zones: number[];
+	changed: number;
+	original?: boolean;
+	output_latency: number;
+}
+
+export interface ZoneSearchInfo {
+	cells: ZoneCellInfo[];
+	assignments: ZoneAssignment[];
+}
+
+/** The movable cells and causal clock-zone assignments of a design. */
+export function zoneSearchInfo(qcaDesign: QCADesign): Promise<ZoneSearchInfo> {
+	return invoke("zone_search_info", { qcaDesign });
+}
+
 /** Names of the values of `defects.kind`. */
 export const DEFECT_TYPE_NAMES = [
 	"missing",
@@ -212,6 +245,8 @@ export interface SweepPoint {
 	duration_ms: number;
 	unconverged_samples?: number;
 	unconverged_substeps?: number;
+	/** Unconverged samples inside a clock window an output is read from. */
+	unconverged_read_samples?: number;
 	/** Why the variant is physically invalid (not simulated). */
 	invalid?: string | null;
 	/** Accuracy in each logic modality the inputs cover. */
@@ -237,6 +272,8 @@ export interface RobustnessResult {
 	cancelled: boolean;
 	duration_ms: number;
 	defect_cells?: DefectCellInfo[];
+	zone_cells?: ZoneCellInfo[];
+	zone_assignments?: ZoneAssignment[];
 }
 
 export interface RobustnessProgress {
@@ -279,6 +316,10 @@ export interface RobustnessRun {
 	slices?: RunSliceInfo[];
 	/** The cells `defects.cell` selects (defect enumerations). */
 	defect_cells?: DefectCellInfo[];
+	/** The movable cells of `zones.cell` and `zones.assignment`. */
+	zone_cells?: ZoneCellInfo[];
+	/** The assignments `zones.assignment` selects. */
+	zone_assignments?: ZoneAssignment[];
 }
 
 export interface MergedRuns {
@@ -690,13 +731,27 @@ export interface CellCriticality {
 	failingDefects: string[];
 }
 
-/** Per-cell criticality of a defect enumeration (mirrors qca_core's cell_criticality). */
+/**
+ * Per-cell criticality of a defect enumeration or of a clock-zone
+ * sensitivity sweep (mirrors qca_core's cell_criticality).
+ */
 export function cellCriticality(run: RobustnessRun): CellCriticality[] | undefined {
-	const onX = run.x.parameter === "defects.cell";
-	const onY = run.y?.parameter === "defects.cell";
-	if ((!onX && !onY) || !run.defect_cells?.length) return undefined;
+	const isCellAxis = (p?: string) => p === "defects.cell" || p === "zones.cell";
+	const onX = isCellAxis(run.x.parameter);
+	const onY = isCellAxis(run.y?.parameter);
+	if (!onX && !onY) return undefined;
+	const zones = (onX ? run.x.parameter : run.y?.parameter) === "zones.cell";
+	const cells: DefectCellInfo[] | undefined = zones
+		? run.zone_cells?.map(({ ordinal, index, label, position }) => ({
+				ordinal,
+				index,
+				label,
+				position,
+			}))
+		: run.defect_cells;
+	if (!cells?.length) return undefined;
 	const other = onX ? run.y : run.x;
-	const result: CellCriticality[] = run.defect_cells.map((cell) => ({
+	const result: CellCriticality[] = cells.map((cell) => ({
 		cell,
 		defects: 0,
 		failing: 0,
@@ -709,6 +764,8 @@ export function cellCriticality(run: RobustnessRun): CellCriticality[] | undefin
 		const cellValue = onX ? p.x : (p.y ?? -1);
 		const otherValue = onX ? p.y : p.x;
 		if (cellValue < -0.5 || p.accuracy === null) continue;
+		if (zones && other?.parameter === "zones.shift" && Math.round(otherValue ?? 0) === 0)
+			continue;
 		const i = Math.round(cellValue);
 		const entry = result[i];
 		if (!entry) continue;
@@ -716,8 +773,13 @@ export function cellCriticality(run: RobustnessRun): CellCriticality[] | undefin
 		sums[i] += p.accuracy;
 		if (p.accuracy < 1 - 1e-9) {
 			entry.failing++;
-			let name = "missing";
-			if (other?.parameter === "defects.kind" && otherValue !== null)
+			let name = zones ? "clock zone moved" : "missing";
+			if (zones && other?.parameter === "zones.shift" && otherValue !== null) {
+				const shift = Math.round(otherValue);
+				name = `clock zone ${shift > 0 ? "+" : ""}${shift}`;
+			} else if (zones && other && otherValue !== null)
+				name = `clock zone moved, ${other.parameter}=${otherValue}`;
+			else if (other?.parameter === "defects.kind" && otherValue !== null)
 				name = DEFECT_TYPE_NAMES[Math.round(otherValue)] ?? "?";
 			else if (other?.parameter === "defects.cell2" && otherValue !== null && otherValue >= 0)
 				name = `missing with cell ${Math.round(otherValue)}`;
@@ -731,4 +793,70 @@ export function cellCriticality(run: RobustnessRun): CellCriticality[] | undefin
 		}
 	});
 	return result;
+}
+
+export interface AssignmentResult {
+	assignment: ZoneAssignment;
+	/** Absolute zones of the movable cells as digits. */
+	code: string;
+	points: number;
+	correct: number;
+	minAccuracy: number;
+	unconvergedPoints: number;
+	/** Fully correct at every value of the other axis. */
+	passes: boolean;
+}
+
+/**
+ * The assignments of a sweep over `zones.assignment` (mirrors qca_core's
+ * assignment_results): passing ones first, then by moved cells and latency.
+ */
+export function assignmentResults(run: RobustnessRun): AssignmentResult[] | undefined {
+	const isAxis = (p?: string) => !!p && (p === "zones.assignment" || p.startsWith("zones.assignment:"));
+	const onX = isAxis(run.x.parameter);
+	if ((!onX && !isAxis(run.y?.parameter)) || !run.zone_assignments?.length) return undefined;
+	const results: AssignmentResult[] = run.zone_assignments.map((assignment) => ({
+		assignment,
+		code: assignment.absolute_zones.map((z) => z.toString(36)).join(""),
+		points: 0,
+		correct: 0,
+		minAccuracy: Infinity,
+		unconvergedPoints: 0,
+		passes: false,
+	}));
+	for (const p of run.points) {
+		const value = onX ? p.x : (p.y ?? -1);
+		const entry = results[Math.max(0, Math.round(value))];
+		if (!entry) continue;
+		entry.points++;
+		const accuracy = p.accuracy ?? 0;
+		entry.minAccuracy = Math.min(entry.minAccuracy, accuracy);
+		if (p.accuracy !== null && p.accuracy >= 1 - 1e-9) entry.correct++;
+		if ((p.unconverged_samples ?? 0) + (p.unconverged_substeps ?? 0) > 0) entry.unconvergedPoints++;
+	}
+	return results
+		.filter((r) => r.points > 0)
+		.map((r) => ({ ...r, passes: r.correct === r.points }))
+		.sort(
+			(a, b) =>
+				Number(b.passes) - Number(a.passes) ||
+				a.assignment.changed - b.assignment.changed ||
+				a.assignment.output_latency - b.assignment.output_latency ||
+				b.minAccuracy - a.minAccuracy ||
+				a.assignment.ordinal - b.assignment.ordinal,
+		);
+}
+
+/** A copy of a design with the clock zones of an assignment. */
+export function applyZoneAssignment<T extends { layers: { cells: { clock_phase_shift: number }[] }[] }>(
+	design: T,
+	cells: ZoneCellInfo[],
+	assignment: ZoneAssignment,
+): T {
+	const copy = structuredClone(design);
+	cells.forEach((cell, i) => {
+		const target = copy.layers[cell.index.layer]?.cells[cell.index.cell];
+		if (target) target.clock_phase_shift = 90 * (assignment.absolute_zones[i] % 4);
+	});
+	return copy;
 }

@@ -13,6 +13,8 @@ import {
 	runToCsv,
 	validateColumns,
 	cellCriticality,
+	assignmentResults,
+	applyZoneAssignment,
 	scoredModalities,
 	summarizeRun,
 	type RobustnessRun,
@@ -273,5 +275,86 @@ describe("criticality, modalities and invalid points", () => {
 		const summary = summarizeRun(run);
 		expect(summary.invalid).toBe(1);
 		expect(summary.sensitive).toBe(1);
+	});
+});
+
+describe("clock zones", () => {
+	const point = (ix: number, iy: number, x: number, y: number, accuracy: number) => ({
+		ix,
+		iy,
+		x,
+		y,
+		accuracy,
+		error: null,
+		truth_table: null,
+		row_accuracy: [],
+		design_file: null,
+		simulation_file: null,
+		duration_ms: 0,
+	});
+	const zoneCells = [
+		{ ordinal: 0, index: { layer: 0, cell: 1 }, position: [60, 0], zone: 0, absolute_zone: 0, is_output: false },
+		{ ordinal: 1, index: { layer: 0, cell: 2 }, label: "Out", position: [120, 0], zone: 1, absolute_zone: 1, is_output: true },
+	];
+	const base = {
+		format: "qcaforge-robustness-analysis",
+		version: 1,
+		name: "zones",
+		created_at: "",
+		columns: [],
+		reference_truth_table: null,
+		cancelled: false,
+		duration_ms: 0,
+		zone_cells: zoneCells,
+	};
+
+	it("ranks the assignments that pass in every update order first", () => {
+		const run = {
+			...base,
+			x: { parameter: "zones.assignment", name: "Assignment", values: [0, 1, 2] },
+			y: { parameter: "model.update_order", name: "Order", values: [0, 1] },
+			zone_assignments: [
+				{ ordinal: 0, absolute_zones: [0, 1], changed: 0, original: true, output_latency: 1 },
+				{ ordinal: 1, absolute_zones: [0, 2], changed: 1, output_latency: 2 },
+				{ ordinal: 2, absolute_zones: [1, 2], changed: 2, output_latency: 2 },
+			],
+			points: [
+				point(0, 0, 0, 0, 1),
+				point(0, 1, 0, 1, 0.5),
+				point(1, 0, 1, 0, 1),
+				point(1, 1, 1, 1, 1),
+				point(2, 0, 2, 0, 1),
+				point(2, 1, 2, 1, 1),
+			],
+		} as unknown as RobustnessRun;
+		const results = assignmentResults(run)!;
+		expect(results.map((r) => r.assignment.ordinal)).toEqual([1, 2, 0]);
+		expect(results[0].passes).toBe(true);
+		expect(results[0].code).toBe("02");
+		expect(results[2].minAccuracy).toBe(0.5);
+		const design = { layers: [{ cells: [{ clock_phase_shift: 0 }, { clock_phase_shift: 0 }, { clock_phase_shift: 90 }] }] };
+		const retimed = applyZoneAssignment(design, run.zone_cells!, run.zone_assignments![1]);
+		expect(retimed.layers[0].cells[2].clock_phase_shift).toBe(180);
+		expect(design.layers[0].cells[2].clock_phase_shift).toBe(90);
+	});
+
+	it("lists the cells whose clock zone matters", () => {
+		const run = {
+			...base,
+			x: { parameter: "zones.cell", name: "Cell", values: [0, 1] },
+			y: { parameter: "zones.shift", name: "Shift", values: [-1, 0, 1] },
+			points: [
+				point(0, 0, 0, -1, 1),
+				point(0, 1, 0, 0, 1),
+				point(0, 2, 0, 1, 0.5),
+				point(1, 0, 1, -1, 0.75),
+				point(1, 1, 1, 0, 1),
+				point(1, 2, 1, 1, 1),
+			],
+		} as unknown as RobustnessRun;
+		const c = cellCriticality(run)!;
+		expect(c[0].defects).toBe(2);
+		expect(c[0].failingDefects).toEqual(["clock zone +1"]);
+		expect(c[1].failingDefects).toEqual(["clock zone -1"]);
 	});
 });

@@ -49,6 +49,7 @@
 	import {
 		collectParameters,
 		defectParameters,
+		zoneParameters,
 		exportModelParameters,
 		formatParameterLabel,
 		type ParameterDescriptor,
@@ -100,6 +101,10 @@
 		validateFsm,
 		builtinFsmSpecs,
 		cellCriticality,
+		assignmentResults,
+		applyZoneAssignment,
+		zoneSearchInfo,
+		type ZoneSearchInfo,
 		scoredModalities,
 		supportsModality,
 		DEFAULT_MIN_DOT_CLEARANCE,
@@ -152,6 +157,23 @@
 		};
 	});
 
+	// Movable cells and causal clock-zone assignments of the design.
+	let zoneInfo: ZoneSearchInfo | undefined = $state.raw();
+	let zoneInfoError: string | undefined = $state();
+	$effect(() => {
+		const file = snapshot;
+		zoneInfo = undefined;
+		zoneInfoError = undefined;
+		if (!file) return;
+		zoneSearchInfo(designForRun(file))
+			.then((info) => {
+				if (snapshot === file) zoneInfo = info;
+			})
+			.catch((error) => {
+				if (snapshot === file) zoneInfoError = String(error);
+			});
+	});
+
 	const parameters: ParameterDescriptor[] = $derived(
 		snapshot
 			? [
@@ -161,9 +183,34 @@
 						effectiveModel,
 					),
 					...defectParameters(),
+					...zoneParameters(
+						zoneInfo?.cells.length ?? 0,
+						zoneInfo?.assignments.length ?? 0,
+					),
 				]
 			: [],
 	);
+
+	/** Sweep every cell's clock zone one quarter period earlier and later. */
+	function presetZoneSensitivity() {
+		if (!zoneInfo?.cells.length) return;
+		xAxis = { parameter: "zones.cell", start: 0, stop: zoneInfo.cells.length - 1, step: 1 };
+		useYAxis = true;
+		yAxis = { parameter: "zones.shift", start: -1, stop: 1, step: 2 };
+	}
+
+	/** Every causal clock-zone assignment in every cell update order. */
+	function presetZoneSearch() {
+		if (!zoneInfo?.assignments.length) return;
+		xAxis = {
+			parameter: "zones.assignment",
+			start: 0,
+			stop: zoneInfo.assignments.length - 1,
+			step: 1,
+		};
+		useYAxis = true;
+		yAxis = { parameter: "model.update_order", start: 0, stop: 3, step: 1 };
+	}
 	const columns = $derived(snapshot ? getStoredColumns(snapshot.design) : []);
 
 	async function refreshSnapshot() {
@@ -523,6 +570,9 @@
 				points: result.points,
 				cancelled: result.cancelled,
 				duration_ms: result.duration_ms,
+				defect_cells: result.defect_cells,
+				zone_cells: result.zone_cells,
+				zone_assignments: result.zone_assignments,
 			};
 			if (config.output_dir) {
 				lastDirectoryManager.setDirectoryFromFilePath(
@@ -727,6 +777,31 @@
 	});
 	const grid = $derived(run ? buildGrid(run, plotMetric) : undefined);
 	const criticality = $derived(run ? cellCriticality(run) : undefined);
+	const assignments = $derived(run ? assignmentResults(run) : undefined);
+	let showFailingAssignments = $state(false);
+
+	/** Writes the analysed design with the clock zones of an assignment. */
+	async function saveRetimedDesign(ordinal: number) {
+		const assignment = run?.zone_assignments?.find((a) => a.ordinal === ordinal);
+		if (!snapshot || !run?.zone_cells || !assignment) return;
+		const base = await designBaseName();
+		const path = await save({
+			title: "Save the design with this clock-zone assignment",
+			defaultPath: await join(
+				(await lastDirectoryManager.getDirectory("design")) ?? "",
+				`${base}-zones-${ordinal}.qcd`,
+			),
+			filters: [{ name: "QCA design", extensions: ["qcd"] }],
+		});
+		if (!path) return;
+		try {
+			const design = applyZoneAssignment(snapshot.design, run.zone_cells, assignment);
+			await writeTextFile(path, serializeQCADesignFile({ ...snapshot, design }));
+			toast.success(`Saved ${await basename(path)}; open it in the Design view to continue.`);
+		} catch (error) {
+			toast.error(`Could not save the design: ${error}`);
+		}
+	}
 	const xLabel = $derived(xLabelOverride || formatAxisLabel(run?.x) || "x");
 	const yLabel = $derived(yLabelOverride || formatAxisLabel(run?.y) || "y");
 	const nominal = $derived(
@@ -896,6 +971,36 @@
 									excludeParameter={xAxis.parameter}
 									disabled={running}
 								/>
+							{/if}
+							{#if zoneInfo?.cells.length}
+								<div class="flex flex-col gap-1">
+									<p class="text-xs text-muted-foreground">
+										Clock zones: {zoneInfo.cells.length} movable cells,
+										{zoneInfo.assignments.length} causal assignments
+									</p>
+									<div class="flex flex-wrap gap-2">
+										<Button
+											size="sm"
+											variant="outline"
+											onclick={presetZoneSensitivity}
+											disabled={running}
+											title="Move every normal and output cell one quarter period earlier and later (zones.cell x zones.shift); the details list the cells whose clock zone matters"
+										>
+											Clock-zone sensitivity
+										</Button>
+										<Button
+											size="sm"
+											variant="outline"
+											onclick={presetZoneSearch}
+											disabled={running}
+											title="Simulate every causal clock-zone assignment in all four cell update orders (zones.assignment x model.update_order); the details list the assignments that pass in every order"
+										>
+											Search clock-zone assignments
+										</Button>
+									</div>
+								</div>
+							{:else if zoneInfoError}
+								<p class="text-xs text-muted-foreground">Clock zones: {zoneInfoError}</p>
 							{/if}
 							<p class="text-sm">
 								<b>{totalPoints}</b> simulation{totalPoints === 1 ? "" : "s"}
@@ -1338,10 +1443,64 @@
 				<p class="mb-2 font-semibold">Selected point</p>
 				{#if run}
 					<PointDetails {run} point={selectedPoint} />
+					{#if assignments}
+						<p class="mb-1 mt-4 font-semibold">Clock-zone assignments</p>
+						<p class="mb-2 text-xs text-muted-foreground">
+							{assignments.filter((a) => a.passes).length} of {assignments.length} assignments are
+							correct at every point{run.y ? ` (all values of ${run.y.name.toLowerCase()})` : ""}.
+							Zones are counted along the signal path, in the order of the cells
+							{#if run.zone_cells}
+								({run.zone_cells
+									.map((c) => c.label || `${c.position[0]},${c.position[1]}`)
+									.join("; ")}).
+							{/if}
+						</p>
+						<div class="mb-1 flex items-center gap-2">
+							<Checkbox id="show-failing-assignments" bind:checked={showFailingAssignments} />
+							<Label for="show-failing-assignments" class="text-xs">Show failing assignments</Label>
+						</div>
+						<table class="w-full text-xs">
+							<thead>
+								<tr class="text-left text-muted-foreground">
+									<th>#</th>
+									<th>Zones</th>
+									<th class="text-right">Moved</th>
+									<th class="text-right">Correct</th>
+									<th></th>
+								</tr>
+							</thead>
+							<tbody>
+								{#each assignments.filter((a) => showFailingAssignments || a.passes || a.assignment.original) as a}
+									<tr
+										title={`Output latency ${a.assignment.output_latency} quarter periods; ${a.unconvergedPoints} points with unconverged samples`}
+										class:font-semibold={a.assignment.original}
+									>
+										<td>{a.assignment.ordinal}{a.assignment.original ? " (original)" : ""}</td>
+										<td class="font-mono">{a.code}</td>
+										<td class="text-right">{a.assignment.changed}</td>
+										<td class="text-right" class:text-destructive={!a.passes}>{a.correct}/{a.points}</td>
+										<td class="text-right">
+											<Button
+												size="icon"
+												variant="ghost"
+												class="h-6 w-6"
+												title="Save the design with this clock-zone assignment"
+												onclick={() => saveRetimedDesign(a.assignment.ordinal)}
+											>
+												<Icon icon="material-symbols:save-outline" class="h-4 w-4" />
+											</Button>
+										</td>
+									</tr>
+								{/each}
+							</tbody>
+						</table>
+					{/if}
 					{#if criticality}
 						<p class="mb-1 mt-4 font-semibold">Cell criticality</p>
 						<p class="mb-2 text-xs text-muted-foreground">
-							Defects of each normal cell that break the circuit.
+							{run.x.parameter === "zones.cell" || run.y?.parameter === "zones.cell"
+								? "Clock-zone moves of each cell that break the circuit."
+								: "Defects of each normal cell that break the circuit."}
 						</p>
 						<table class="w-full text-xs">
 							<thead>

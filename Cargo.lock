@@ -58,7 +58,7 @@ checksum = "a23eb6b1614318a8071c9b2521f36b424b2c83db5eb3a0fead4a6c0809af6e61"
 
 [[package]]
 name = "app"
-version = "1.4.1"
+version = "1.5.0"
 dependencies = [
  "chrono",
  "log",
@@ -3305,8 +3305,8 @@ dependencies = [
 
 [[package]]
 name = "qca-core"
-version = "1.5.0"
-source = "git+https://github.com/mihajanez/QCASim.git?branch=master#12fdb646a040ee472546002c0c0c0eb95535ec8d"
+version = "1.6.0"
+source = "git+https://github.com/mihajanez/QCASim.git?branch=master#9d4667592517dd55592397c676b1d41ccc34660c"
 dependencies = [
  "chrono",
  "log",

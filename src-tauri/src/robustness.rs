@@ -4,9 +4,10 @@
 //! clusters; this module only forwards its progress to the GUI as events.
 
 use qca_core::analysis::robustness::{
-    merge_runs, run_sweep, RobustnessConfig, RobustnessProgress, RobustnessResult, RobustnessRun,
-    SweepObserver, SweepOptions, SweepPoint,
+    expand_zone_axes, merge_runs, run_sweep, zone_sweep_info, RobustnessConfig,
+    RobustnessProgress, RobustnessResult, RobustnessRun, SweepObserver, SweepOptions, SweepPoint,
 };
+use qca_core::analysis::zones::{ZoneAssignment, ZoneCellInfo};
 use qca_core::analysis::fsm::{builtin_spec, FsmSpec, BUILTIN_SPECS};
 use qca_core::design::file::QCADesign;
 use serde::Serialize;
@@ -42,10 +43,11 @@ impl SweepObserver for EventObserver<'_> {
 pub fn run_robustness_analysis(
     app: AppHandle,
     qca_design: Value,
-    config: RobustnessConfig,
+    mut config: RobustnessConfig,
 ) -> Result<RobustnessResult, String> {
     let nominal: QCADesign =
         serde_json::from_value(qca_design.clone()).map_err(|e| format!("Invalid design: {}", e))?;
+    expand_zone_axes(&nominal, &mut config)?;
     let state = app.state::<RobustnessState>();
     if state.running.swap(true, Ordering::SeqCst) {
         return Err("A robustness analysis is already running".into());
@@ -65,6 +67,22 @@ pub fn run_robustness_analysis(
     );
     state.running.store(false, Ordering::SeqCst);
     result
+}
+
+#[derive(Serialize)]
+pub struct ZoneSearchInfo {
+    cells: Vec<ZoneCellInfo>,
+    assignments: Vec<ZoneAssignment>,
+}
+
+/// The movable cells of a design and its causal clock-zone assignments
+/// (the values of `zones.cell` and `zones.assignment`).
+#[tauri::command(async)]
+pub fn zone_search_info(qca_design: Value) -> Result<ZoneSearchInfo, String> {
+    let nominal: QCADesign =
+        serde_json::from_value(qca_design).map_err(|e| format!("Invalid design: {}", e))?;
+    let (cells, assignments) = zone_sweep_info(&nominal, &["zones.cell", "zones.assignment"])?;
+    Ok(ZoneSearchInfo { cells, assignments })
 }
 
 /// The built-in finite-state machines of QCACore, by name.
