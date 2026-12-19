@@ -1,0 +1,29 @@
+{
+ "x_axis": {
+  "parameter": "geometry.cell_size",
+  "values": [
+   60,
+   80,
+   100,
+   120
+  ]
+ },
+ "y_axis": {
+  "parameter": "geometry.cell_offset_y:O2",
+  "values": "-24:24:4"
+ },
+ "expected_behavior": "reference",
+ "cell_clock_delays": {},
+ "thresholds": {
+  "clock": 0.05,
+  "logical": 0.05,
+  "value": 0.8
+ },
+ "sensitivity": {
+  "update_orders": [
+   1,
+   2,
+   3
+  ]
+ }
+}

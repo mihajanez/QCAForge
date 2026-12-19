@@ -1,0 +1,14 @@
+{
+ "x_axis": {
+  "parameter": "model.relative_permitivity",
+  "values": "9:15:0.5"
+ },
+ "y_axis": null,
+ "expected_behavior": "majority",
+ "cell_clock_delays": {},
+ "thresholds": {
+  "clock": 0.05,
+  "logical": 0.05,
+  "value": 0.8
+ }
+}

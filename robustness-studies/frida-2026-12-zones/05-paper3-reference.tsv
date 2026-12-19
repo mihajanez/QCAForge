@@ -1,0 +1,32 @@
+# Paper 3: the paper's reference protocol (20 samples, one step, no latching) rerun with QCASim 1.6.
+# Submit from this directory:  ~/QCASim/hpc/frida/submit-campaign.sh 05-paper3-reference.tsv
+# name                                         design                                         configuration                                        options
+p3ref_line_e1                                  designs/ref/line.qcd                           sweeps/ref/e1_line.json                              -c 32 -t 02:00:00
+p3ref_line_e2                                  designs/ref/line.qcd                           sweeps/ref/e2_line.json                              -n 1 -c 32 -t 02:00:00
+p3ref_line_e3                                  designs/ref/line.qcd                           sweeps/ref/e3_line.json                              -n 1 -c 13 -t 02:00:00
+p3ref_line_mc                                  designs/ref/line.qcd                           sweeps/ref/mc_line.json                              -n 1 -c 32 -t 02:00:00
+p3ref_line_numerics                            designs/ref/line.qcd                           sweeps/ref/numerics_line.json                        -n 1 -c 12 -t 02:00:00
+p3ref_line-clocked_e1                          designs/ref/line-clocked.qcd                   sweeps/ref/e1_line-clocked.json                      -c 32 -t 02:00:00
+p3ref_line-clocked_e3                          designs/ref/line-clocked.qcd                   sweeps/ref/e3_line-clocked.json                      -n 1 -c 13 -t 02:00:00
+p3ref_line-clocked_mc                          designs/ref/line-clocked.qcd                   sweeps/ref/mc_line-clocked.json                      -n 1 -c 32 -t 02:00:00
+p3ref_line-clocked_del                         designs/ref/line-clocked.qcd                   sweeps/ref/del_line-clocked.json                     -n 1 -c 32 -t 02:00:00
+p3ref_line-clocked_numerics                    designs/ref/line-clocked.qcd                   sweeps/ref/numerics_line-clocked.json                -n 1 -c 12 -t 02:00:00
+p3ref_inverter_e1                              designs/ref/inverter.qcd                       sweeps/ref/e1_inverter.json                          -c 32 -t 02:00:00
+p3ref_inverter_e2                              designs/ref/inverter.qcd                       sweeps/ref/e2_inverter.json                          -n 1 -c 32 -t 02:00:00
+p3ref_inverter_e3                              designs/ref/inverter.qcd                       sweeps/ref/e3_inverter.json                          -n 1 -c 13 -t 02:00:00
+p3ref_inverter_mc                              designs/ref/inverter.qcd                       sweeps/ref/mc_inverter.json                          -n 1 -c 32 -t 02:00:00
+p3ref_inverter_del                             designs/ref/inverter.qcd                       sweeps/ref/del_inverter.json                         -n 1 -c 32 -t 02:00:00
+p3ref_inverter_numerics                        designs/ref/inverter.qcd                       sweeps/ref/numerics_inverter.json                    -n 1 -c 12 -t 02:00:00
+p3ref_majority_e1                              designs/ref/majority.qcd                       sweeps/ref/e1_majority.json                          -c 32 -t 02:00:00
+p3ref_majority_e2                              designs/ref/majority.qcd                       sweeps/ref/e2_majority.json                          -n 1 -c 32 -t 02:00:00
+p3ref_majority_e3                              designs/ref/majority.qcd                       sweeps/ref/e3_majority.json                          -n 1 -c 13 -t 02:00:00
+p3ref_majority_mc                              designs/ref/majority.qcd                       sweeps/ref/mc_majority.json                          -n 1 -c 32 -t 02:00:00
+p3ref_majority_del                             designs/ref/majority.qcd                       sweeps/ref/del_majority.json                         -n 1 -c 32 -t 02:00:00
+p3ref_majority_numerics                        designs/ref/majority.qcd                       sweeps/ref/numerics_majority.json                    -n 1 -c 12 -t 02:00:00
+p3ref_majority-diagonal_e1                     designs/ref/majority-diagonal.qcd              sweeps/ref/e1_majority-diagonal.json                 -c 32 -t 02:00:00
+p3ref_majority-diagonal_e2                     designs/ref/majority-diagonal.qcd              sweeps/ref/e2_majority-diagonal.json                 -n 1 -c 32 -t 02:00:00
+p3ref_majority-diagonal_e3                     designs/ref/majority-diagonal.qcd              sweeps/ref/e3_majority-diagonal.json                 -n 1 -c 13 -t 02:00:00
+p3ref_majority-diagonal_mc                     designs/ref/majority-diagonal.qcd              sweeps/ref/mc_majority-diagonal.json                 -n 1 -c 32 -t 02:00:00
+p3ref_majority-diagonal_del                    designs/ref/majority-diagonal.qcd              sweeps/ref/del_majority-diagonal.json                -n 1 -c 32 -t 02:00:00
+p3ref_majority-diagonal_numerics               designs/ref/majority-diagonal.qcd              sweeps/ref/numerics_majority-diagonal.json           -n 1 -c 12 -t 02:00:00
+p3ref_majority_mc2                             designs/ref/majority.qcd                       sweeps/ref/mc2_majority.json                         -n 1 -c 32 -t 02:00:00

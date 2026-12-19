@@ -1,0 +1,23 @@
+{
+ "x_axis": {
+  "parameter": "defects.mask",
+  "values": "0:7:1"
+ },
+ "y_axis": null,
+ "expected_behavior": "reference",
+ "cell_clock_delays": {
+  "Out": 1
+ },
+ "thresholds": {
+  "clock": 0.05,
+  "logical": 0.05,
+  "value": 0.8
+ },
+ "sensitivity": {
+  "update_orders": [
+   1,
+   2,
+   3
+  ]
+ }
+}
