@@ -1,0 +1,85 @@
+layout	test	layouts	exact	exact_released_held	ICHA	same_verdict
+Wire	sigma=0.5	100	100	100	79	79/100
+Wire	sigma=1.0	100	69	69	43	48/100
+Wire	sigma=1.5	100	41	41	30	61/100
+Wire	sigma=2.0	100	25	25	19	70/100
+Wire	sigma=2.5	100	13	13	14	85/100
+Wire	sigma=3.0	100	10	10	8	90/100
+Wire	geometry	175	118		115	172/175
+Clocked wire	sigma=0.5	100	100	100	100	100/100
+Clocked wire	sigma=1.0	100	100	100	100	100/100
+Clocked wire	sigma=1.5	100	100	100	100	100/100
+Clocked wire	sigma=2.0	100	95	96	91	96/100
+Clocked wire	sigma=2.5	100	76	78	75	99/100
+Clocked wire	sigma=3.0	100	66	66	66	100/100
+Clocked wire	geometry	175	167		159	167/175
+Orthogonal majority	sigma=0.5	100	95	52	96	99/100
+Orthogonal majority	sigma=1.0	100	44	17	43	91/100
+Orthogonal majority	sigma=1.5	100	16	3	16	100/100
+Orthogonal majority	sigma=2.0	100	5	0	6	99/100
+Orthogonal majority	sigma=2.5	100	3	0	3	100/100
+Orthogonal majority	sigma=3.0	100	1	0	1	100/100
+Orthogonal majority	geometry	175	128		124	171/175
+Diagonal, original	sigma=0.5	100	0	0	0	100/100
+Diagonal, original	sigma=1.0	100	0	0	0	100/100
+Diagonal, original	sigma=1.5	100	0	0	0	100/100
+Diagonal, original	sigma=2.0	100	0	0	0	100/100
+Diagonal, original	sigma=2.5	100	0	0	0	100/100
+Diagonal, original	sigma=3.0	100	0	0	0	100/100
+Diagonal, original	geometry	189	81		0	108/189
+Diagonal, output cell	sigma=0.5	100	32	32	34	84/100
+Diagonal, output cell	sigma=1.0	100	11	11	9	94/100
+Diagonal, output cell	sigma=1.5	100	5	5	1	96/100
+Diagonal, output cell	sigma=2.0	100	1	1	1	100/100
+Diagonal, output cell	sigma=2.5	100	0	0	0	100/100
+Diagonal, output cell	sigma=3.0	100	0	0	0	100/100
+Diagonal, output cell	geometry	189	117		10	82/189
+Diagonal, output arm	sigma=0.5	100	100	100	100	100/100
+Diagonal, output arm	sigma=1.0	100	100	98	100	100/100
+Diagonal, output arm	sigma=1.5	100	83	77	83	100/100
+Diagonal, output arm	sigma=2.0	100	69	54	66	97/100
+Diagonal, output arm	sigma=2.5	100	45	30	45	100/100
+Diagonal, output arm	sigma=3.0	100	25	15	25	100/100
+Diagonal, output arm	geometry	189	168		163	184/189
+Diagonal, 000123	sigma=0.5	100	100	100		
+Diagonal, 000123	sigma=1.0	100	100	100		
+Diagonal, 000123	sigma=1.5	100	83	83		
+Diagonal, 000123	sigma=2.0	100	69	68		
+Diagonal, 000123	sigma=2.5	100	45	43		
+Diagonal, 000123	sigma=3.0	100	26	21		
+Diagonal, 000123	geometry	189	168			
+Inverter, original	sigma=0.5	100	0	0	0	100/100
+Inverter, original	sigma=1.0	100	0	0	0	100/100
+Inverter, original	sigma=1.5	100	0	0	0	100/100
+Inverter, original	sigma=2.0	100	0	0	0	100/100
+Inverter, original	sigma=2.5	100	0	0	0	100/100
+Inverter, original	sigma=3.0	100	0	0	0	100/100
+Inverter, original	geometry	175	85		41	131/175
+Inverter, branch entrances	sigma=0.5	100	0	0	89	11/100
+Inverter, branch entrances	sigma=1.0	100	0	0	45	55/100
+Inverter, branch entrances	sigma=1.5	100	0	0	20	80/100
+Inverter, branch entrances	sigma=2.0	100	0	0	6	94/100
+Inverter, branch entrances	sigma=2.5	100	0	0	3	97/100
+Inverter, branch entrances	sigma=3.0	100	0	0	2	98/100
+Inverter, branch entrances	geometry	175	87		106	132/175
+Inverter, entrances and output	sigma=0.5	100	0	0	100	0/100
+Inverter, entrances and output	sigma=1.0	100	0	0	81	19/100
+Inverter, entrances and output	sigma=1.5	100	0	0	41	59/100
+Inverter, entrances and output	sigma=2.0	100	0	0	17	83/100
+Inverter, entrances and output	sigma=2.5	100	1	1	8	93/100
+Inverter, entrances and output	sigma=3.0	100	0	0	4	96/100
+Inverter, entrances and output	geometry	175	87		114	130/175
+Inverter, after the entrances	sigma=0.5	100	100	100		
+Inverter, after the entrances	sigma=1.0	100	97	93	74	77/100
+Inverter, after the entrances	sigma=1.5	100	78	55		
+Inverter, after the entrances	sigma=2.0	100	58	30	34	76/100
+Inverter, after the entrances	sigma=2.5	100	36	16		
+Inverter, after the entrances	sigma=3.0	100	18	11	11	89/100
+Inverter, after the entrances	geometry	175	145			
+Inverter, output later	sigma=0.5	100	100	100		
+Inverter, output later	sigma=1.0	100	100	100		
+Inverter, output later	sigma=1.5	100	99	98		
+Inverter, output later	sigma=2.0	100	98	90		
+Inverter, output later	sigma=2.5	100	81	66		
+Inverter, output later	sigma=3.0	100	58	47		
+Inverter, output later	geometry	175	154			

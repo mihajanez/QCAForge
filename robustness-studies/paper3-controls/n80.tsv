@@ -1,0 +1,25 @@
+zones	order	samples	substeps	correct	rows	unconverged_samples	wrong(YXZ>out)
+000112	stored	80	1	64	64	0	
+000112	reverse	80	1	56	64	0	ACC>A ADD>A BAC>A BAD>A BCA>A BDA>A CCA>A DAD>A
+000112	shuffled	80	1	60	64	0	ACC>A ADD>A BAC>A BCA>A
+000112	simultaneous	80	1	64	64	1	
+000122	stored	80	1	64	64	0	
+000122	reverse	80	1	64	64	0	
+000122	shuffled	80	1	64	64	0	
+000122	simultaneous	80	1	64	64	4	
+000123	stored	80	1	64	64	0	
+000123	reverse	80	1	64	64	0	
+000123	shuffled	80	1	64	64	0	
+000123	simultaneous	80	1	64	64	0	
+001123	stored	80	1	64	64	0	
+001123	reverse	80	1	64	64	0	
+001123	shuffled	80	1	64	64	0	
+001123	simultaneous	80	1	64	64	0	
+010123	stored	80	1	64	64	0	
+010123	reverse	80	1	64	64	0	
+010123	shuffled	80	1	64	64	0	
+010123	simultaneous	80	1	64	64	0	
+111233	stored	80	1	64	64	0	
+111233	reverse	80	1	64	64	0	
+111233	shuffled	80	1	64	64	0	
+111233	simultaneous	80	1	64	64	4	

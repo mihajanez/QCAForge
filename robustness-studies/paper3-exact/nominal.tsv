@@ -1,0 +1,13 @@
+layout	correct_rows	rows	smallest_margin_ueV	correct_rows_released_held	smallest_margin_released_held_ueV
+Wire	4	4	10.25	4	10.25
+Clocked wire	4	4	56.04	4	56.04
+Orthogonal majority	64	64	25.37	64	3.69
+Diagonal, original	60	64	0.04	60	0.04
+Diagonal, output cell	64	64	0.75	64	0.75
+Diagonal, output arm	64	64	5.88	64	2.83
+Diagonal, 000123	64	64	5.88	64	5.45
+Inverter, original	2	4	5.98	2	5.98
+Inverter, branch entrances	2	4	7.18	2	7.18
+Inverter, entrances and output	2	4	7.18	2	7.18
+Inverter, after the entrances	4	4	11.44	4	11.10
+Inverter, output later	4	4	22.97	4	23.30

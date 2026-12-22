@@ -1,0 +1,13 @@
+% Shared preamble of the figure files Figure_1.tex ... Figure_6.tex (drawn at print size, fonts of cas-dc)
+\usepackage[T1]{fontenc}\usepackage{stix}\usepackage{amsmath}\usepackage{tikz}
+\definecolor{stA}{HTML}{8FB9EA}\definecolor{stB}{HTML}{F2AE87}\definecolor{stC}{HTML}{94D3A0}\definecolor{stD}{HTML}{CFAEDD}
+\definecolor{qin}{HTML}{194CCC}\definecolor{qout}{HTML}{9A7F00}\definecolor{qc0}{HTML}{1F9A3A}\definecolor{qc1}{HTML}{B02BB0}\definecolor{qc2}{HTML}{1B87A0}
+\definecolor{qdot}{HTML}{374151}\definecolor{qsel}{HTML}{E51919}\definecolor{c2}{HTML}{257DE0}\definecolor{c4}{HTML}{0E3D7E}
+\newcommand{\fs}{\sffamily\fontsize{7}{8.4}\selectfont}\newcommand{\fm}{\sffamily\fontsize{8}{9.6}\selectfont}
+\tikzset{every picture/.style={font=\fs}}
+% \cell{x}{y}{side cm}{colour}{axis angle or -1}{label}
+\newcommand{\cell}[6]{\begin{scope}[shift={(#1,#2)},scale=#3]
+ \fill[#4,rounded corners=#3*2.6pt] (-.485,-.485) rectangle (.485,.485);
+ \foreach \k in {0,45,...,315} {\fill[white] (\k:.3) circle (.075); \ifnum#5<0 \fill[qdot] (\k:.3) circle (.02);\fi}
+ \ifnum#5<0\else \fill[qdot] (#5:.3) circle (.07) (#5+180:.3) circle (.07);\fi
+ \end{scope}\node[inner sep=0,font=\fm\bfseries,text=white] at (#1,#2) {#6};}

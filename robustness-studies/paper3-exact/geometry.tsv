@@ -1,0 +1,2157 @@
+layout	pitch_nm	radius_nm	exact	smallest_margin_ueV	ICHA
+Wire	50.0	14.0	0	43.29	0
+Wire	50.0	16.0	0	136.34	0
+Wire	50.0	18.0	0	322.88	0
+Wire	50.0	20.0	0	507.05	0
+Wire	55.0	14.0	0	0.58	0
+Wire	55.0	16.0	0	66.33	0
+Wire	55.0	18.0	0	144.85	0
+Wire	55.0	20.0	0	317.81	0
+Wire	55.0	22.0	0	460.96	0
+Wire	60.0	14.0	1	10.25	1
+Wire	60.0	16.0	0	13.35	0
+Wire	60.0	18.0	0	73.96	0
+Wire	60.0	20.0	0	151.22	0
+Wire	60.0	22.0	0	311.36	0
+Wire	60.0	24.0	0	422.54	0
+Wire	65.0	14.0	1	11.58	1
+Wire	65.0	16.0	1	4.76	0
+Wire	65.0	18.0	0	27.56	0
+Wire	65.0	20.0	0	80.54	0
+Wire	65.0	22.0	0	155.85	0
+Wire	65.0	24.0	0	304.10	0
+Wire	65.0	26.0	0	390.04	0
+Wire	70.0	14.0	1	10.25	1
+Wire	70.0	16.0	1	9.69	1
+Wire	70.0	18.0	0	2.38	0
+Wire	70.0	20.0	0	42.41	0
+Wire	70.0	22.0	0	86.15	0
+Wire	70.0	24.0	0	159.08	0
+Wire	70.0	26.0	0	296.43	0
+Wire	70.0	28.0	0	362.18	0
+Wire	70.0	30.0	0	391.24	0
+Wire	75.0	14.0	1	8.40	1
+Wire	75.0	16.0	1	10.05	1
+Wire	75.0	18.0	1	6.45	1
+Wire	75.0	20.0	0	10.68	0
+Wire	75.0	22.0	0	51.25	0
+Wire	75.0	24.0	0	90.89	0
+Wire	75.0	26.0	0	161.19	0
+Wire	75.0	28.0	0	288.59	0
+Wire	75.0	30.0	0	338.03	0
+Wire	80.0	14.0	1	6.70	1
+Wire	80.0	16.0	1	8.97	1
+Wire	80.0	18.0	1	8.89	1
+Wire	80.0	20.0	1	2.11	0
+Wire	80.0	22.0	0	19.71	0
+Wire	80.0	24.0	0	55.47	0
+Wire	80.0	26.0	0	94.85	0
+Wire	80.0	28.0	0	162.40	0
+Wire	80.0	30.0	0	276.80	0
+Wire	85.0	14.0	1	5.29	1
+Wire	85.0	16.0	1	7.55	1
+Wire	85.0	18.0	1	8.87	1
+Wire	85.0	20.0	1	6.85	1
+Wire	85.0	22.0	0	3.08	0
+Wire	85.0	24.0	0	29.15	0
+Wire	85.0	26.0	0	59.24	0
+Wire	85.0	28.0	0	98.13	0
+Wire	85.0	30.0	0	162.90	0
+Wire	90.0	14.0	1	4.18	1
+Wire	90.0	16.0	1	6.21	1
+Wire	90.0	18.0	1	7.97	1
+Wire	90.0	20.0	1	8.11	1
+Wire	90.0	22.0	1	4.04	1
+Wire	90.0	24.0	0	8.90	0
+Wire	90.0	26.0	0	38.71	0
+Wire	90.0	28.0	0	62.60	0
+Wire	90.0	30.0	0	100.81	0
+Wire	95.0	14.0	1	3.31	1
+Wire	95.0	16.0	1	5.06	1
+Wire	95.0	18.0	1	6.85	1
+Wire	95.0	20.0	1	7.92	1
+Wire	95.0	22.0	1	6.75	1
+Wire	95.0	24.0	1	0.61	0
+Wire	95.0	26.0	0	15.14	0
+Wire	95.0	28.0	0	41.71	0
+Wire	95.0	30.0	0	65.56	0
+Wire	100.0	14.0	1	2.64	1
+Wire	100.0	16.0	1	4.11	1
+Wire	100.0	18.0	1	5.77	1
+Wire	100.0	20.0	1	7.17	1
+Wire	100.0	22.0	1	7.41	1
+Wire	100.0	24.0	1	4.84	1
+Wire	100.0	26.0	0	3.32	0
+Wire	100.0	28.0	0	21.65	0
+Wire	100.0	30.0	0	44.38	0
+Wire	105.0	14.0	1	2.11	1
+Wire	105.0	16.0	1	3.35	1
+Wire	105.0	18.0	1	4.82	1
+Wire	105.0	20.0	1	6.27	1
+Wire	105.0	22.0	1	7.15	1
+Wire	105.0	24.0	1	6.46	1
+Wire	105.0	26.0	1	2.47	1
+Wire	105.0	28.0	0	7.63	0
+Wire	105.0	30.0	0	28.27	0
+Wire	110.0	14.0	1	1.71	1
+Wire	110.0	16.0	1	2.73	1
+Wire	110.0	18.0	1	4.01	1
+Wire	110.0	20.0	1	5.38	1
+Wire	110.0	22.0	1	6.52	1
+Wire	110.0	24.0	1	6.79	1
+Wire	110.0	26.0	1	5.11	1
+Wire	110.0	28.0	0	0.29	0
+Wire	110.0	30.0	0	12.20	0
+Wire	115.0	14.0	1	1.39	1
+Wire	115.0	16.0	1	2.24	1
+Wire	115.0	18.0	1	3.34	1
+Wire	115.0	20.0	1	4.58	1
+Wire	115.0	22.0	1	5.78	1
+Wire	115.0	24.0	1	6.52	1
+Wire	115.0	26.0	1	6.11	1
+Wire	115.0	28.0	1	3.41	1
+Wire	115.0	30.0	0	3.36	0
+Wire	120.0	14.0	1	1.14	1
+Wire	120.0	16.0	1	1.85	1
+Wire	120.0	18.0	1	2.78	1
+Wire	120.0	20.0	1	3.88	1
+Wire	120.0	22.0	1	5.04	1
+Wire	120.0	24.0	1	5.98	1
+Wire	120.0	26.0	1	6.26	1
+Wire	120.0	28.0	1	5.12	1
+Wire	120.0	30.0	1	1.41	1
+Wire	125.0	14.0	1	0.94	1
+Wire	125.0	16.0	1	1.53	1
+Wire	125.0	18.0	1	2.32	1
+Wire	125.0	20.0	1	3.29	1
+Wire	125.0	22.0	1	4.35	1
+Wire	125.0	24.0	1	5.35	1
+Wire	125.0	26.0	1	5.98	1
+Wire	125.0	28.0	1	5.75	1
+Wire	125.0	30.0	1	3.87	1
+Wire	130.0	14.0	1	0.78	1
+Wire	130.0	16.0	1	1.28	1
+Wire	130.0	18.0	1	1.95	1
+Wire	130.0	20.0	1	2.79	1
+Wire	130.0	22.0	1	3.75	1
+Wire	130.0	24.0	1	4.73	1
+Wire	130.0	26.0	1	5.52	1
+Wire	130.0	28.0	1	5.79	1
+Wire	130.0	30.0	1	5.01	1
+Wire	135.0	14.0	1	0.65	1
+Wire	135.0	16.0	1	1.07	1
+Wire	135.0	18.0	1	1.64	1
+Wire	135.0	20.0	1	2.37	1
+Wire	135.0	22.0	1	3.23	1
+Wire	135.0	24.0	1	4.14	1
+Wire	135.0	26.0	1	4.99	1
+Wire	135.0	28.0	1	5.53	1
+Wire	135.0	30.0	1	5.41	1
+Wire	140.0	14.0	1	0.54	1
+Wire	140.0	16.0	1	0.90	1
+Wire	140.0	18.0	1	1.39	1
+Wire	140.0	20.0	1	2.02	1
+Wire	140.0	22.0	1	2.77	1
+Wire	140.0	24.0	1	3.61	1
+Wire	140.0	26.0	1	4.45	1
+Wire	140.0	28.0	1	5.12	1
+Wire	140.0	30.0	1	5.38	1
+Wire	145.0	14.0	1	0.46	1
+Wire	145.0	16.0	1	0.76	1
+Wire	145.0	18.0	1	1.18	1
+Wire	145.0	20.0	1	1.73	1
+Wire	145.0	22.0	1	2.39	1
+Wire	145.0	24.0	1	3.15	1
+Wire	145.0	26.0	1	3.94	1
+Wire	145.0	28.0	1	4.67	1
+Wire	145.0	30.0	1	5.14	1
+Wire	150.0	14.0	1	0.39	1
+Wire	150.0	16.0	1	0.65	1
+Wire	150.0	18.0	1	1.01	1
+Wire	150.0	20.0	1	1.48	1
+Wire	150.0	22.0	1	2.06	1
+Wire	150.0	24.0	1	2.74	1
+Wire	150.0	26.0	1	3.48	1
+Wire	150.0	28.0	1	4.20	1
+Wire	150.0	30.0	1	4.78	1
+Clocked wire	50.0	14.0	1	116.06	1
+Clocked wire	50.0	16.0	1	140.46	1
+Clocked wire	50.0	18.0	1	73.78	0
+Clocked wire	50.0	20.0	0	291.33	0
+Clocked wire	55.0	14.0	1	81.00	1
+Clocked wire	55.0	16.0	1	114.84	1
+Clocked wire	55.0	18.0	1	125.97	1
+Clocked wire	55.0	20.0	1	52.69	0
+Clocked wire	55.0	22.0	0	264.84	0
+Clocked wire	60.0	14.0	1	56.04	1
+Clocked wire	60.0	16.0	1	85.11	1
+Clocked wire	60.0	18.0	1	111.16	1
+Clocked wire	60.0	20.0	1	112.01	1
+Clocked wire	60.0	22.0	1	35.76	0
+Clocked wire	60.0	24.0	0	242.77	0
+Clocked wire	65.0	14.0	1	39.16	1
+Clocked wire	65.0	16.0	1	61.70	1
+Clocked wire	65.0	18.0	1	86.88	1
+Clocked wire	65.0	20.0	1	106.00	1
+Clocked wire	65.0	22.0	1	98.98	1
+Clocked wire	65.0	24.0	1	22.11	0
+Clocked wire	65.0	26.0	0	224.10	0
+Clocked wire	70.0	14.0	1	27.80	1
+Clocked wire	70.0	16.0	1	44.78	1
+Clocked wire	70.0	18.0	1	65.63	1
+Clocked wire	70.0	20.0	1	86.87	1
+Clocked wire	70.0	22.0	1	100.01	1
+Clocked wire	70.0	24.0	1	87.06	1
+Clocked wire	70.0	26.0	1	11.04	0
+Clocked wire	70.0	28.0	0	208.09	0
+Clocked wire	70.0	30.0	0	386.21	0
+Clocked wire	75.0	14.0	1	20.08	1
+Clocked wire	75.0	16.0	1	32.80	1
+Clocked wire	75.0	18.0	1	49.25	1
+Clocked wire	75.0	20.0	1	68.09	1
+Clocked wire	75.0	22.0	1	85.58	1
+Clocked wire	75.0	24.0	1	93.64	1
+Clocked wire	75.0	26.0	1	76.27	1
+Clocked wire	75.0	28.0	1	2.03	0
+Clocked wire	75.0	30.0	0	194.22	0
+Clocked wire	80.0	14.0	1	14.75	1
+Clocked wire	80.0	16.0	1	24.33	1
+Clocked wire	80.0	18.0	1	37.10	1
+Clocked wire	80.0	20.0	1	52.66	1
+Clocked wire	80.0	22.0	1	69.35	1
+Clocked wire	80.0	24.0	1	83.37	1
+Clocked wire	80.0	26.0	1	87.18	1
+Clocked wire	80.0	28.0	1	66.56	0
+Clocked wire	80.0	30.0	0	5.34	0
+Clocked wire	85.0	14.0	1	11.01	1
+Clocked wire	85.0	16.0	1	18.28	1
+Clocked wire	85.0	18.0	1	28.18	1
+Clocked wire	85.0	20.0	1	40.69	1
+Clocked wire	85.0	22.0	1	55.11	1
+Clocked wire	85.0	24.0	1	69.64	1
+Clocked wire	85.0	26.0	1	80.54	1
+Clocked wire	85.0	28.0	1	80.82	1
+Clocked wire	85.0	30.0	1	57.86	0
+Clocked wire	90.0	14.0	1	8.34	1
+Clocked wire	90.0	16.0	1	13.92	1
+Clocked wire	90.0	18.0	1	21.62	1
+Clocked wire	90.0	20.0	1	31.58	1
+Clocked wire	90.0	22.0	1	43.58	1
+Clocked wire	90.0	24.0	1	56.74	1
+Clocked wire	90.0	26.0	1	69.19	1
+Clocked wire	90.0	28.0	1	77.31	1
+Clocked wire	90.0	30.0	1	74.67	1
+Clocked wire	95.0	14.0	1	6.40	1
+Clocked wire	95.0	16.0	1	10.73	1
+Clocked wire	95.0	18.0	1	16.76	1
+Clocked wire	95.0	20.0	1	24.69	1
+Clocked wire	95.0	22.0	1	34.50	1
+Clocked wire	95.0	24.0	1	45.82	1
+Clocked wire	95.0	26.0	1	57.68	1
+Clocked wire	95.0	28.0	1	68.16	1
+Clocked wire	95.0	30.0	1	73.83	1
+Clocked wire	100.0	14.0	1	4.98	1
+Clocked wire	100.0	16.0	1	8.37	1
+Clocked wire	100.0	18.0	1	13.13	1
+Clocked wire	100.0	20.0	1	19.46	1
+Clocked wire	100.0	22.0	1	27.44	1
+Clocked wire	100.0	24.0	1	36.94	1
+Clocked wire	100.0	26.0	1	47.48	1
+Clocked wire	100.0	28.0	1	58.03	1
+Clocked wire	100.0	30.0	1	66.70	1
+Clocked wire	105.0	14.0	1	3.92	1
+Clocked wire	105.0	16.0	1	6.60	1
+Clocked wire	105.0	18.0	1	10.39	1
+Clocked wire	105.0	20.0	1	15.47	1
+Clocked wire	105.0	22.0	1	21.96	1
+Clocked wire	105.0	24.0	1	29.85	1
+Clocked wire	105.0	26.0	1	38.93	1
+Clocked wire	105.0	28.0	1	48.64	1
+Clocked wire	105.0	30.0	1	57.92	1
+Clocked wire	110.0	14.0	1	3.12	1
+Clocked wire	110.0	16.0	1	5.26	1
+Clocked wire	110.0	18.0	1	8.30	1
+Clocked wire	110.0	20.0	1	12.40	1
+Clocked wire	110.0	22.0	1	17.69	1
+Clocked wire	110.0	24.0	1	24.23	1
+Clocked wire	110.0	26.0	1	31.92	1
+Clocked wire	110.0	28.0	1	40.50	1
+Clocked wire	110.0	30.0	1	49.35	1
+Clocked wire	115.0	14.0	1	2.50	1
+Clocked wire	115.0	16.0	1	4.23	1
+Clocked wire	115.0	18.0	1	6.68	1
+Clocked wire	115.0	20.0	1	10.02	1
+Clocked wire	115.0	22.0	1	14.35	1
+Clocked wire	115.0	24.0	1	19.76	1
+Clocked wire	115.0	26.0	1	26.25	1
+Clocked wire	115.0	28.0	1	33.67	1
+Clocked wire	115.0	30.0	1	41.69	1
+Clocked wire	120.0	14.0	1	2.03	1
+Clocked wire	120.0	16.0	1	3.43	1
+Clocked wire	120.0	18.0	1	5.43	1
+Clocked wire	120.0	20.0	1	8.16	1
+Clocked wire	120.0	22.0	1	11.73	1
+Clocked wire	120.0	24.0	1	16.22	1
+Clocked wire	120.0	26.0	1	21.66	1
+Clocked wire	120.0	28.0	1	28.02	1
+Clocked wire	120.0	30.0	1	35.11	1
+Clocked wire	125.0	14.0	1	1.66	1
+Clocked wire	125.0	16.0	1	2.80	1
+Clocked wire	125.0	18.0	1	4.45	1
+Clocked wire	125.0	20.0	1	6.69	1
+Clocked wire	125.0	22.0	1	9.65	1
+Clocked wire	125.0	24.0	1	13.38	1
+Clocked wire	125.0	26.0	1	17.96	1
+Clocked wire	125.0	28.0	1	23.38	1
+Clocked wire	125.0	30.0	1	29.55	1
+Clocked wire	130.0	14.0	1	1.36	1
+Clocked wire	130.0	16.0	1	2.31	1
+Clocked wire	130.0	18.0	1	3.67	1
+Clocked wire	130.0	20.0	1	5.53	1
+Clocked wire	130.0	22.0	1	7.99	1
+Clocked wire	130.0	24.0	1	11.11	1
+Clocked wire	130.0	26.0	1	14.97	1
+Clocked wire	130.0	28.0	1	19.58	1
+Clocked wire	130.0	30.0	1	24.91	1
+Clocked wire	135.0	14.0	1	1.13	1
+Clocked wire	135.0	16.0	1	1.92	1
+Clocked wire	135.0	18.0	1	3.05	1
+Clocked wire	135.0	20.0	1	4.60	1
+Clocked wire	135.0	22.0	1	6.65	1
+Clocked wire	135.0	24.0	1	9.28	1
+Clocked wire	135.0	26.0	1	12.54	1
+Clocked wire	135.0	28.0	1	16.46	1
+Clocked wire	135.0	30.0	1	21.06	1
+Clocked wire	140.0	14.0	1	0.94	1
+Clocked wire	140.0	16.0	1	1.60	1
+Clocked wire	140.0	18.0	1	2.55	1
+Clocked wire	140.0	20.0	1	3.85	1
+Clocked wire	140.0	22.0	1	5.58	1
+Clocked wire	140.0	24.0	1	7.79	1
+Clocked wire	140.0	26.0	1	10.55	1
+Clocked wire	140.0	28.0	1	13.90	1
+Clocked wire	140.0	30.0	1	17.85	1
+Clocked wire	145.0	14.0	1	0.79	1
+Clocked wire	145.0	16.0	1	1.35	1
+Clocked wire	145.0	18.0	1	2.14	1
+Clocked wire	145.0	20.0	1	3.24	1
+Clocked wire	145.0	22.0	1	4.70	1
+Clocked wire	145.0	24.0	1	6.58	1
+Clocked wire	145.0	26.0	1	8.92	1
+Clocked wire	145.0	28.0	1	11.79	1
+Clocked wire	145.0	30.0	1	15.19	1
+Clocked wire	150.0	14.0	1	0.67	1
+Clocked wire	150.0	16.0	1	1.14	1
+Clocked wire	150.0	18.0	1	1.81	1
+Clocked wire	150.0	20.0	1	2.74	1
+Clocked wire	150.0	22.0	1	3.98	1
+Clocked wire	150.0	24.0	1	5.58	1
+Clocked wire	150.0	26.0	1	7.58	1
+Clocked wire	150.0	28.0	1	10.04	1
+Clocked wire	150.0	30.0	1	12.97	1
+Orthogonal majority	50.0	14.0	0	0.00	0
+Orthogonal majority	50.0	16.0	0	0.00	0
+Orthogonal majority	50.0	18.0	0	0.00	0
+Orthogonal majority	50.0	20.0	0	0.00	0
+Orthogonal majority	55.0	14.0	1	19.23	1
+Orthogonal majority	55.0	16.0	0	0.00	0
+Orthogonal majority	55.0	18.0	0	0.00	0
+Orthogonal majority	55.0	20.0	0	0.00	0
+Orthogonal majority	55.0	22.0	0	0.00	0
+Orthogonal majority	60.0	14.0	1	25.37	1
+Orthogonal majority	60.0	16.0	1	5.16	0
+Orthogonal majority	60.0	18.0	0	0.00	0
+Orthogonal majority	60.0	20.0	0	0.00	0
+Orthogonal majority	60.0	22.0	0	0.00	0
+Orthogonal majority	60.0	24.0	0	0.00	0
+Orthogonal majority	65.0	14.0	1	18.85	1
+Orthogonal majority	65.0	16.0	1	20.95	1
+Orthogonal majority	65.0	18.0	0	0.00	0
+Orthogonal majority	65.0	20.0	0	0.00	0
+Orthogonal majority	65.0	22.0	0	0.00	0
+Orthogonal majority	65.0	24.0	0	0.00	0
+Orthogonal majority	65.0	26.0	0	0.00	0
+Orthogonal majority	70.0	14.0	1	13.90	1
+Orthogonal majority	70.0	16.0	1	20.65	1
+Orthogonal majority	70.0	18.0	1	13.31	1
+Orthogonal majority	70.0	20.0	0	0.00	0
+Orthogonal majority	70.0	22.0	0	0.00	0
+Orthogonal majority	70.0	24.0	0	0.00	0
+Orthogonal majority	70.0	26.0	0	0.00	0
+Orthogonal majority	70.0	28.0	0	0.00	0
+Orthogonal majority	70.0	30.0	0	0.00	0
+Orthogonal majority	75.0	14.0	1	10.30	1
+Orthogonal majority	75.0	16.0	1	15.88	1
+Orthogonal majority	75.0	18.0	1	19.99	1
+Orthogonal majority	75.0	20.0	1	4.13	0
+Orthogonal majority	75.0	22.0	0	0.00	0
+Orthogonal majority	75.0	24.0	0	0.00	0
+Orthogonal majority	75.0	26.0	0	0.00	0
+Orthogonal majority	75.0	28.0	0	0.00	0
+Orthogonal majority	75.0	30.0	0	0.00	0
+Orthogonal majority	80.0	14.0	1	7.71	1
+Orthogonal majority	80.0	16.0	1	12.16	1
+Orthogonal majority	80.0	18.0	1	17.33	1
+Orthogonal majority	80.0	20.0	1	15.51	1
+Orthogonal majority	80.0	22.0	0	0.00	0
+Orthogonal majority	80.0	24.0	0	0.00	0
+Orthogonal majority	80.0	26.0	0	0.00	0
+Orthogonal majority	80.0	28.0	0	0.00	0
+Orthogonal majority	80.0	30.0	0	0.00	0
+Orthogonal majority	85.0	14.0	1	5.83	1
+Orthogonal majority	85.0	16.0	1	9.35	1
+Orthogonal majority	85.0	18.0	1	13.70	1
+Orthogonal majority	85.0	20.0	1	18.27	1
+Orthogonal majority	85.0	22.0	1	9.89	1
+Orthogonal majority	85.0	24.0	0	0.00	0
+Orthogonal majority	85.0	26.0	0	0.00	0
+Orthogonal majority	85.0	28.0	0	0.00	0
+Orthogonal majority	85.0	30.0	0	0.00	0
+Orthogonal majority	90.0	14.0	1	4.46	1
+Orthogonal majority	90.0	16.0	1	7.24	1
+Orthogonal majority	90.0	18.0	1	10.81	1
+Orthogonal majority	90.0	20.0	1	14.89	1
+Orthogonal majority	90.0	22.0	1	15.62	1
+Orthogonal majority	90.0	24.0	1	3.44	0
+Orthogonal majority	90.0	26.0	0	0.00	0
+Orthogonal majority	90.0	28.0	0	0.00	0
+Orthogonal majority	90.0	30.0	0	0.00	0
+Orthogonal majority	95.0	14.0	1	3.45	1
+Orthogonal majority	95.0	16.0	1	5.65	1
+Orthogonal majority	95.0	18.0	1	8.56	1
+Orthogonal majority	95.0	20.0	1	12.04	1
+Orthogonal majority	95.0	22.0	1	15.73	1
+Orthogonal majority	95.0	24.0	1	12.00	1
+Orthogonal majority	95.0	26.0	0	0.00	0
+Orthogonal majority	95.0	28.0	0	0.00	0
+Orthogonal majority	95.0	30.0	0	0.00	0
+Orthogonal majority	100.0	14.0	1	2.70	1
+Orthogonal majority	100.0	16.0	1	4.45	1
+Orthogonal majority	100.0	18.0	1	6.81	1
+Orthogonal majority	100.0	20.0	1	9.73	1
+Orthogonal majority	100.0	22.0	1	13.03	1
+Orthogonal majority	100.0	24.0	1	14.99	1
+Orthogonal majority	100.0	26.0	1	7.72	1
+Orthogonal majority	100.0	28.0	0	0.00	0
+Orthogonal majority	100.0	30.0	0	0.00	0
+Orthogonal majority	105.0	14.0	1	2.14	1
+Orthogonal majority	105.0	16.0	1	3.54	1
+Orthogonal majority	105.0	18.0	1	5.45	1
+Orthogonal majority	105.0	20.0	1	7.88	1
+Orthogonal majority	105.0	22.0	1	10.74	1
+Orthogonal majority	105.0	24.0	1	13.77	1
+Orthogonal majority	105.0	26.0	1	12.56	1
+Orthogonal majority	105.0	28.0	1	2.95	0
+Orthogonal majority	105.0	30.0	0	0.00	0
+Orthogonal majority	110.0	14.0	1	1.71	1
+Orthogonal majority	110.0	16.0	1	2.84	1
+Orthogonal majority	110.0	18.0	1	4.40	1
+Orthogonal majority	110.0	20.0	1	6.41	1
+Orthogonal majority	110.0	22.0	1	8.85	1
+Orthogonal majority	110.0	24.0	1	11.57	1
+Orthogonal majority	110.0	26.0	1	14.11	1
+Orthogonal majority	110.0	28.0	1	9.61	1
+Orthogonal majority	110.0	30.0	0	0.00	0
+Orthogonal majority	115.0	14.0	1	1.37	1
+Orthogonal majority	115.0	16.0	1	2.29	1
+Orthogonal majority	115.0	18.0	1	3.57	1
+Orthogonal majority	115.0	20.0	1	5.24	1
+Orthogonal majority	115.0	22.0	1	7.30	1
+Orthogonal majority	115.0	24.0	1	9.69	1
+Orthogonal majority	115.0	26.0	1	12.21	1
+Orthogonal majority	115.0	28.0	1	12.43	1
+Orthogonal majority	115.0	30.0	1	6.26	1
+Orthogonal majority	120.0	14.0	1	1.12	1
+Orthogonal majority	120.0	16.0	1	1.87	1
+Orthogonal majority	120.0	18.0	1	2.92	1
+Orthogonal majority	120.0	20.0	1	4.31	1
+Orthogonal majority	120.0	22.0	1	6.05	1
+Orthogonal majority	120.0	24.0	1	8.11	1
+Orthogonal majority	120.0	26.0	1	10.39	1
+Orthogonal majority	120.0	28.0	1	12.69	1
+Orthogonal majority	120.0	30.0	1	10.34	1
+Orthogonal majority	125.0	14.0	1	0.92	1
+Orthogonal majority	125.0	16.0	1	1.53	1
+Orthogonal majority	125.0	18.0	1	2.41	1
+Orthogonal majority	125.0	20.0	1	3.56	1
+Orthogonal majority	125.0	22.0	1	5.03	1
+Orthogonal majority	125.0	24.0	1	6.80	1
+Orthogonal majority	125.0	26.0	1	8.82	1
+Orthogonal majority	125.0	28.0	1	10.96	1
+Orthogonal majority	125.0	30.0	1	11.99	1
+Orthogonal majority	130.0	14.0	1	0.76	1
+Orthogonal majority	130.0	16.0	1	1.27	1
+Orthogonal majority	130.0	18.0	1	1.99	1
+Orthogonal majority	130.0	20.0	1	2.96	1
+Orthogonal majority	130.0	22.0	1	4.20	1
+Orthogonal majority	130.0	24.0	1	5.72	1
+Orthogonal majority	130.0	26.0	1	7.49	1
+Orthogonal majority	130.0	28.0	1	9.42	1
+Orthogonal majority	130.0	30.0	1	11.39	1
+Orthogonal majority	135.0	14.0	1	0.63	1
+Orthogonal majority	135.0	16.0	1	1.06	1
+Orthogonal majority	135.0	18.0	1	1.66	1
+Orthogonal majority	135.0	20.0	1	2.48	1
+Orthogonal majority	135.0	22.0	1	3.53	1
+Orthogonal majority	135.0	24.0	1	4.83	1
+Orthogonal majority	135.0	26.0	1	6.36	1
+Orthogonal majority	135.0	28.0	1	8.09	1
+Orthogonal majority	135.0	30.0	1	9.93	1
+Orthogonal majority	140.0	14.0	1	0.52	1
+Orthogonal majority	140.0	16.0	1	0.88	1
+Orthogonal majority	140.0	18.0	1	1.39	1
+Orthogonal majority	140.0	20.0	1	2.08	1
+Orthogonal majority	140.0	22.0	1	2.98	1
+Orthogonal majority	140.0	24.0	1	4.09	1
+Orthogonal majority	140.0	26.0	1	5.42	1
+Orthogonal majority	140.0	28.0	1	6.95	1
+Orthogonal majority	140.0	30.0	1	8.62	1
+Orthogonal majority	145.0	14.0	1	0.44	1
+Orthogonal majority	145.0	16.0	1	0.74	1
+Orthogonal majority	145.0	18.0	1	1.18	1
+Orthogonal majority	145.0	20.0	1	1.76	1
+Orthogonal majority	145.0	22.0	1	2.52	1
+Orthogonal majority	145.0	24.0	1	3.48	1
+Orthogonal majority	145.0	26.0	1	4.63	1
+Orthogonal majority	145.0	28.0	1	5.98	1
+Orthogonal majority	145.0	30.0	1	7.48	1
+Orthogonal majority	150.0	14.0	1	0.37	1
+Orthogonal majority	150.0	16.0	1	0.63	1
+Orthogonal majority	150.0	18.0	1	1.00	1
+Orthogonal majority	150.0	20.0	1	1.50	1
+Orthogonal majority	150.0	22.0	1	2.15	1
+Orthogonal majority	150.0	24.0	1	2.97	1
+Orthogonal majority	150.0	26.0	1	3.97	1
+Orthogonal majority	150.0	28.0	1	5.15	1
+Orthogonal majority	150.0	30.0	1	6.49	1
+Diagonal, original	50.0	14.0	0	0.20	0
+Diagonal, original	50.0	16.0	0	0.64	0
+Diagonal, original	50.0	18.0	0	1.84	0
+Diagonal, original	50.0	20.0	0	6.44	0
+Diagonal, original	50.0	22.0	0	7.34	0
+Diagonal, original	50.0	24.0	0	3.71	0
+Diagonal, original	50.0	26.0	0	0.00	0
+Diagonal, original	50.0	28.0	0	0.00	0
+Diagonal, original	50.0	30.0	0	0.00	0
+Diagonal, original	55.0	14.0	0	0.05	0
+Diagonal, original	55.0	16.0	0	1.21	0
+Diagonal, original	55.0	18.0	0	0.29	0
+Diagonal, original	55.0	20.0	0	0.70	0
+Diagonal, original	55.0	22.0	0	5.86	0
+Diagonal, original	55.0	24.0	0	9.11	0
+Diagonal, original	55.0	26.0	0	0.77	0
+Diagonal, original	55.0	28.0	0	0.00	0
+Diagonal, original	55.0	30.0	0	0.00	0
+Diagonal, original	60.0	14.0	0	0.04	0
+Diagonal, original	60.0	16.0	0	0.54	0
+Diagonal, original	60.0	18.0	0	1.82	0
+Diagonal, original	60.0	20.0	0	0.23	0
+Diagonal, original	60.0	22.0	0	0.01	0
+Diagonal, original	60.0	24.0	0	5.37	0
+Diagonal, original	60.0	26.0	0	6.18	0
+Diagonal, original	60.0	28.0	0	7.47	0
+Diagonal, original	60.0	30.0	0	0.00	0
+Diagonal, original	65.0	14.0	0	0.00	0
+Diagonal, original	65.0	16.0	0	0.33	0
+Diagonal, original	65.0	18.0	0	0.04	0
+Diagonal, original	65.0	20.0	0	1.34	0
+Diagonal, original	65.0	22.0	0	0.55	0
+Diagonal, original	65.0	24.0	0	0.28	0
+Diagonal, original	65.0	26.0	0	4.95	0
+Diagonal, original	65.0	28.0	0	3.35	0
+Diagonal, original	65.0	30.0	0	8.72	0
+Diagonal, original	70.0	14.0	1	0.05	0
+Diagonal, original	70.0	16.0	0	0.12	0
+Diagonal, original	70.0	18.0	0	0.00	0
+Diagonal, original	70.0	20.0	0	0.53	0
+Diagonal, original	70.0	22.0	0	0.87	0
+Diagonal, original	70.0	24.0	0	1.22	0
+Diagonal, original	70.0	26.0	0	0.31	0
+Diagonal, original	70.0	28.0	0	4.60	0
+Diagonal, original	70.0	30.0	0	1.36	0
+Diagonal, original	75.0	14.0	1	0.19	0
+Diagonal, original	75.0	16.0	0	0.04	0
+Diagonal, original	75.0	18.0	0	0.12	0
+Diagonal, original	75.0	20.0	0	0.43	0
+Diagonal, original	75.0	22.0	0	1.10	0
+Diagonal, original	75.0	24.0	0	0.42	0
+Diagonal, original	75.0	26.0	0	1.79	0
+Diagonal, original	75.0	28.0	0	0.77	0
+Diagonal, original	75.0	30.0	0	4.29	0
+Diagonal, original	80.0	14.0	1	0.22	0
+Diagonal, original	80.0	16.0	1	0.05	0
+Diagonal, original	80.0	18.0	0	0.15	0
+Diagonal, original	80.0	20.0	0	0.17	0
+Diagonal, original	80.0	22.0	0	0.12	0
+Diagonal, original	80.0	24.0	0	1.36	0
+Diagonal, original	80.0	26.0	0	0.00	0
+Diagonal, original	80.0	28.0	0	1.40	0
+Diagonal, original	80.0	30.0	0	1.15	0
+Diagonal, original	85.0	14.0	1	0.22	0
+Diagonal, original	85.0	16.0	1	0.16	0
+Diagonal, original	85.0	18.0	0	0.06	0
+Diagonal, original	85.0	20.0	0	0.01	0
+Diagonal, original	85.0	22.0	0	0.06	0
+Diagonal, original	85.0	24.0	0	0.24	0
+Diagonal, original	85.0	26.0	0	1.10	0
+Diagonal, original	85.0	28.0	0	0.38	0
+Diagonal, original	85.0	30.0	0	0.50	0
+Diagonal, original	90.0	14.0	1	0.18	0
+Diagonal, original	90.0	16.0	1	0.19	0
+Diagonal, original	90.0	18.0	1	0.04	0
+Diagonal, original	90.0	20.0	0	0.14	0
+Diagonal, original	90.0	22.0	0	0.20	0
+Diagonal, original	90.0	24.0	0	0.36	0
+Diagonal, original	90.0	26.0	0	0.61	0
+Diagonal, original	90.0	28.0	0	0.83	0
+Diagonal, original	90.0	30.0	0	0.16	0
+Diagonal, original	95.0	14.0	1	0.14	0
+Diagonal, original	95.0	16.0	1	0.19	0
+Diagonal, original	95.0	18.0	1	0.13	0
+Diagonal, original	95.0	20.0	0	0.07	0
+Diagonal, original	95.0	22.0	0	0.05	0
+Diagonal, original	95.0	24.0	0	0.08	0
+Diagonal, original	95.0	26.0	0	0.15	0
+Diagonal, original	95.0	28.0	0	0.97	0
+Diagonal, original	95.0	30.0	0	0.57	0
+Diagonal, original	100.0	14.0	1	0.12	0
+Diagonal, original	100.0	16.0	1	0.17	0
+Diagonal, original	100.0	18.0	1	0.17	0
+Diagonal, original	100.0	20.0	1	0.04	0
+Diagonal, original	100.0	22.0	0	0.08	0
+Diagonal, original	100.0	24.0	0	0.09	0
+Diagonal, original	100.0	26.0	0	0.08	0
+Diagonal, original	100.0	28.0	0	0.10	0
+Diagonal, original	100.0	30.0	0	1.09	0
+Diagonal, original	105.0	14.0	1	0.09	0
+Diagonal, original	105.0	16.0	1	0.14	0
+Diagonal, original	105.0	18.0	1	0.17	0
+Diagonal, original	105.0	20.0	1	0.11	0
+Diagonal, original	105.0	22.0	0	0.07	0
+Diagonal, original	105.0	24.0	0	0.08	0
+Diagonal, original	105.0	26.0	0	0.18	0
+Diagonal, original	105.0	28.0	0	0.31	0
+Diagonal, original	105.0	30.0	0	0.35	0
+Diagonal, original	110.0	14.0	1	0.08	0
+Diagonal, original	110.0	16.0	1	0.12	0
+Diagonal, original	110.0	18.0	1	0.16	0
+Diagonal, original	110.0	20.0	1	0.15	0
+Diagonal, original	110.0	22.0	1	0.03	0
+Diagonal, original	110.0	24.0	0	0.04	0
+Diagonal, original	110.0	26.0	0	0.02	0
+Diagonal, original	110.0	28.0	0	0.03	0
+Diagonal, original	110.0	30.0	0	0.16	0
+Diagonal, original	115.0	14.0	1	0.06	0
+Diagonal, original	115.0	16.0	1	0.10	0
+Diagonal, original	115.0	18.0	1	0.14	0
+Diagonal, original	115.0	20.0	1	0.16	0
+Diagonal, original	115.0	22.0	1	0.10	0
+Diagonal, original	115.0	24.0	0	0.07	0
+Diagonal, original	115.0	26.0	0	0.09	0
+Diagonal, original	115.0	28.0	0	0.14	0
+Diagonal, original	115.0	30.0	0	0.10	0
+Diagonal, original	120.0	14.0	1	0.05	0
+Diagonal, original	120.0	16.0	1	0.08	0
+Diagonal, original	120.0	18.0	1	0.12	0
+Diagonal, original	120.0	20.0	1	0.15	0
+Diagonal, original	120.0	22.0	1	0.13	0
+Diagonal, original	120.0	24.0	1	0.03	0
+Diagonal, original	120.0	26.0	0	0.02	0
+Diagonal, original	120.0	28.0	0	0.02	0
+Diagonal, original	120.0	30.0	0	0.11	0
+Diagonal, original	125.0	14.0	1	0.04	0
+Diagonal, original	125.0	16.0	1	0.07	0
+Diagonal, original	125.0	18.0	1	0.10	0
+Diagonal, original	125.0	20.0	1	0.14	0
+Diagonal, original	125.0	22.0	1	0.14	0
+Diagonal, original	125.0	24.0	1	0.09	0
+Diagonal, original	125.0	26.0	0	0.05	0
+Diagonal, original	125.0	28.0	0	0.10	0
+Diagonal, original	125.0	30.0	0	0.07	0
+Diagonal, original	130.0	14.0	1	0.04	0
+Diagonal, original	130.0	16.0	1	0.06	0
+Diagonal, original	130.0	18.0	1	0.09	0
+Diagonal, original	130.0	20.0	1	0.12	0
+Diagonal, original	130.0	22.0	1	0.14	0
+Diagonal, original	130.0	24.0	1	0.11	0
+Diagonal, original	130.0	26.0	1	0.03	0
+Diagonal, original	130.0	28.0	0	0.00	0
+Diagonal, original	130.0	30.0	0	0.04	0
+Diagonal, original	135.0	14.0	1	0.03	0
+Diagonal, original	135.0	16.0	1	0.05	0
+Diagonal, original	135.0	18.0	1	0.07	0
+Diagonal, original	135.0	20.0	1	0.10	0
+Diagonal, original	135.0	22.0	1	0.13	0
+Diagonal, original	135.0	24.0	1	0.13	0
+Diagonal, original	135.0	26.0	1	0.08	0
+Diagonal, original	135.0	28.0	0	0.04	0
+Diagonal, original	135.0	30.0	0	0.09	0
+Diagonal, original	140.0	14.0	1	0.03	0
+Diagonal, original	140.0	16.0	1	0.04	0
+Diagonal, original	140.0	18.0	1	0.06	0
+Diagonal, original	140.0	20.0	1	0.09	0
+Diagonal, original	140.0	22.0	1	0.12	0
+Diagonal, original	140.0	24.0	1	0.13	0
+Diagonal, original	140.0	26.0	1	0.10	0
+Diagonal, original	140.0	28.0	1	0.03	0
+Diagonal, original	140.0	30.0	0	0.01	0
+Diagonal, original	145.0	14.0	1	0.02	0
+Diagonal, original	145.0	16.0	1	0.04	0
+Diagonal, original	145.0	18.0	1	0.05	0
+Diagonal, original	145.0	20.0	1	0.08	0
+Diagonal, original	145.0	22.0	1	0.10	0
+Diagonal, original	145.0	24.0	1	0.13	0
+Diagonal, original	145.0	26.0	1	0.12	0
+Diagonal, original	145.0	28.0	1	0.07	0
+Diagonal, original	145.0	30.0	0	0.03	0
+Diagonal, original	150.0	14.0	1	0.02	0
+Diagonal, original	150.0	16.0	1	0.03	0
+Diagonal, original	150.0	18.0	1	0.05	0
+Diagonal, original	150.0	20.0	1	0.07	0
+Diagonal, original	150.0	22.0	1	0.09	0
+Diagonal, original	150.0	24.0	1	0.11	0
+Diagonal, original	150.0	26.0	1	0.12	0
+Diagonal, original	150.0	28.0	1	0.09	0
+Diagonal, original	150.0	30.0	1	0.03	0
+Diagonal, output cell	50.0	14.0	0	1.33	0
+Diagonal, output cell	50.0	16.0	0	0.40	0
+Diagonal, output cell	50.0	18.0	0	5.81	0
+Diagonal, output cell	50.0	20.0	0	4.02	0
+Diagonal, output cell	50.0	22.0	0	0.62	0
+Diagonal, output cell	50.0	24.0	0	0.00	0
+Diagonal, output cell	50.0	26.0	0	0.00	0
+Diagonal, output cell	50.0	28.0	0	0.00	0
+Diagonal, output cell	50.0	30.0	0	0.00	0
+Diagonal, output cell	55.0	14.0	0	0.18	0
+Diagonal, output cell	55.0	16.0	0	2.03	0
+Diagonal, output cell	55.0	18.0	0	1.10	0
+Diagonal, output cell	55.0	20.0	0	6.76	0
+Diagonal, output cell	55.0	22.0	0	3.65	0
+Diagonal, output cell	55.0	24.0	0	3.07	0
+Diagonal, output cell	55.0	26.0	0	0.00	0
+Diagonal, output cell	55.0	28.0	0	0.00	0
+Diagonal, output cell	55.0	30.0	0	0.00	0
+Diagonal, output cell	60.0	14.0	1	0.75	1
+Diagonal, output cell	60.0	16.0	0	0.06	0
+Diagonal, output cell	60.0	18.0	0	1.27	0
+Diagonal, output cell	60.0	20.0	0	1.67	0
+Diagonal, output cell	60.0	22.0	0	7.43	0
+Diagonal, output cell	60.0	24.0	0	3.35	0
+Diagonal, output cell	60.0	26.0	0	5.36	0
+Diagonal, output cell	60.0	28.0	0	0.00	0
+Diagonal, output cell	60.0	30.0	0	0.00	0
+Diagonal, output cell	65.0	14.0	1	0.95	1
+Diagonal, output cell	65.0	16.0	1	0.27	1
+Diagonal, output cell	65.0	18.0	0	0.73	0
+Diagonal, output cell	65.0	20.0	0	0.52	0
+Diagonal, output cell	65.0	22.0	0	0.75	0
+Diagonal, output cell	65.0	24.0	0	7.90	0
+Diagonal, output cell	65.0	26.0	0	3.09	0
+Diagonal, output cell	65.0	28.0	0	2.91	0
+Diagonal, output cell	65.0	30.0	0	0.00	0
+Diagonal, output cell	70.0	14.0	1	0.89	1
+Diagonal, output cell	70.0	16.0	1	0.74	1
+Diagonal, output cell	70.0	18.0	0	0.29	0
+Diagonal, output cell	70.0	20.0	0	1.53	0
+Diagonal, output cell	70.0	22.0	0	0.20	0
+Diagonal, output cell	70.0	24.0	0	0.05	0
+Diagonal, output cell	70.0	26.0	0	8.21	0
+Diagonal, output cell	70.0	28.0	0	2.87	0
+Diagonal, output cell	70.0	30.0	0	1.14	0
+Diagonal, output cell	75.0	14.0	1	0.76	0
+Diagonal, output cell	75.0	16.0	1	0.83	1
+Diagonal, output cell	75.0	18.0	1	0.44	1
+Diagonal, output cell	75.0	20.0	0	0.05	0
+Diagonal, output cell	75.0	22.0	0	1.38	0
+Diagonal, output cell	75.0	24.0	0	0.27	0
+Diagonal, output cell	75.0	26.0	0	0.74	0
+Diagonal, output cell	75.0	28.0	0	8.18	0
+Diagonal, output cell	75.0	30.0	0	2.68	0
+Diagonal, output cell	80.0	14.0	1	0.63	0
+Diagonal, output cell	80.0	16.0	1	0.78	0
+Diagonal, output cell	80.0	18.0	1	0.69	1
+Diagonal, output cell	80.0	20.0	1	0.08	1
+Diagonal, output cell	80.0	22.0	0	0.46	0
+Diagonal, output cell	80.0	24.0	0	0.95	0
+Diagonal, output cell	80.0	26.0	0	0.42	0
+Diagonal, output cell	80.0	28.0	0	1.32	0
+Diagonal, output cell	80.0	30.0	0	7.50	0
+Diagonal, output cell	85.0	14.0	1	0.51	0
+Diagonal, output cell	85.0	16.0	1	0.68	0
+Diagonal, output cell	85.0	18.0	1	0.74	0
+Diagonal, output cell	85.0	20.0	1	0.50	1
+Diagonal, output cell	85.0	22.0	0	0.33	0
+Diagonal, output cell	85.0	24.0	0	0.97	0
+Diagonal, output cell	85.0	26.0	0	0.53	0
+Diagonal, output cell	85.0	28.0	0	1.04	0
+Diagonal, output cell	85.0	30.0	0	1.82	0
+Diagonal, output cell	90.0	14.0	1	0.41	0
+Diagonal, output cell	90.0	16.0	1	0.58	0
+Diagonal, output cell	90.0	18.0	1	0.69	0
+Diagonal, output cell	90.0	20.0	1	0.64	0
+Diagonal, output cell	90.0	22.0	1	0.25	0
+Diagonal, output cell	90.0	24.0	0	0.04	0
+Diagonal, output cell	90.0	26.0	0	1.31	0
+Diagonal, output cell	90.0	28.0	0	0.12	0
+Diagonal, output cell	90.0	30.0	0	1.11	0
+Diagonal, output cell	95.0	14.0	1	0.33	0
+Diagonal, output cell	95.0	16.0	1	0.49	0
+Diagonal, output cell	95.0	18.0	1	0.62	0
+Diagonal, output cell	95.0	20.0	1	0.66	0
+Diagonal, output cell	95.0	22.0	1	0.50	0
+Diagonal, output cell	95.0	24.0	0	0.03	0
+Diagonal, output cell	95.0	26.0	0	0.31	0
+Diagonal, output cell	95.0	28.0	0	1.04	0
+Diagonal, output cell	95.0	30.0	0	0.16	0
+Diagonal, output cell	100.0	14.0	1	0.26	0
+Diagonal, output cell	100.0	16.0	1	0.40	0
+Diagonal, output cell	100.0	18.0	1	0.54	0
+Diagonal, output cell	100.0	20.0	1	0.62	0
+Diagonal, output cell	100.0	22.0	1	0.59	0
+Diagonal, output cell	100.0	24.0	1	0.33	0
+Diagonal, output cell	100.0	26.0	0	0.28	0
+Diagonal, output cell	100.0	28.0	0	0.66	0
+Diagonal, output cell	100.0	30.0	0	0.76	0
+Diagonal, output cell	105.0	14.0	1	0.21	0
+Diagonal, output cell	105.0	16.0	1	0.34	0
+Diagonal, output cell	105.0	18.0	1	0.46	0
+Diagonal, output cell	105.0	20.0	1	0.56	0
+Diagonal, output cell	105.0	22.0	1	0.60	0
+Diagonal, output cell	105.0	24.0	1	0.49	0
+Diagonal, output cell	105.0	26.0	1	0.13	0
+Diagonal, output cell	105.0	28.0	0	0.04	0
+Diagonal, output cell	105.0	30.0	0	1.02	0
+Diagonal, output cell	110.0	14.0	1	0.17	0
+Diagonal, output cell	110.0	16.0	1	0.27	0
+Diagonal, output cell	110.0	18.0	1	0.39	0
+Diagonal, output cell	110.0	20.0	1	0.50	0
+Diagonal, output cell	110.0	22.0	1	0.57	0
+Diagonal, output cell	110.0	24.0	1	0.55	0
+Diagonal, output cell	110.0	26.0	1	0.37	0
+Diagonal, output cell	110.0	28.0	0	0.09	0
+Diagonal, output cell	110.0	30.0	0	0.22	0
+Diagonal, output cell	115.0	14.0	1	0.13	0
+Diagonal, output cell	115.0	16.0	1	0.22	0
+Diagonal, output cell	115.0	18.0	1	0.33	0
+Diagonal, output cell	115.0	20.0	1	0.43	0
+Diagonal, output cell	115.0	22.0	1	0.52	0
+Diagonal, output cell	115.0	24.0	1	0.55	0
+Diagonal, output cell	115.0	26.0	1	0.47	0
+Diagonal, output cell	115.0	28.0	1	0.22	0
+Diagonal, output cell	115.0	30.0	0	0.22	0
+Diagonal, output cell	120.0	14.0	1	0.11	0
+Diagonal, output cell	120.0	16.0	1	0.18	0
+Diagonal, output cell	120.0	18.0	1	0.28	0
+Diagonal, output cell	120.0	20.0	1	0.37	0
+Diagonal, output cell	120.0	22.0	1	0.46	0
+Diagonal, output cell	120.0	24.0	1	0.52	0
+Diagonal, output cell	120.0	26.0	1	0.51	0
+Diagonal, output cell	120.0	28.0	1	0.38	0
+Diagonal, output cell	120.0	30.0	1	0.05	0
+Diagonal, output cell	125.0	14.0	1	0.09	0
+Diagonal, output cell	125.0	16.0	1	0.15	0
+Diagonal, output cell	125.0	18.0	1	0.23	0
+Diagonal, output cell	125.0	20.0	1	0.32	0
+Diagonal, output cell	125.0	22.0	1	0.41	0
+Diagonal, output cell	125.0	24.0	1	0.48	0
+Diagonal, output cell	125.0	26.0	1	0.50	0
+Diagonal, output cell	125.0	28.0	1	0.45	0
+Diagonal, output cell	125.0	30.0	1	0.26	0
+Diagonal, output cell	130.0	14.0	1	0.07	0
+Diagonal, output cell	130.0	16.0	1	0.12	0
+Diagonal, output cell	130.0	18.0	1	0.19	0
+Diagonal, output cell	130.0	20.0	1	0.28	0
+Diagonal, output cell	130.0	22.0	1	0.36	0
+Diagonal, output cell	130.0	24.0	1	0.43	0
+Diagonal, output cell	130.0	26.0	1	0.48	0
+Diagonal, output cell	130.0	28.0	1	0.47	0
+Diagonal, output cell	130.0	30.0	1	0.38	0
+Diagonal, output cell	135.0	14.0	1	0.06	0
+Diagonal, output cell	135.0	16.0	1	0.10	0
+Diagonal, output cell	135.0	18.0	1	0.16	0
+Diagonal, output cell	135.0	20.0	1	0.24	0
+Diagonal, output cell	135.0	22.0	1	0.31	0
+Diagonal, output cell	135.0	24.0	1	0.39	0
+Diagonal, output cell	135.0	26.0	1	0.44	0
+Diagonal, output cell	135.0	28.0	1	0.47	0
+Diagonal, output cell	135.0	30.0	1	0.43	0
+Diagonal, output cell	140.0	14.0	1	0.05	0
+Diagonal, output cell	140.0	16.0	1	0.09	0
+Diagonal, output cell	140.0	18.0	1	0.14	0
+Diagonal, output cell	140.0	20.0	1	0.20	0
+Diagonal, output cell	140.0	22.0	1	0.27	0
+Diagonal, output cell	140.0	24.0	1	0.34	0
+Diagonal, output cell	140.0	26.0	1	0.41	0
+Diagonal, output cell	140.0	28.0	1	0.45	0
+Diagonal, output cell	140.0	30.0	1	0.44	0
+Diagonal, output cell	145.0	14.0	1	0.04	0
+Diagonal, output cell	145.0	16.0	1	0.07	0
+Diagonal, output cell	145.0	18.0	1	0.11	0
+Diagonal, output cell	145.0	20.0	1	0.17	0
+Diagonal, output cell	145.0	22.0	1	0.24	0
+Diagonal, output cell	145.0	24.0	1	0.30	0
+Diagonal, output cell	145.0	26.0	1	0.37	0
+Diagonal, output cell	145.0	28.0	1	0.42	0
+Diagonal, output cell	145.0	30.0	1	0.44	0
+Diagonal, output cell	150.0	14.0	1	0.04	0
+Diagonal, output cell	150.0	16.0	1	0.06	0
+Diagonal, output cell	150.0	18.0	1	0.10	0
+Diagonal, output cell	150.0	20.0	1	0.15	0
+Diagonal, output cell	150.0	22.0	1	0.21	0
+Diagonal, output cell	150.0	24.0	1	0.27	0
+Diagonal, output cell	150.0	26.0	1	0.33	0
+Diagonal, output cell	150.0	28.0	1	0.38	0
+Diagonal, output cell	150.0	30.0	1	0.42	0
+Diagonal, output arm	50.0	14.0	1	13.32	1
+Diagonal, output arm	50.0	16.0	1	19.91	1
+Diagonal, output arm	50.0	18.0	1	14.95	1
+Diagonal, output arm	50.0	20.0	0	0.00	0
+Diagonal, output arm	50.0	22.0	0	0.00	0
+Diagonal, output arm	50.0	24.0	0	0.00	0
+Diagonal, output arm	50.0	26.0	0	0.00	0
+Diagonal, output arm	50.0	28.0	0	0.00	0
+Diagonal, output arm	50.0	30.0	0	0.00	0
+Diagonal, output arm	55.0	14.0	1	8.75	1
+Diagonal, output arm	55.0	16.0	1	13.69	1
+Diagonal, output arm	55.0	18.0	1	19.18	1
+Diagonal, output arm	55.0	20.0	1	11.98	1
+Diagonal, output arm	55.0	22.0	0	0.00	0
+Diagonal, output arm	55.0	24.0	0	0.00	0
+Diagonal, output arm	55.0	26.0	0	0.00	0
+Diagonal, output arm	55.0	28.0	0	0.00	0
+Diagonal, output arm	55.0	30.0	0	0.00	0
+Diagonal, output arm	60.0	14.0	1	5.88	1
+Diagonal, output arm	60.0	16.0	1	9.43	1
+Diagonal, output arm	60.0	18.0	1	13.80	1
+Diagonal, output arm	60.0	20.0	1	18.38	1
+Diagonal, output arm	60.0	22.0	1	9.60	1
+Diagonal, output arm	60.0	24.0	0	0.00	0
+Diagonal, output arm	60.0	26.0	0	0.00	0
+Diagonal, output arm	60.0	28.0	0	0.00	0
+Diagonal, output arm	60.0	30.0	0	0.00	0
+Diagonal, output arm	65.0	14.0	1	4.04	1
+Diagonal, output arm	65.0	16.0	1	6.58	1
+Diagonal, output arm	65.0	18.0	1	9.88	1
+Diagonal, output arm	65.0	20.0	1	13.73	1
+Diagonal, output arm	65.0	22.0	1	16.43	1
+Diagonal, output arm	65.0	24.0	1	7.68	1
+Diagonal, output arm	65.0	26.0	0	0.00	0
+Diagonal, output arm	65.0	28.0	0	0.00	0
+Diagonal, output arm	65.0	30.0	0	0.00	0
+Diagonal, output arm	70.0	14.0	1	2.84	1
+Diagonal, output arm	70.0	16.0	1	4.67	1
+Diagonal, output arm	70.0	18.0	1	7.13	1
+Diagonal, output arm	70.0	20.0	1	10.16	1
+Diagonal, output arm	70.0	22.0	1	13.54	1
+Diagonal, output arm	70.0	24.0	1	14.67	1
+Diagonal, output arm	70.0	26.0	1	6.12	1
+Diagonal, output arm	70.0	28.0	0	0.00	0
+Diagonal, output arm	70.0	30.0	0	0.00	0
+Diagonal, output arm	75.0	14.0	1	2.04	1
+Diagonal, output arm	75.0	16.0	1	3.38	1
+Diagonal, output arm	75.0	18.0	1	5.21	1
+Diagonal, output arm	75.0	20.0	1	7.54	1
+Diagonal, output arm	75.0	22.0	1	10.30	1
+Diagonal, output arm	75.0	24.0	1	13.27	1
+Diagonal, output arm	75.0	26.0	1	13.09	1
+Diagonal, output arm	75.0	28.0	1	4.83	1
+Diagonal, output arm	75.0	30.0	0	0.00	0
+Diagonal, output arm	80.0	14.0	1	1.49	1
+Diagonal, output arm	80.0	16.0	1	2.48	1
+Diagonal, output arm	80.0	18.0	1	3.86	1
+Diagonal, output arm	80.0	20.0	1	5.65	1
+Diagonal, output arm	80.0	22.0	1	7.84	1
+Diagonal, output arm	80.0	24.0	1	10.35	1
+Diagonal, output arm	80.0	26.0	1	12.95	1
+Diagonal, output arm	80.0	28.0	1	11.69	1
+Diagonal, output arm	80.0	30.0	1	3.77	0
+Diagonal, output arm	85.0	14.0	1	1.11	1
+Diagonal, output arm	85.0	16.0	1	1.85	1
+Diagonal, output arm	85.0	18.0	1	2.90	1
+Diagonal, output arm	85.0	20.0	1	4.28	1
+Diagonal, output arm	85.0	22.0	1	6.00	1
+Diagonal, output arm	85.0	24.0	1	8.05	1
+Diagonal, output arm	85.0	26.0	1	10.32	1
+Diagonal, output arm	85.0	28.0	1	12.61	1
+Diagonal, output arm	85.0	30.0	1	10.45	1
+Diagonal, output arm	90.0	14.0	1	0.84	1
+Diagonal, output arm	90.0	16.0	1	1.41	1
+Diagonal, output arm	90.0	18.0	1	2.21	1
+Diagonal, output arm	90.0	20.0	1	3.27	1
+Diagonal, output arm	90.0	22.0	1	4.63	1
+Diagonal, output arm	90.0	24.0	1	6.28	1
+Diagonal, output arm	90.0	26.0	1	8.18	1
+Diagonal, output arm	90.0	28.0	1	10.23	1
+Diagonal, output arm	90.0	30.0	1	12.25	1
+Diagonal, output arm	95.0	14.0	1	0.64	1
+Diagonal, output arm	95.0	16.0	1	1.08	1
+Diagonal, output arm	95.0	18.0	1	1.70	1
+Diagonal, output arm	95.0	20.0	1	2.54	1
+Diagonal, output arm	95.0	22.0	1	3.61	1
+Diagonal, output arm	95.0	24.0	1	4.93	1
+Diagonal, output arm	95.0	26.0	1	6.50	1
+Diagonal, output arm	95.0	28.0	1	8.26	1
+Diagonal, output arm	95.0	30.0	1	10.11	1
+Diagonal, output arm	100.0	14.0	1	0.50	1
+Diagonal, output arm	100.0	16.0	1	0.84	1
+Diagonal, output arm	100.0	18.0	1	1.33	1
+Diagonal, output arm	100.0	20.0	1	1.99	1
+Diagonal, output arm	100.0	22.0	1	2.84	1
+Diagonal, output arm	100.0	24.0	1	3.90	1
+Diagonal, output arm	100.0	26.0	1	5.18	1
+Diagonal, output arm	100.0	28.0	1	6.66	1
+Diagonal, output arm	100.0	30.0	1	8.28	1
+Diagonal, output arm	105.0	14.0	1	0.39	1
+Diagonal, output arm	105.0	16.0	1	0.66	1
+Diagonal, output arm	105.0	18.0	1	1.05	1
+Diagonal, output arm	105.0	20.0	1	1.57	1
+Diagonal, output arm	105.0	22.0	1	2.25	1
+Diagonal, output arm	105.0	24.0	1	3.11	1
+Diagonal, output arm	105.0	26.0	1	4.16	1
+Diagonal, output arm	105.0	28.0	1	5.39	1
+Diagonal, output arm	105.0	30.0	1	6.77	1
+Diagonal, output arm	110.0	14.0	1	0.31	1
+Diagonal, output arm	110.0	16.0	1	0.53	1
+Diagonal, output arm	110.0	18.0	1	0.83	1
+Diagonal, output arm	110.0	20.0	1	1.25	1
+Diagonal, output arm	110.0	22.0	1	1.80	1
+Diagonal, output arm	110.0	24.0	1	2.50	1
+Diagonal, output arm	110.0	26.0	1	3.36	1
+Diagonal, output arm	110.0	28.0	1	4.38	1
+Diagonal, output arm	110.0	30.0	1	5.55	1
+Diagonal, output arm	115.0	14.0	1	0.25	1
+Diagonal, output arm	115.0	16.0	1	0.42	1
+Diagonal, output arm	115.0	18.0	1	0.67	1
+Diagonal, output arm	115.0	20.0	1	1.01	1
+Diagonal, output arm	115.0	22.0	1	1.46	1
+Diagonal, output arm	115.0	24.0	1	2.03	1
+Diagonal, output arm	115.0	26.0	1	2.73	1
+Diagonal, output arm	115.0	28.0	1	3.58	1
+Diagonal, output arm	115.0	30.0	1	4.56	1
+Diagonal, output arm	120.0	14.0	1	0.20	1
+Diagonal, output arm	120.0	16.0	1	0.34	1
+Diagonal, output arm	120.0	18.0	1	0.54	1
+Diagonal, output arm	120.0	20.0	1	0.82	1
+Diagonal, output arm	120.0	22.0	1	1.19	1
+Diagonal, output arm	120.0	24.0	1	1.65	1
+Diagonal, output arm	120.0	26.0	1	2.24	1
+Diagonal, output arm	120.0	28.0	1	2.94	1
+Diagonal, output arm	120.0	30.0	1	3.76	1
+Diagonal, output arm	125.0	14.0	1	0.17	1
+Diagonal, output arm	125.0	16.0	1	0.28	1
+Diagonal, output arm	125.0	18.0	1	0.45	1
+Diagonal, output arm	125.0	20.0	1	0.67	1
+Diagonal, output arm	125.0	22.0	1	0.97	1
+Diagonal, output arm	125.0	24.0	1	1.36	1
+Diagonal, output arm	125.0	26.0	1	1.84	1
+Diagonal, output arm	125.0	28.0	1	2.43	1
+Diagonal, output arm	125.0	30.0	1	3.12	1
+Diagonal, output arm	130.0	14.0	1	0.14	1
+Diagonal, output arm	130.0	16.0	1	0.23	1
+Diagonal, output arm	130.0	18.0	1	0.37	1
+Diagonal, output arm	130.0	20.0	1	0.56	1
+Diagonal, output arm	130.0	22.0	1	0.80	1
+Diagonal, output arm	130.0	24.0	1	1.13	1
+Diagonal, output arm	130.0	26.0	1	1.53	1
+Diagonal, output arm	130.0	28.0	1	2.02	1
+Diagonal, output arm	130.0	30.0	1	2.60	1
+Diagonal, output arm	135.0	14.0	1	0.11	1
+Diagonal, output arm	135.0	16.0	1	0.19	1
+Diagonal, output arm	135.0	18.0	1	0.31	1
+Diagonal, output arm	135.0	20.0	1	0.46	1
+Diagonal, output arm	135.0	22.0	1	0.67	1
+Diagonal, output arm	135.0	24.0	1	0.94	1
+Diagonal, output arm	135.0	26.0	1	1.27	1
+Diagonal, output arm	135.0	28.0	1	1.69	1
+Diagonal, output arm	135.0	30.0	1	2.18	1
+Diagonal, output arm	140.0	14.0	1	0.09	0
+Diagonal, output arm	140.0	16.0	1	0.16	1
+Diagonal, output arm	140.0	18.0	1	0.25	1
+Diagonal, output arm	140.0	20.0	1	0.39	1
+Diagonal, output arm	140.0	22.0	1	0.56	1
+Diagonal, output arm	140.0	24.0	1	0.79	1
+Diagonal, output arm	140.0	26.0	1	1.07	1
+Diagonal, output arm	140.0	28.0	1	1.42	1
+Diagonal, output arm	140.0	30.0	1	1.84	1
+Diagonal, output arm	145.0	14.0	1	0.08	0
+Diagonal, output arm	145.0	16.0	1	0.13	1
+Diagonal, output arm	145.0	18.0	1	0.21	1
+Diagonal, output arm	145.0	20.0	1	0.32	1
+Diagonal, output arm	145.0	22.0	1	0.47	1
+Diagonal, output arm	145.0	24.0	1	0.66	1
+Diagonal, output arm	145.0	26.0	1	0.90	1
+Diagonal, output arm	145.0	28.0	1	1.20	1
+Diagonal, output arm	145.0	30.0	1	1.56	1
+Diagonal, output arm	150.0	14.0	1	0.07	0
+Diagonal, output arm	150.0	16.0	1	0.11	0
+Diagonal, output arm	150.0	18.0	1	0.18	1
+Diagonal, output arm	150.0	20.0	1	0.27	1
+Diagonal, output arm	150.0	22.0	1	0.40	1
+Diagonal, output arm	150.0	24.0	1	0.56	1
+Diagonal, output arm	150.0	26.0	1	0.77	1
+Diagonal, output arm	150.0	28.0	1	1.02	1
+Diagonal, output arm	150.0	30.0	1	1.32	1
+Diagonal, 000123	50.0	14.0	1	13.32	
+Diagonal, 000123	50.0	16.0	1	19.91	
+Diagonal, 000123	50.0	18.0	1	14.95	
+Diagonal, 000123	50.0	20.0	0	0.00	
+Diagonal, 000123	50.0	22.0	0	0.00	
+Diagonal, 000123	50.0	24.0	0	0.00	
+Diagonal, 000123	50.0	26.0	0	0.00	
+Diagonal, 000123	50.0	28.0	0	0.00	
+Diagonal, 000123	50.0	30.0	0	0.00	
+Diagonal, 000123	55.0	14.0	1	8.75	
+Diagonal, 000123	55.0	16.0	1	13.69	
+Diagonal, 000123	55.0	18.0	1	19.18	
+Diagonal, 000123	55.0	20.0	1	11.98	
+Diagonal, 000123	55.0	22.0	0	0.00	
+Diagonal, 000123	55.0	24.0	0	0.00	
+Diagonal, 000123	55.0	26.0	0	0.00	
+Diagonal, 000123	55.0	28.0	0	0.00	
+Diagonal, 000123	55.0	30.0	0	0.00	
+Diagonal, 000123	60.0	14.0	1	5.88	
+Diagonal, 000123	60.0	16.0	1	9.43	
+Diagonal, 000123	60.0	18.0	1	13.80	
+Diagonal, 000123	60.0	20.0	1	18.38	
+Diagonal, 000123	60.0	22.0	1	9.60	
+Diagonal, 000123	60.0	24.0	0	0.00	
+Diagonal, 000123	60.0	26.0	0	0.00	
+Diagonal, 000123	60.0	28.0	0	0.00	
+Diagonal, 000123	60.0	30.0	0	0.00	
+Diagonal, 000123	65.0	14.0	1	4.04	
+Diagonal, 000123	65.0	16.0	1	6.58	
+Diagonal, 000123	65.0	18.0	1	9.88	
+Diagonal, 000123	65.0	20.0	1	13.73	
+Diagonal, 000123	65.0	22.0	1	16.43	
+Diagonal, 000123	65.0	24.0	1	7.68	
+Diagonal, 000123	65.0	26.0	0	0.00	
+Diagonal, 000123	65.0	28.0	0	0.00	
+Diagonal, 000123	65.0	30.0	0	0.00	
+Diagonal, 000123	70.0	14.0	1	2.84	
+Diagonal, 000123	70.0	16.0	1	4.67	
+Diagonal, 000123	70.0	18.0	1	7.13	
+Diagonal, 000123	70.0	20.0	1	10.16	
+Diagonal, 000123	70.0	22.0	1	13.54	
+Diagonal, 000123	70.0	24.0	1	14.67	
+Diagonal, 000123	70.0	26.0	1	6.12	
+Diagonal, 000123	70.0	28.0	0	0.00	
+Diagonal, 000123	70.0	30.0	0	0.00	
+Diagonal, 000123	75.0	14.0	1	2.04	
+Diagonal, 000123	75.0	16.0	1	3.38	
+Diagonal, 000123	75.0	18.0	1	5.21	
+Diagonal, 000123	75.0	20.0	1	7.54	
+Diagonal, 000123	75.0	22.0	1	10.30	
+Diagonal, 000123	75.0	24.0	1	13.27	
+Diagonal, 000123	75.0	26.0	1	13.09	
+Diagonal, 000123	75.0	28.0	1	4.83	
+Diagonal, 000123	75.0	30.0	0	0.00	
+Diagonal, 000123	80.0	14.0	1	1.49	
+Diagonal, 000123	80.0	16.0	1	2.48	
+Diagonal, 000123	80.0	18.0	1	3.86	
+Diagonal, 000123	80.0	20.0	1	5.65	
+Diagonal, 000123	80.0	22.0	1	7.84	
+Diagonal, 000123	80.0	24.0	1	10.35	
+Diagonal, 000123	80.0	26.0	1	12.95	
+Diagonal, 000123	80.0	28.0	1	11.69	
+Diagonal, 000123	80.0	30.0	1	3.77	
+Diagonal, 000123	85.0	14.0	1	1.11	
+Diagonal, 000123	85.0	16.0	1	1.85	
+Diagonal, 000123	85.0	18.0	1	2.90	
+Diagonal, 000123	85.0	20.0	1	4.28	
+Diagonal, 000123	85.0	22.0	1	6.00	
+Diagonal, 000123	85.0	24.0	1	8.05	
+Diagonal, 000123	85.0	26.0	1	10.32	
+Diagonal, 000123	85.0	28.0	1	12.61	
+Diagonal, 000123	85.0	30.0	1	10.45	
+Diagonal, 000123	90.0	14.0	1	0.84	
+Diagonal, 000123	90.0	16.0	1	1.41	
+Diagonal, 000123	90.0	18.0	1	2.21	
+Diagonal, 000123	90.0	20.0	1	3.27	
+Diagonal, 000123	90.0	22.0	1	4.63	
+Diagonal, 000123	90.0	24.0	1	6.28	
+Diagonal, 000123	90.0	26.0	1	8.18	
+Diagonal, 000123	90.0	28.0	1	10.23	
+Diagonal, 000123	90.0	30.0	1	12.25	
+Diagonal, 000123	95.0	14.0	1	0.64	
+Diagonal, 000123	95.0	16.0	1	1.08	
+Diagonal, 000123	95.0	18.0	1	1.70	
+Diagonal, 000123	95.0	20.0	1	2.54	
+Diagonal, 000123	95.0	22.0	1	3.61	
+Diagonal, 000123	95.0	24.0	1	4.93	
+Diagonal, 000123	95.0	26.0	1	6.50	
+Diagonal, 000123	95.0	28.0	1	8.26	
+Diagonal, 000123	95.0	30.0	1	10.11	
+Diagonal, 000123	100.0	14.0	1	0.50	
+Diagonal, 000123	100.0	16.0	1	0.84	
+Diagonal, 000123	100.0	18.0	1	1.33	
+Diagonal, 000123	100.0	20.0	1	1.99	
+Diagonal, 000123	100.0	22.0	1	2.84	
+Diagonal, 000123	100.0	24.0	1	3.90	
+Diagonal, 000123	100.0	26.0	1	5.18	
+Diagonal, 000123	100.0	28.0	1	6.66	
+Diagonal, 000123	100.0	30.0	1	8.28	
+Diagonal, 000123	105.0	14.0	1	0.39	
+Diagonal, 000123	105.0	16.0	1	0.66	
+Diagonal, 000123	105.0	18.0	1	1.05	
+Diagonal, 000123	105.0	20.0	1	1.57	
+Diagonal, 000123	105.0	22.0	1	2.25	
+Diagonal, 000123	105.0	24.0	1	3.11	
+Diagonal, 000123	105.0	26.0	1	4.16	
+Diagonal, 000123	105.0	28.0	1	5.39	
+Diagonal, 000123	105.0	30.0	1	6.77	
+Diagonal, 000123	110.0	14.0	1	0.31	
+Diagonal, 000123	110.0	16.0	1	0.53	
+Diagonal, 000123	110.0	18.0	1	0.83	
+Diagonal, 000123	110.0	20.0	1	1.25	
+Diagonal, 000123	110.0	22.0	1	1.80	
+Diagonal, 000123	110.0	24.0	1	2.50	
+Diagonal, 000123	110.0	26.0	1	3.36	
+Diagonal, 000123	110.0	28.0	1	4.38	
+Diagonal, 000123	110.0	30.0	1	5.55	
+Diagonal, 000123	115.0	14.0	1	0.25	
+Diagonal, 000123	115.0	16.0	1	0.42	
+Diagonal, 000123	115.0	18.0	1	0.67	
+Diagonal, 000123	115.0	20.0	1	1.01	
+Diagonal, 000123	115.0	22.0	1	1.46	
+Diagonal, 000123	115.0	24.0	1	2.03	
+Diagonal, 000123	115.0	26.0	1	2.73	
+Diagonal, 000123	115.0	28.0	1	3.58	
+Diagonal, 000123	115.0	30.0	1	4.56	
+Diagonal, 000123	120.0	14.0	1	0.20	
+Diagonal, 000123	120.0	16.0	1	0.34	
+Diagonal, 000123	120.0	18.0	1	0.54	
+Diagonal, 000123	120.0	20.0	1	0.82	
+Diagonal, 000123	120.0	22.0	1	1.19	
+Diagonal, 000123	120.0	24.0	1	1.65	
+Diagonal, 000123	120.0	26.0	1	2.24	
+Diagonal, 000123	120.0	28.0	1	2.94	
+Diagonal, 000123	120.0	30.0	1	3.76	
+Diagonal, 000123	125.0	14.0	1	0.17	
+Diagonal, 000123	125.0	16.0	1	0.28	
+Diagonal, 000123	125.0	18.0	1	0.45	
+Diagonal, 000123	125.0	20.0	1	0.67	
+Diagonal, 000123	125.0	22.0	1	0.97	
+Diagonal, 000123	125.0	24.0	1	1.36	
+Diagonal, 000123	125.0	26.0	1	1.84	
+Diagonal, 000123	125.0	28.0	1	2.43	
+Diagonal, 000123	125.0	30.0	1	3.12	
+Diagonal, 000123	130.0	14.0	1	0.14	
+Diagonal, 000123	130.0	16.0	1	0.23	
+Diagonal, 000123	130.0	18.0	1	0.37	
+Diagonal, 000123	130.0	20.0	1	0.56	
+Diagonal, 000123	130.0	22.0	1	0.80	
+Diagonal, 000123	130.0	24.0	1	1.13	
+Diagonal, 000123	130.0	26.0	1	1.53	
+Diagonal, 000123	130.0	28.0	1	2.02	
+Diagonal, 000123	130.0	30.0	1	2.60	
+Diagonal, 000123	135.0	14.0	1	0.11	
+Diagonal, 000123	135.0	16.0	1	0.19	
+Diagonal, 000123	135.0	18.0	1	0.31	
+Diagonal, 000123	135.0	20.0	1	0.46	
+Diagonal, 000123	135.0	22.0	1	0.67	
+Diagonal, 000123	135.0	24.0	1	0.94	
+Diagonal, 000123	135.0	26.0	1	1.27	
+Diagonal, 000123	135.0	28.0	1	1.69	
+Diagonal, 000123	135.0	30.0	1	2.18	
+Diagonal, 000123	140.0	14.0	1	0.09	
+Diagonal, 000123	140.0	16.0	1	0.16	
+Diagonal, 000123	140.0	18.0	1	0.25	
+Diagonal, 000123	140.0	20.0	1	0.39	
+Diagonal, 000123	140.0	22.0	1	0.56	
+Diagonal, 000123	140.0	24.0	1	0.79	
+Diagonal, 000123	140.0	26.0	1	1.07	
+Diagonal, 000123	140.0	28.0	1	1.42	
+Diagonal, 000123	140.0	30.0	1	1.84	
+Diagonal, 000123	145.0	14.0	1	0.08	
+Diagonal, 000123	145.0	16.0	1	0.13	
+Diagonal, 000123	145.0	18.0	1	0.21	
+Diagonal, 000123	145.0	20.0	1	0.32	
+Diagonal, 000123	145.0	22.0	1	0.47	
+Diagonal, 000123	145.0	24.0	1	0.66	
+Diagonal, 000123	145.0	26.0	1	0.90	
+Diagonal, 000123	145.0	28.0	1	1.20	
+Diagonal, 000123	145.0	30.0	1	1.56	
+Diagonal, 000123	150.0	14.0	1	0.07	
+Diagonal, 000123	150.0	16.0	1	0.11	
+Diagonal, 000123	150.0	18.0	1	0.18	
+Diagonal, 000123	150.0	20.0	1	0.27	
+Diagonal, 000123	150.0	22.0	1	0.40	
+Diagonal, 000123	150.0	24.0	1	0.56	
+Diagonal, 000123	150.0	26.0	1	0.77	
+Diagonal, 000123	150.0	28.0	1	1.02	
+Diagonal, 000123	150.0	30.0	1	1.32	
+Inverter, original	50.0	14.0	0	64.60	0
+Inverter, original	50.0	16.0	0	140.46	0
+Inverter, original	50.0	18.0	0	73.78	0
+Inverter, original	50.0	20.0	0	291.33	0
+Inverter, original	55.0	14.0	0	21.00	0
+Inverter, original	55.0	16.0	0	85.74	0
+Inverter, original	55.0	18.0	0	125.97	0
+Inverter, original	55.0	20.0	0	52.69	0
+Inverter, original	55.0	22.0	0	264.84	0
+Inverter, original	60.0	14.0	0	5.98	0
+Inverter, original	60.0	16.0	0	32.38	0
+Inverter, original	60.0	18.0	0	93.71	0
+Inverter, original	60.0	20.0	0	112.01	0
+Inverter, original	60.0	22.0	0	35.76	0
+Inverter, original	60.0	24.0	0	242.77	0
+Inverter, original	65.0	14.0	0	0.69	0
+Inverter, original	65.0	16.0	0	11.81	0
+Inverter, original	65.0	18.0	0	44.40	0
+Inverter, original	65.0	20.0	0	100.40	0
+Inverter, original	65.0	22.0	0	98.98	0
+Inverter, original	65.0	24.0	0	22.11	0
+Inverter, original	65.0	26.0	0	224.10	0
+Inverter, original	70.0	14.0	1	1.45	0
+Inverter, original	70.0	16.0	0	3.59	0
+Inverter, original	70.0	18.0	0	18.56	0
+Inverter, original	70.0	20.0	0	56.53	0
+Inverter, original	70.0	22.0	0	100.01	0
+Inverter, original	70.0	24.0	0	87.06	0
+Inverter, original	70.0	26.0	0	11.04	0
+Inverter, original	70.0	28.0	0	208.09	0
+Inverter, original	70.0	30.0	0	404.58	0
+Inverter, original	75.0	14.0	1	2.39	1
+Inverter, original	75.0	16.0	0	0.30	0
+Inverter, original	75.0	18.0	0	7.30	0
+Inverter, original	75.0	20.0	0	25.90	0
+Inverter, original	75.0	22.0	0	65.90	0
+Inverter, original	75.0	24.0	0	93.64	0
+Inverter, original	75.0	26.0	0	76.27	0
+Inverter, original	75.0	28.0	0	2.03	0
+Inverter, original	75.0	30.0	0	194.22	0
+Inverter, original	80.0	14.0	1	2.47	1
+Inverter, original	80.0	16.0	1	1.27	0
+Inverter, original	80.0	18.0	0	2.29	0
+Inverter, original	80.0	20.0	0	11.64	0
+Inverter, original	80.0	22.0	0	33.57	0
+Inverter, original	80.0	24.0	0	70.29	0
+Inverter, original	80.0	26.0	0	87.18	0
+Inverter, original	80.0	28.0	0	66.56	0
+Inverter, original	80.0	30.0	0	5.34	0
+Inverter, original	85.0	14.0	1	2.24	1
+Inverter, original	85.0	16.0	1	2.04	1
+Inverter, original	85.0	18.0	0	0.08	0
+Inverter, original	85.0	20.0	0	4.82	0
+Inverter, original	85.0	22.0	0	16.46	0
+Inverter, original	85.0	24.0	0	41.35	0
+Inverter, original	85.0	26.0	0	74.13	0
+Inverter, original	85.0	28.0	0	80.82	0
+Inverter, original	85.0	30.0	0	57.86	0
+Inverter, original	90.0	14.0	1	1.93	1
+Inverter, original	90.0	16.0	1	2.18	1
+Inverter, original	90.0	18.0	1	1.13	0
+Inverter, original	90.0	20.0	0	1.52	0
+Inverter, original	90.0	22.0	0	7.79	0
+Inverter, original	90.0	24.0	0	21.59	0
+Inverter, original	90.0	26.0	0	49.06	0
+Inverter, original	90.0	28.0	0	77.31	0
+Inverter, original	90.0	30.0	0	74.67	0
+Inverter, original	95.0	14.0	1	1.55	1
+Inverter, original	95.0	16.0	1	2.05	1
+Inverter, original	95.0	18.0	1	1.77	0
+Inverter, original	95.0	20.0	0	0.05	0
+Inverter, original	95.0	22.0	0	3.34	0
+Inverter, original	95.0	24.0	0	11.12	0
+Inverter, original	95.0	26.0	0	26.90	0
+Inverter, original	95.0	28.0	0	53.46	0
+Inverter, original	95.0	30.0	0	73.83	0
+Inverter, original	100.0	14.0	1	1.21	1
+Inverter, original	100.0	16.0	1	1.83	1
+Inverter, original	100.0	18.0	1	1.94	1
+Inverter, original	100.0	20.0	1	1.01	0
+Inverter, original	100.0	22.0	0	1.04	0
+Inverter, original	100.0	24.0	0	5.47	0
+Inverter, original	100.0	26.0	0	14.72	0
+Inverter, original	100.0	28.0	0	32.30	0
+Inverter, original	100.0	30.0	0	56.23	0
+Inverter, original	105.0	14.0	1	0.96	1
+Inverter, original	105.0	16.0	1	1.59	1
+Inverter, original	105.0	18.0	1	1.87	1
+Inverter, original	105.0	20.0	1	1.56	0
+Inverter, original	105.0	22.0	0	0.10	0
+Inverter, original	105.0	24.0	0	2.39	0
+Inverter, original	105.0	26.0	0	7.88	0
+Inverter, original	105.0	28.0	0	18.50	0
+Inverter, original	105.0	30.0	0	37.68	0
+Inverter, original	110.0	14.0	1	0.77	1
+Inverter, original	110.0	16.0	1	1.27	1
+Inverter, original	110.0	18.0	1	1.72	1
+Inverter, original	110.0	20.0	1	1.74	1
+Inverter, original	110.0	22.0	1	0.92	0
+Inverter, original	110.0	24.0	0	0.72	0
+Inverter, original	110.0	26.0	0	3.99	0
+Inverter, original	110.0	28.0	0	10.50	0
+Inverter, original	110.0	30.0	0	22.40	0
+Inverter, original	115.0	14.0	1	0.62	0
+Inverter, original	115.0	16.0	1	1.03	1
+Inverter, original	115.0	18.0	1	1.53	1
+Inverter, original	115.0	20.0	1	1.72	1
+Inverter, original	115.0	22.0	1	1.39	0
+Inverter, original	115.0	24.0	1	0.01	0
+Inverter, original	115.0	26.0	0	1.76	0
+Inverter, original	115.0	28.0	0	5.79	0
+Inverter, original	115.0	30.0	0	13.29	0
+Inverter, original	120.0	14.0	1	0.50	0
+Inverter, original	120.0	16.0	1	0.84	0
+Inverter, original	120.0	18.0	1	1.31	1
+Inverter, original	120.0	20.0	1	1.61	1
+Inverter, original	120.0	22.0	1	1.57	1
+Inverter, original	120.0	24.0	1	0.85	0
+Inverter, original	120.0	26.0	0	0.50	0
+Inverter, original	120.0	28.0	0	2.99	0
+Inverter, original	120.0	30.0	0	7.76	0
+Inverter, original	125.0	14.0	1	0.41	0
+Inverter, original	125.0	16.0	1	0.69	0
+Inverter, original	125.0	18.0	1	1.08	1
+Inverter, original	125.0	20.0	1	1.46	1
+Inverter, original	125.0	22.0	1	1.58	1
+Inverter, original	125.0	24.0	1	1.25	0
+Inverter, original	125.0	26.0	1	0.09	0
+Inverter, original	125.0	28.0	0	1.33	0
+Inverter, original	125.0	30.0	0	4.38	0
+Inverter, original	130.0	14.0	1	0.34	0
+Inverter, original	130.0	16.0	1	0.57	0
+Inverter, original	130.0	18.0	1	0.89	0
+Inverter, original	130.0	20.0	1	1.31	1
+Inverter, original	130.0	22.0	1	1.50	1
+Inverter, original	130.0	24.0	1	1.42	1
+Inverter, original	130.0	26.0	1	0.78	0
+Inverter, original	130.0	28.0	0	0.34	0
+Inverter, original	130.0	30.0	0	2.30	0
+Inverter, original	135.0	14.0	1	0.28	0
+Inverter, original	135.0	16.0	1	0.47	0
+Inverter, original	135.0	18.0	1	0.75	0
+Inverter, original	135.0	20.0	1	1.11	1
+Inverter, original	135.0	22.0	1	1.39	1
+Inverter, original	135.0	24.0	1	1.45	1
+Inverter, original	135.0	26.0	1	1.14	0
+Inverter, original	135.0	28.0	1	0.14	0
+Inverter, original	135.0	30.0	0	1.01	0
+Inverter, original	140.0	14.0	1	0.23	0
+Inverter, original	140.0	16.0	1	0.40	0
+Inverter, original	140.0	18.0	1	0.63	0
+Inverter, original	140.0	20.0	1	0.94	0
+Inverter, original	140.0	22.0	1	1.26	1
+Inverter, original	140.0	24.0	1	1.41	1
+Inverter, original	140.0	26.0	1	1.30	1
+Inverter, original	140.0	28.0	1	0.72	0
+Inverter, original	140.0	30.0	0	0.23	0
+Inverter, original	145.0	14.0	1	0.20	0
+Inverter, original	145.0	16.0	1	0.33	0
+Inverter, original	145.0	18.0	1	0.53	0
+Inverter, original	145.0	20.0	1	0.79	0
+Inverter, original	145.0	22.0	1	1.13	0
+Inverter, original	145.0	24.0	1	1.32	1
+Inverter, original	145.0	26.0	1	1.34	1
+Inverter, original	145.0	28.0	1	1.04	0
+Inverter, original	145.0	30.0	1	0.18	0
+Inverter, original	150.0	14.0	1	0.17	0
+Inverter, original	150.0	16.0	1	0.28	0
+Inverter, original	150.0	18.0	1	0.45	0
+Inverter, original	150.0	20.0	1	0.67	0
+Inverter, original	150.0	22.0	1	0.96	0
+Inverter, original	150.0	24.0	1	1.22	1
+Inverter, original	150.0	26.0	1	1.32	1
+Inverter, original	150.0	28.0	1	1.19	1
+Inverter, original	150.0	30.0	1	0.68	0
+Inverter, branch entrances	50.0	14.0	0	74.50	0
+Inverter, branch entrances	50.0	16.0	0	187.86	0
+Inverter, branch entrances	50.0	18.0	0	322.53	0
+Inverter, branch entrances	50.0	20.0	0	495.68	0
+Inverter, branch entrances	55.0	14.0	0	24.65	0
+Inverter, branch entrances	55.0	16.0	0	88.33	0
+Inverter, branch entrances	55.0	18.0	0	198.80	0
+Inverter, branch entrances	55.0	20.0	0	305.48	0
+Inverter, branch entrances	55.0	22.0	0	450.62	0
+Inverter, branch entrances	60.0	14.0	0	7.18	1
+Inverter, branch entrances	60.0	16.0	0	37.67	0
+Inverter, branch entrances	60.0	18.0	0	99.87	0
+Inverter, branch entrances	60.0	20.0	0	196.39	0
+Inverter, branch entrances	60.0	22.0	0	289.66	0
+Inverter, branch entrances	60.0	24.0	0	413.07	0
+Inverter, branch entrances	65.0	14.0	0	0.90	1
+Inverter, branch entrances	65.0	16.0	0	13.96	1
+Inverter, branch entrances	65.0	18.0	0	51.30	0
+Inverter, branch entrances	65.0	20.0	0	109.78	0
+Inverter, branch entrances	65.0	22.0	0	192.92	0
+Inverter, branch entrances	65.0	24.0	0	275.09	0
+Inverter, branch entrances	65.0	26.0	0	381.29	0
+Inverter, branch entrances	70.0	14.0	1	1.25	1
+Inverter, branch entrances	70.0	16.0	0	4.34	1
+Inverter, branch entrances	70.0	18.0	0	21.73	0
+Inverter, branch entrances	70.0	20.0	0	61.45	0
+Inverter, branch entrances	70.0	22.0	0	118.18	0
+Inverter, branch entrances	70.0	24.0	0	188.82	0
+Inverter, branch entrances	70.0	26.0	0	261.70	0
+Inverter, branch entrances	70.0	28.0	0	354.06	0
+Inverter, branch entrances	70.0	30.0	0	404.58	0
+Inverter, branch entrances	75.0	14.0	1	1.84	1
+Inverter, branch entrances	75.0	16.0	0	0.42	1
+Inverter, branch entrances	75.0	18.0	0	8.68	1
+Inverter, branch entrances	75.0	20.0	0	30.13	0
+Inverter, branch entrances	75.0	22.0	0	68.53	0
+Inverter, branch entrances	75.0	24.0	0	125.24	0
+Inverter, branch entrances	75.0	26.0	0	184.35	0
+Inverter, branch entrances	75.0	28.0	0	249.40	0
+Inverter, branch entrances	75.0	30.0	0	330.45	0
+Inverter, branch entrances	80.0	14.0	1	1.85	1
+Inverter, branch entrances	80.0	16.0	1	1.10	1
+Inverter, branch entrances	80.0	18.0	0	2.79	1
+Inverter, branch entrances	80.0	20.0	0	13.71	1
+Inverter, branch entrances	80.0	22.0	0	38.84	0
+Inverter, branch entrances	80.0	24.0	0	74.90	0
+Inverter, branch entrances	80.0	26.0	0	131.10	0
+Inverter, branch entrances	80.0	28.0	0	179.71	0
+Inverter, branch entrances	80.0	30.0	0	238.10	0
+Inverter, branch entrances	85.0	14.0	1	1.65	1
+Inverter, branch entrances	85.0	16.0	1	1.59	1
+Inverter, branch entrances	85.0	18.0	0	0.15	1
+Inverter, branch entrances	85.0	20.0	0	5.76	1
+Inverter, branch entrances	85.0	22.0	0	19.25	0
+Inverter, branch entrances	85.0	24.0	0	46.74	0
+Inverter, branch entrances	85.0	26.0	0	80.58	0
+Inverter, branch entrances	85.0	28.0	0	132.10	0
+Inverter, branch entrances	85.0	30.0	0	175.01	0
+Inverter, branch entrances	90.0	14.0	1	1.41	1
+Inverter, branch entrances	90.0	16.0	1	1.64	1
+Inverter, branch entrances	90.0	18.0	1	0.97	1
+Inverter, branch entrances	90.0	20.0	0	1.87	1
+Inverter, branch entrances	90.0	22.0	0	9.23	1
+Inverter, branch entrances	90.0	24.0	0	25.11	0
+Inverter, branch entrances	90.0	26.0	0	51.49	0
+Inverter, branch entrances	90.0	28.0	0	85.62	0
+Inverter, branch entrances	90.0	30.0	0	130.92	0
+Inverter, branch entrances	95.0	14.0	1	1.18	1
+Inverter, branch entrances	95.0	16.0	1	1.52	1
+Inverter, branch entrances	95.0	18.0	1	1.39	1
+Inverter, branch entrances	95.0	20.0	1	0.01	1
+Inverter, branch entrances	95.0	22.0	0	4.01	1
+Inverter, branch entrances	95.0	24.0	0	13.07	1
+Inverter, branch entrances	95.0	26.0	0	31.15	0
+Inverter, branch entrances	95.0	28.0	0	55.89	0
+Inverter, branch entrances	95.0	30.0	0	90.05	0
+Inverter, branch entrances	100.0	14.0	1	0.98	1
+Inverter, branch entrances	100.0	16.0	1	1.34	1
+Inverter, branch entrances	100.0	18.0	1	1.47	1
+Inverter, branch entrances	100.0	20.0	1	0.88	1
+Inverter, branch entrances	100.0	22.0	0	1.29	1
+Inverter, branch entrances	100.0	24.0	0	6.51	1
+Inverter, branch entrances	100.0	26.0	0	17.20	0
+Inverter, branch entrances	100.0	28.0	0	37.25	0
+Inverter, branch entrances	100.0	30.0	0	59.92	0
+Inverter, branch entrances	105.0	14.0	1	0.81	1
+Inverter, branch entrances	105.0	16.0	1	1.16	1
+Inverter, branch entrances	105.0	18.0	1	1.40	1
+Inverter, branch entrances	105.0	20.0	1	1.23	1
+Inverter, branch entrances	105.0	22.0	1	0.11	1
+Inverter, branch entrances	105.0	24.0	0	2.89	1
+Inverter, branch entrances	105.0	26.0	0	9.30	1
+Inverter, branch entrances	105.0	28.0	0	21.52	0
+Inverter, branch entrances	105.0	30.0	0	40.97	0
+Inverter, branch entrances	110.0	14.0	1	0.67	1
+Inverter, branch entrances	110.0	16.0	1	0.99	1
+Inverter, branch entrances	110.0	18.0	1	1.27	1
+Inverter, branch entrances	110.0	20.0	1	1.32	1
+Inverter, branch entrances	110.0	22.0	1	0.80	1
+Inverter, branch entrances	110.0	24.0	0	0.90	1
+Inverter, branch entrances	110.0	26.0	0	4.76	1
+Inverter, branch entrances	110.0	28.0	0	12.32	0
+Inverter, branch entrances	110.0	30.0	0	25.96	0
+Inverter, branch entrances	115.0	14.0	1	0.55	1
+Inverter, branch entrances	115.0	16.0	1	0.83	1
+Inverter, branch entrances	115.0	18.0	1	1.12	1
+Inverter, branch entrances	115.0	20.0	1	1.28	1
+Inverter, branch entrances	115.0	22.0	1	1.10	1
+Inverter, branch entrances	115.0	24.0	1	0.17	1
+Inverter, branch entrances	115.0	26.0	0	2.14	1
+Inverter, branch entrances	115.0	28.0	0	6.86	1
+Inverter, branch entrances	115.0	30.0	0	15.52	0
+Inverter, branch entrances	120.0	14.0	1	0.46	1
+Inverter, branch entrances	120.0	16.0	1	0.71	1
+Inverter, branch entrances	120.0	18.0	1	0.98	1
+Inverter, branch entrances	120.0	20.0	1	1.19	1
+Inverter, branch entrances	120.0	22.0	1	1.20	1
+Inverter, branch entrances	120.0	24.0	1	0.73	1
+Inverter, branch entrances	120.0	26.0	0	0.64	1
+Inverter, branch entrances	120.0	28.0	0	3.59	1
+Inverter, branch entrances	120.0	30.0	0	9.14	1
+Inverter, branch entrances	125.0	14.0	1	0.38	0
+Inverter, branch entrances	125.0	16.0	1	0.60	1
+Inverter, branch entrances	125.0	18.0	1	0.84	1
+Inverter, branch entrances	125.0	20.0	1	1.07	1
+Inverter, branch entrances	125.0	22.0	1	1.18	1
+Inverter, branch entrances	125.0	24.0	1	0.99	1
+Inverter, branch entrances	125.0	26.0	1	0.21	1
+Inverter, branch entrances	125.0	28.0	0	1.62	1
+Inverter, branch entrances	125.0	30.0	0	5.21	1
+Inverter, branch entrances	130.0	14.0	1	0.32	0
+Inverter, branch entrances	130.0	16.0	1	0.50	1
+Inverter, branch entrances	130.0	18.0	1	0.73	1
+Inverter, branch entrances	130.0	20.0	1	0.95	1
+Inverter, branch entrances	130.0	22.0	1	1.12	1
+Inverter, branch entrances	130.0	24.0	1	1.09	1
+Inverter, branch entrances	130.0	26.0	1	0.67	1
+Inverter, branch entrances	130.0	28.0	0	0.45	1
+Inverter, branch entrances	130.0	30.0	0	2.76	1
+Inverter, branch entrances	135.0	14.0	1	0.27	0
+Inverter, branch entrances	135.0	16.0	1	0.43	0
+Inverter, branch entrances	135.0	18.0	1	0.63	1
+Inverter, branch entrances	135.0	20.0	1	0.84	1
+Inverter, branch entrances	135.0	22.0	1	1.03	1
+Inverter, branch entrances	135.0	24.0	1	1.09	1
+Inverter, branch entrances	135.0	26.0	1	0.91	1
+Inverter, branch entrances	135.0	28.0	1	0.24	1
+Inverter, branch entrances	135.0	30.0	0	1.25	1
+Inverter, branch entrances	140.0	14.0	1	0.23	0
+Inverter, branch entrances	140.0	16.0	1	0.37	0
+Inverter, branch entrances	140.0	18.0	1	0.54	1
+Inverter, branch entrances	140.0	20.0	1	0.74	1
+Inverter, branch entrances	140.0	22.0	1	0.93	1
+Inverter, branch entrances	140.0	24.0	1	1.05	1
+Inverter, branch entrances	140.0	26.0	1	1.00	1
+Inverter, branch entrances	140.0	28.0	1	0.63	1
+Inverter, branch entrances	140.0	30.0	0	0.31	1
+Inverter, branch entrances	145.0	14.0	1	0.19	0
+Inverter, branch entrances	145.0	16.0	1	0.31	0
+Inverter, branch entrances	145.0	18.0	1	0.47	0
+Inverter, branch entrances	145.0	20.0	1	0.65	1
+Inverter, branch entrances	145.0	22.0	1	0.83	1
+Inverter, branch entrances	145.0	24.0	1	0.98	1
+Inverter, branch entrances	145.0	26.0	1	1.01	1
+Inverter, branch entrances	145.0	28.0	1	0.83	1
+Inverter, branch entrances	145.0	30.0	1	0.25	1
+Inverter, branch entrances	150.0	14.0	1	0.16	0
+Inverter, branch entrances	150.0	16.0	1	0.27	0
+Inverter, branch entrances	150.0	18.0	1	0.40	0
+Inverter, branch entrances	150.0	20.0	1	0.56	1
+Inverter, branch entrances	150.0	22.0	1	0.74	1
+Inverter, branch entrances	150.0	24.0	1	0.90	1
+Inverter, branch entrances	150.0	26.0	1	0.98	1
+Inverter, branch entrances	150.0	28.0	1	0.92	1
+Inverter, branch entrances	150.0	30.0	1	0.58	1
+Inverter, entrances and output	50.0	14.0	0	74.50	0
+Inverter, entrances and output	50.0	16.0	0	187.86	0
+Inverter, entrances and output	50.0	18.0	0	320.39	0
+Inverter, entrances and output	50.0	20.0	0	465.35	0
+Inverter, entrances and output	55.0	14.0	0	24.65	1
+Inverter, entrances and output	55.0	16.0	0	88.33	0
+Inverter, entrances and output	55.0	18.0	0	197.47	0
+Inverter, entrances and output	55.0	20.0	0	303.45	0
+Inverter, entrances and output	55.0	22.0	0	423.05	0
+Inverter, entrances and output	60.0	14.0	0	7.18	1
+Inverter, entrances and output	60.0	16.0	0	37.67	0
+Inverter, entrances and output	60.0	18.0	0	99.87	0
+Inverter, entrances and output	60.0	20.0	0	195.07	0
+Inverter, entrances and output	60.0	22.0	0	287.74	0
+Inverter, entrances and output	60.0	24.0	0	387.79	0
+Inverter, entrances and output	65.0	14.0	0	0.90	1
+Inverter, entrances and output	65.0	16.0	0	13.96	1
+Inverter, entrances and output	65.0	18.0	0	51.30	0
+Inverter, entrances and output	65.0	20.0	0	109.78	0
+Inverter, entrances and output	65.0	22.0	0	191.63	0
+Inverter, entrances and output	65.0	24.0	0	273.26	0
+Inverter, entrances and output	65.0	26.0	0	357.96	0
+Inverter, entrances and output	70.0	14.0	1	1.25	1
+Inverter, entrances and output	70.0	16.0	0	4.34	1
+Inverter, entrances and output	70.0	18.0	0	21.73	1
+Inverter, entrances and output	70.0	20.0	0	61.45	0
+Inverter, entrances and output	70.0	22.0	0	118.18	0
+Inverter, entrances and output	70.0	24.0	0	187.56	0
+Inverter, entrances and output	70.0	26.0	0	259.96	0
+Inverter, entrances and output	70.0	28.0	0	332.39	0
+Inverter, entrances and output	70.0	30.0	0	350.35	0
+Inverter, entrances and output	75.0	14.0	1	1.84	1
+Inverter, entrances and output	75.0	16.0	0	0.42	1
+Inverter, entrances and output	75.0	18.0	0	8.68	1
+Inverter, entrances and output	75.0	20.0	0	30.13	0
+Inverter, entrances and output	75.0	22.0	0	68.53	0
+Inverter, entrances and output	75.0	24.0	0	125.24	0
+Inverter, entrances and output	75.0	26.0	0	183.12	0
+Inverter, entrances and output	75.0	28.0	0	247.75	0
+Inverter, entrances and output	75.0	30.0	0	310.24	0
+Inverter, entrances and output	80.0	14.0	1	1.85	1
+Inverter, entrances and output	80.0	16.0	1	1.10	1
+Inverter, entrances and output	80.0	18.0	0	2.79	1
+Inverter, entrances and output	80.0	20.0	0	13.71	1
+Inverter, entrances and output	80.0	22.0	0	38.84	0
+Inverter, entrances and output	80.0	24.0	0	74.90	0
+Inverter, entrances and output	80.0	26.0	0	131.10	0
+Inverter, entrances and output	80.0	28.0	0	178.51	0
+Inverter, entrances and output	80.0	30.0	0	236.52	0
+Inverter, entrances and output	85.0	14.0	1	1.65	1
+Inverter, entrances and output	85.0	16.0	1	1.59	1
+Inverter, entrances and output	85.0	18.0	0	0.15	1
+Inverter, entrances and output	85.0	20.0	0	5.76	1
+Inverter, entrances and output	85.0	22.0	0	19.25	1
+Inverter, entrances and output	85.0	24.0	0	46.74	0
+Inverter, entrances and output	85.0	26.0	0	80.58	0
+Inverter, entrances and output	85.0	28.0	0	131.21	0
+Inverter, entrances and output	85.0	30.0	0	173.84	0
+Inverter, entrances and output	90.0	14.0	1	1.41	1
+Inverter, entrances and output	90.0	16.0	1	1.64	1
+Inverter, entrances and output	90.0	18.0	1	0.97	1
+Inverter, entrances and output	90.0	20.0	0	1.87	1
+Inverter, entrances and output	90.0	22.0	0	9.23	1
+Inverter, entrances and output	90.0	24.0	0	25.11	0
+Inverter, entrances and output	90.0	26.0	0	51.49	0
+Inverter, entrances and output	90.0	28.0	0	85.62	0
+Inverter, entrances and output	90.0	30.0	0	130.05	0
+Inverter, entrances and output	95.0	14.0	1	1.18	1
+Inverter, entrances and output	95.0	16.0	1	1.52	1
+Inverter, entrances and output	95.0	18.0	1	1.39	1
+Inverter, entrances and output	95.0	20.0	1	0.01	1
+Inverter, entrances and output	95.0	22.0	0	4.01	1
+Inverter, entrances and output	95.0	24.0	0	13.07	1
+Inverter, entrances and output	95.0	26.0	0	31.15	0
+Inverter, entrances and output	95.0	28.0	0	55.89	0
+Inverter, entrances and output	95.0	30.0	0	90.05	0
+Inverter, entrances and output	100.0	14.0	1	0.98	1
+Inverter, entrances and output	100.0	16.0	1	1.34	1
+Inverter, entrances and output	100.0	18.0	1	1.47	1
+Inverter, entrances and output	100.0	20.0	1	0.88	1
+Inverter, entrances and output	100.0	22.0	0	1.29	1
+Inverter, entrances and output	100.0	24.0	0	6.51	1
+Inverter, entrances and output	100.0	26.0	0	17.20	1
+Inverter, entrances and output	100.0	28.0	0	37.25	0
+Inverter, entrances and output	100.0	30.0	0	59.92	0
+Inverter, entrances and output	105.0	14.0	1	0.81	1
+Inverter, entrances and output	105.0	16.0	1	1.16	1
+Inverter, entrances and output	105.0	18.0	1	1.40	1
+Inverter, entrances and output	105.0	20.0	1	1.23	1
+Inverter, entrances and output	105.0	22.0	1	0.11	1
+Inverter, entrances and output	105.0	24.0	0	2.89	1
+Inverter, entrances and output	105.0	26.0	0	9.30	1
+Inverter, entrances and output	105.0	28.0	0	21.52	0
+Inverter, entrances and output	105.0	30.0	0	40.97	0
+Inverter, entrances and output	110.0	14.0	1	0.67	1
+Inverter, entrances and output	110.0	16.0	1	0.99	1
+Inverter, entrances and output	110.0	18.0	1	1.27	1
+Inverter, entrances and output	110.0	20.0	1	1.32	1
+Inverter, entrances and output	110.0	22.0	1	0.80	1
+Inverter, entrances and output	110.0	24.0	0	0.90	1
+Inverter, entrances and output	110.0	26.0	0	4.76	1
+Inverter, entrances and output	110.0	28.0	0	12.32	1
+Inverter, entrances and output	110.0	30.0	0	25.96	0
+Inverter, entrances and output	115.0	14.0	1	0.55	1
+Inverter, entrances and output	115.0	16.0	1	0.83	1
+Inverter, entrances and output	115.0	18.0	1	1.12	1
+Inverter, entrances and output	115.0	20.0	1	1.28	1
+Inverter, entrances and output	115.0	22.0	1	1.10	1
+Inverter, entrances and output	115.0	24.0	1	0.17	1
+Inverter, entrances and output	115.0	26.0	0	2.14	1
+Inverter, entrances and output	115.0	28.0	0	6.86	1
+Inverter, entrances and output	115.0	30.0	0	15.52	0
+Inverter, entrances and output	120.0	14.0	1	0.46	1
+Inverter, entrances and output	120.0	16.0	1	0.71	1
+Inverter, entrances and output	120.0	18.0	1	0.98	1
+Inverter, entrances and output	120.0	20.0	1	1.19	1
+Inverter, entrances and output	120.0	22.0	1	1.20	1
+Inverter, entrances and output	120.0	24.0	1	0.73	1
+Inverter, entrances and output	120.0	26.0	0	0.64	1
+Inverter, entrances and output	120.0	28.0	0	3.59	1
+Inverter, entrances and output	120.0	30.0	0	9.14	1
+Inverter, entrances and output	125.0	14.0	1	0.38	1
+Inverter, entrances and output	125.0	16.0	1	0.60	1
+Inverter, entrances and output	125.0	18.0	1	0.84	1
+Inverter, entrances and output	125.0	20.0	1	1.07	1
+Inverter, entrances and output	125.0	22.0	1	1.18	1
+Inverter, entrances and output	125.0	24.0	1	0.99	1
+Inverter, entrances and output	125.0	26.0	1	0.21	1
+Inverter, entrances and output	125.0	28.0	0	1.62	1
+Inverter, entrances and output	125.0	30.0	0	5.21	1
+Inverter, entrances and output	130.0	14.0	1	0.32	0
+Inverter, entrances and output	130.0	16.0	1	0.50	1
+Inverter, entrances and output	130.0	18.0	1	0.73	1
+Inverter, entrances and output	130.0	20.0	1	0.95	1
+Inverter, entrances and output	130.0	22.0	1	1.12	1
+Inverter, entrances and output	130.0	24.0	1	1.09	1
+Inverter, entrances and output	130.0	26.0	1	0.67	1
+Inverter, entrances and output	130.0	28.0	0	0.45	1
+Inverter, entrances and output	130.0	30.0	0	2.76	1
+Inverter, entrances and output	135.0	14.0	1	0.27	0
+Inverter, entrances and output	135.0	16.0	1	0.43	1
+Inverter, entrances and output	135.0	18.0	1	0.63	1
+Inverter, entrances and output	135.0	20.0	1	0.84	1
+Inverter, entrances and output	135.0	22.0	1	1.03	1
+Inverter, entrances and output	135.0	24.0	1	1.09	1
+Inverter, entrances and output	135.0	26.0	1	0.91	1
+Inverter, entrances and output	135.0	28.0	1	0.24	1
+Inverter, entrances and output	135.0	30.0	0	1.25	1
+Inverter, entrances and output	140.0	14.0	1	0.23	0
+Inverter, entrances and output	140.0	16.0	1	0.37	0
+Inverter, entrances and output	140.0	18.0	1	0.54	1
+Inverter, entrances and output	140.0	20.0	1	0.74	1
+Inverter, entrances and output	140.0	22.0	1	0.93	1
+Inverter, entrances and output	140.0	24.0	1	1.05	1
+Inverter, entrances and output	140.0	26.0	1	1.00	1
+Inverter, entrances and output	140.0	28.0	1	0.63	1
+Inverter, entrances and output	140.0	30.0	0	0.31	1
+Inverter, entrances and output	145.0	14.0	1	0.19	0
+Inverter, entrances and output	145.0	16.0	1	0.31	0
+Inverter, entrances and output	145.0	18.0	1	0.47	1
+Inverter, entrances and output	145.0	20.0	1	0.65	1
+Inverter, entrances and output	145.0	22.0	1	0.83	1
+Inverter, entrances and output	145.0	24.0	1	0.98	1
+Inverter, entrances and output	145.0	26.0	1	1.01	1
+Inverter, entrances and output	145.0	28.0	1	0.83	1
+Inverter, entrances and output	145.0	30.0	1	0.25	1
+Inverter, entrances and output	150.0	14.0	1	0.16	0
+Inverter, entrances and output	150.0	16.0	1	0.27	0
+Inverter, entrances and output	150.0	18.0	1	0.40	0
+Inverter, entrances and output	150.0	20.0	1	0.56	1
+Inverter, entrances and output	150.0	22.0	1	0.74	1
+Inverter, entrances and output	150.0	24.0	1	0.90	1
+Inverter, entrances and output	150.0	26.0	1	0.98	1
+Inverter, entrances and output	150.0	28.0	1	0.92	1
+Inverter, entrances and output	150.0	30.0	1	0.58	1
+Inverter, after the entrances	50.0	14.0	1	14.47	
+Inverter, after the entrances	50.0	16.0	0	19.47	
+Inverter, after the entrances	50.0	18.0	0	21.21	
+Inverter, after the entrances	50.0	20.0	0	291.33	
+Inverter, after the entrances	55.0	14.0	1	14.38	
+Inverter, after the entrances	55.0	16.0	1	10.35	
+Inverter, after the entrances	55.0	18.0	0	42.41	
+Inverter, after the entrances	55.0	20.0	0	3.36	
+Inverter, after the entrances	55.0	22.0	0	264.84	
+Inverter, after the entrances	60.0	14.0	1	11.44	
+Inverter, after the entrances	60.0	16.0	1	13.29	
+Inverter, after the entrances	60.0	18.0	1	5.81	
+Inverter, after the entrances	60.0	20.0	0	29.52	
+Inverter, after the entrances	60.0	22.0	0	10.66	
+Inverter, after the entrances	60.0	24.0	0	242.77	
+Inverter, after the entrances	65.0	14.0	1	8.60	
+Inverter, after the entrances	65.0	16.0	1	11.69	
+Inverter, after the entrances	65.0	18.0	1	11.54	
+Inverter, after the entrances	65.0	20.0	0	2.50	
+Inverter, after the entrances	65.0	22.0	0	16.70	
+Inverter, after the entrances	65.0	24.0	0	21.68	
+Inverter, after the entrances	65.0	26.0	0	224.10	
+Inverter, after the entrances	70.0	14.0	1	6.37	
+Inverter, after the entrances	70.0	16.0	1	9.35	
+Inverter, after the entrances	70.0	18.0	1	11.38	
+Inverter, after the entrances	70.0	20.0	1	9.36	
+Inverter, after the entrances	70.0	22.0	0	1.79	
+Inverter, after the entrances	70.0	24.0	0	5.43	
+Inverter, after the entrances	70.0	26.0	0	11.04	
+Inverter, after the entrances	70.0	28.0	0	208.09	
+Inverter, after the entrances	70.0	30.0	0	405.30	
+Inverter, after the entrances	75.0	14.0	1	4.73	
+Inverter, after the entrances	75.0	16.0	1	7.25	
+Inverter, after the entrances	75.0	18.0	1	9.70	
+Inverter, after the entrances	75.0	20.0	1	10.63	
+Inverter, after the entrances	75.0	22.0	1	6.93	
+Inverter, after the entrances	75.0	24.0	0	12.98	
+Inverter, after the entrances	75.0	26.0	0	4.38	
+Inverter, after the entrances	75.0	28.0	0	2.03	
+Inverter, after the entrances	75.0	30.0	0	194.22	
+Inverter, after the entrances	80.0	14.0	1	3.54	
+Inverter, after the entrances	80.0	16.0	1	5.58	
+Inverter, after the entrances	80.0	18.0	1	7.87	
+Inverter, after the entrances	80.0	20.0	1	9.70	
+Inverter, after the entrances	80.0	22.0	1	9.55	
+Inverter, after the entrances	80.0	24.0	1	4.36	
+Inverter, after the entrances	80.0	26.0	0	23.39	
+Inverter, after the entrances	80.0	28.0	0	12.89	
+Inverter, after the entrances	80.0	30.0	0	5.34	
+Inverter, after the entrances	85.0	14.0	1	2.68	
+Inverter, after the entrances	85.0	16.0	1	4.30	
+Inverter, after the entrances	85.0	18.0	1	6.26	
+Inverter, after the entrances	85.0	20.0	1	8.23	
+Inverter, after the entrances	85.0	22.0	1	9.40	
+Inverter, after the entrances	85.0	24.0	1	8.22	
+Inverter, after the entrances	85.0	26.0	1	1.23	
+Inverter, after the entrances	85.0	28.0	0	25.97	
+Inverter, after the entrances	85.0	30.0	0	20.24	
+Inverter, after the entrances	90.0	14.0	1	2.05	
+Inverter, after the entrances	90.0	16.0	1	3.33	
+Inverter, after the entrances	90.0	18.0	1	4.96	
+Inverter, after the entrances	90.0	20.0	1	6.77	
+Inverter, after the entrances	90.0	22.0	1	8.35	
+Inverter, after the entrances	90.0	24.0	1	8.86	
+Inverter, after the entrances	90.0	26.0	1	6.73	
+Inverter, after the entrances	90.0	28.0	0	3.04	
+Inverter, after the entrances	90.0	30.0	0	19.68	
+Inverter, after the entrances	95.0	14.0	1	1.58	
+Inverter, after the entrances	95.0	16.0	1	2.60	
+Inverter, after the entrances	95.0	18.0	1	3.93	
+Inverter, after the entrances	95.0	20.0	1	5.50	
+Inverter, after the entrances	95.0	22.0	1	7.11	
+Inverter, after the entrances	95.0	24.0	1	8.27	
+Inverter, after the entrances	95.0	26.0	1	8.12	
+Inverter, after the entrances	95.0	28.0	1	5.14	
+Inverter, after the entrances	95.0	30.0	0	3.49	
+Inverter, after the entrances	100.0	14.0	1	1.24	
+Inverter, after the entrances	100.0	16.0	1	2.05	
+Inverter, after the entrances	100.0	18.0	1	3.13	
+Inverter, after the entrances	100.0	20.0	1	4.46	
+Inverter, after the entrances	100.0	22.0	1	5.93	
+Inverter, after the entrances	100.0	24.0	1	7.28	
+Inverter, after the entrances	100.0	26.0	1	8.01	
+Inverter, after the entrances	100.0	28.0	1	7.24	
+Inverter, after the entrances	100.0	30.0	1	3.49	
+Inverter, after the entrances	105.0	14.0	1	0.98	
+Inverter, after the entrances	105.0	16.0	1	1.63	
+Inverter, after the entrances	105.0	18.0	1	2.51	
+Inverter, after the entrances	105.0	20.0	1	3.62	
+Inverter, after the entrances	105.0	22.0	1	4.91	
+Inverter, after the entrances	105.0	24.0	1	6.23	
+Inverter, after the entrances	105.0	26.0	1	7.30	
+Inverter, after the entrances	105.0	28.0	1	7.59	
+Inverter, after the entrances	105.0	30.0	1	6.24	
+Inverter, after the entrances	110.0	14.0	1	0.78	
+Inverter, after the entrances	110.0	16.0	1	1.30	
+Inverter, after the entrances	110.0	18.0	1	2.02	
+Inverter, after the entrances	110.0	20.0	1	2.95	
+Inverter, after the entrances	110.0	22.0	1	4.06	
+Inverter, after the entrances	110.0	24.0	1	5.27	
+Inverter, after the entrances	110.0	26.0	1	6.42	
+Inverter, after the entrances	110.0	28.0	1	7.19	
+Inverter, after the entrances	110.0	30.0	1	7.06	
+Inverter, after the entrances	115.0	14.0	1	0.63	
+Inverter, after the entrances	115.0	16.0	1	1.05	
+Inverter, after the entrances	115.0	18.0	1	1.64	
+Inverter, after the entrances	115.0	20.0	1	2.41	
+Inverter, after the entrances	115.0	22.0	1	3.35	
+Inverter, after the entrances	115.0	24.0	1	4.43	
+Inverter, after the entrances	115.0	26.0	1	5.54	
+Inverter, after the entrances	115.0	28.0	1	6.49	
+Inverter, after the entrances	115.0	30.0	1	6.97	
+Inverter, after the entrances	120.0	14.0	1	0.51	
+Inverter, after the entrances	120.0	16.0	1	0.86	
+Inverter, after the entrances	120.0	18.0	1	1.34	
+Inverter, after the entrances	120.0	20.0	1	1.98	
+Inverter, after the entrances	120.0	22.0	1	2.78	
+Inverter, after the entrances	120.0	24.0	1	3.72	
+Inverter, after the entrances	120.0	26.0	1	4.74	
+Inverter, after the entrances	120.0	28.0	1	5.72	
+Inverter, after the entrances	120.0	30.0	1	6.47	
+Inverter, after the entrances	125.0	14.0	1	0.42	
+Inverter, after the entrances	125.0	16.0	1	0.70	
+Inverter, after the entrances	125.0	18.0	1	1.10	
+Inverter, after the entrances	125.0	20.0	1	1.64	
+Inverter, after the entrances	125.0	22.0	1	2.31	
+Inverter, after the entrances	125.0	24.0	1	3.12	
+Inverter, after the entrances	125.0	26.0	1	4.03	
+Inverter, after the entrances	125.0	28.0	1	4.98	
+Inverter, after the entrances	125.0	30.0	1	5.82	
+Inverter, after the entrances	130.0	14.0	1	0.34	
+Inverter, after the entrances	130.0	16.0	1	0.58	
+Inverter, after the entrances	130.0	18.0	1	0.91	
+Inverter, after the entrances	130.0	20.0	1	1.36	
+Inverter, after the entrances	130.0	22.0	1	1.93	
+Inverter, after the entrances	130.0	24.0	1	2.63	
+Inverter, after the entrances	130.0	26.0	1	3.43	
+Inverter, after the entrances	130.0	28.0	1	4.30	
+Inverter, after the entrances	130.0	30.0	1	5.15	
+Inverter, after the entrances	135.0	14.0	1	0.29	
+Inverter, after the entrances	135.0	16.0	1	0.48	
+Inverter, after the entrances	135.0	18.0	1	0.76	
+Inverter, after the entrances	135.0	20.0	1	1.14	
+Inverter, after the entrances	135.0	22.0	1	1.62	
+Inverter, after the entrances	135.0	24.0	1	2.22	
+Inverter, after the entrances	135.0	26.0	1	2.92	
+Inverter, after the entrances	135.0	28.0	1	3.70	
+Inverter, after the entrances	135.0	30.0	1	4.51	
+Inverter, after the entrances	140.0	14.0	1	0.24	
+Inverter, after the entrances	140.0	16.0	1	0.40	
+Inverter, after the entrances	140.0	18.0	1	0.64	
+Inverter, after the entrances	140.0	20.0	1	0.96	
+Inverter, after the entrances	140.0	22.0	1	1.37	
+Inverter, after the entrances	140.0	24.0	1	1.88	
+Inverter, after the entrances	140.0	26.0	1	2.49	
+Inverter, after the entrances	140.0	28.0	1	3.19	
+Inverter, after the entrances	140.0	30.0	1	3.93	
+Inverter, after the entrances	145.0	14.0	1	0.20	
+Inverter, after the entrances	145.0	16.0	1	0.34	
+Inverter, after the entrances	145.0	18.0	1	0.54	
+Inverter, after the entrances	145.0	20.0	1	0.81	
+Inverter, after the entrances	145.0	22.0	1	1.16	
+Inverter, after the entrances	145.0	24.0	1	1.60	
+Inverter, after the entrances	145.0	26.0	1	2.13	
+Inverter, after the entrances	145.0	28.0	1	2.74	
+Inverter, after the entrances	145.0	30.0	1	3.42	
+Inverter, after the entrances	150.0	14.0	1	0.17	
+Inverter, after the entrances	150.0	16.0	1	0.29	
+Inverter, after the entrances	150.0	18.0	1	0.46	
+Inverter, after the entrances	150.0	20.0	1	0.69	
+Inverter, after the entrances	150.0	22.0	1	0.99	
+Inverter, after the entrances	150.0	24.0	1	1.36	
+Inverter, after the entrances	150.0	26.0	1	1.83	
+Inverter, after the entrances	150.0	28.0	1	2.37	
+Inverter, after the entrances	150.0	30.0	1	2.97	
+Inverter, output later	50.0	14.0	1	56.82	
+Inverter, output later	50.0	16.0	1	59.83	
+Inverter, output later	50.0	18.0	0	21.21	
+Inverter, output later	50.0	20.0	0	216.48	
+Inverter, output later	55.0	14.0	1	35.44	
+Inverter, output later	55.0	16.0	1	60.02	
+Inverter, output later	55.0	18.0	1	23.28	
+Inverter, output later	55.0	20.0	0	3.36	
+Inverter, output later	55.0	22.0	0	196.80	
+Inverter, output later	60.0	14.0	1	22.97	
+Inverter, output later	60.0	16.0	1	39.06	
+Inverter, output later	60.0	18.0	1	62.04	
+Inverter, output later	60.0	20.0	0	17.50	
+Inverter, output later	60.0	22.0	0	10.66	
+Inverter, output later	60.0	24.0	0	180.40	
+Inverter, output later	65.0	14.0	1	15.40	
+Inverter, output later	65.0	16.0	1	26.25	
+Inverter, output later	65.0	18.0	1	41.85	
+Inverter, output later	65.0	20.0	1	54.89	
+Inverter, output later	65.0	22.0	0	16.70	
+Inverter, output later	65.0	24.0	0	21.68	
+Inverter, output later	65.0	26.0	0	166.53	
+Inverter, output later	70.0	14.0	1	10.63	
+Inverter, output later	70.0	16.0	1	18.14	
+Inverter, output later	70.0	18.0	1	28.99	
+Inverter, output later	70.0	20.0	1	43.94	
+Inverter, output later	70.0	22.0	1	47.34	
+Inverter, output later	70.0	24.0	0	5.43	
+Inverter, output later	70.0	26.0	0	11.04	
+Inverter, output later	70.0	28.0	0	154.63	
+Inverter, output later	70.0	30.0	0	193.55	
+Inverter, output later	75.0	14.0	1	7.52	
+Inverter, output later	75.0	16.0	1	12.85	
+Inverter, output later	75.0	18.0	1	20.56	
+Inverter, output later	75.0	20.0	1	31.25	
+Inverter, output later	75.0	22.0	1	45.46	
+Inverter, output later	75.0	24.0	1	39.88	
+Inverter, output later	75.0	26.0	0	4.38	
+Inverter, output later	75.0	28.0	0	2.03	
+Inverter, output later	75.0	30.0	0	144.32	
+Inverter, output later	80.0	14.0	1	5.44	
+Inverter, output later	80.0	16.0	1	9.30	
+Inverter, output later	80.0	18.0	1	14.90	
+Inverter, output later	80.0	20.0	1	22.68	
+Inverter, output later	80.0	22.0	1	33.08	
+Inverter, output later	80.0	24.0	1	46.53	
+Inverter, output later	80.0	26.0	1	25.30	
+Inverter, output later	80.0	28.0	0	12.89	
+Inverter, output later	80.0	30.0	0	5.34	
+Inverter, output later	85.0	14.0	1	4.02	
+Inverter, output later	85.0	16.0	1	6.86	
+Inverter, output later	85.0	18.0	1	11.00	
+Inverter, output later	85.0	20.0	1	16.77	
+Inverter, output later	85.0	22.0	1	24.50	
+Inverter, output later	85.0	24.0	1	34.54	
+Inverter, output later	85.0	26.0	1	42.57	
+Inverter, output later	85.0	28.0	1	6.09	
+Inverter, output later	85.0	30.0	0	20.24	
+Inverter, output later	90.0	14.0	1	3.02	
+Inverter, output later	90.0	16.0	1	5.15	
+Inverter, output later	90.0	18.0	1	8.27	
+Inverter, output later	90.0	20.0	1	12.60	
+Inverter, output later	90.0	22.0	1	18.44	
+Inverter, output later	90.0	24.0	1	26.04	
+Inverter, output later	90.0	26.0	1	35.69	
+Inverter, output later	90.0	28.0	1	38.34	
+Inverter, output later	90.0	30.0	0	11.67	
+Inverter, output later	95.0	14.0	1	2.30	
+Inverter, output later	95.0	16.0	1	3.93	
+Inverter, output later	95.0	18.0	1	6.31	
+Inverter, output later	95.0	20.0	1	9.62	
+Inverter, output later	95.0	22.0	1	14.08	
+Inverter, output later	95.0	24.0	1	19.91	
+Inverter, output later	95.0	26.0	1	27.34	
+Inverter, output later	95.0	28.0	1	36.57	
+Inverter, output later	95.0	30.0	1	34.09	
+Inverter, output later	100.0	14.0	1	1.78	
+Inverter, output later	100.0	16.0	1	3.04	
+Inverter, output later	100.0	18.0	1	4.88	
+Inverter, output later	100.0	20.0	1	7.44	
+Inverter, output later	100.0	22.0	1	10.90	
+Inverter, output later	100.0	24.0	1	15.42	
+Inverter, output later	100.0	26.0	1	21.20	
+Inverter, output later	100.0	28.0	1	28.41	
+Inverter, output later	100.0	30.0	1	37.22	
+Inverter, output later	105.0	14.0	1	1.39	
+Inverter, output later	105.0	16.0	1	2.38	
+Inverter, output later	105.0	18.0	1	3.82	
+Inverter, output later	105.0	20.0	1	5.83	
+Inverter, output later	105.0	22.0	1	8.54	
+Inverter, output later	105.0	24.0	1	12.09	
+Inverter, output later	105.0	26.0	1	16.64	
+Inverter, output later	105.0	28.0	1	22.32	
+Inverter, output later	105.0	30.0	1	29.29	
+Inverter, output later	110.0	14.0	1	1.10	
+Inverter, output later	110.0	16.0	1	1.88	
+Inverter, output later	110.0	18.0	1	3.02	
+Inverter, output later	110.0	20.0	1	4.61	
+Inverter, output later	110.0	22.0	1	6.76	
+Inverter, output later	110.0	24.0	1	9.58	
+Inverter, output later	110.0	26.0	1	13.19	
+Inverter, output later	110.0	28.0	1	17.72	
+Inverter, output later	110.0	30.0	1	23.28	
+Inverter, output later	115.0	14.0	1	0.88	
+Inverter, output later	115.0	16.0	1	1.51	
+Inverter, output later	115.0	18.0	1	2.42	
+Inverter, output later	115.0	20.0	1	3.69	
+Inverter, output later	115.0	22.0	1	5.41	
+Inverter, output later	115.0	24.0	1	7.67	
+Inverter, output later	115.0	26.0	1	10.57	
+Inverter, output later	115.0	28.0	1	14.20	
+Inverter, output later	115.0	30.0	1	18.68	
+Inverter, output later	120.0	14.0	1	0.71	
+Inverter, output later	120.0	16.0	1	1.22	
+Inverter, output later	120.0	18.0	1	1.95	
+Inverter, output later	120.0	20.0	1	2.98	
+Inverter, output later	120.0	22.0	1	4.37	
+Inverter, output later	120.0	24.0	1	6.20	
+Inverter, output later	120.0	26.0	1	8.54	
+Inverter, output later	120.0	28.0	1	11.49	
+Inverter, output later	120.0	30.0	1	15.12	
+Inverter, output later	125.0	14.0	1	0.58	
+Inverter, output later	125.0	16.0	1	0.99	
+Inverter, output later	125.0	18.0	1	1.59	
+Inverter, output later	125.0	20.0	1	2.43	
+Inverter, output later	125.0	22.0	1	3.56	
+Inverter, output later	125.0	24.0	1	5.05	
+Inverter, output later	125.0	26.0	1	6.96	
+Inverter, output later	125.0	28.0	1	9.37	
+Inverter, output later	125.0	30.0	1	12.34	
+Inverter, output later	130.0	14.0	1	0.48	
+Inverter, output later	130.0	16.0	1	0.82	
+Inverter, output later	130.0	18.0	1	1.31	
+Inverter, output later	130.0	20.0	1	2.00	
+Inverter, output later	130.0	22.0	1	2.93	
+Inverter, output later	130.0	24.0	1	4.15	
+Inverter, output later	130.0	26.0	1	5.72	
+Inverter, output later	130.0	28.0	1	7.70	
+Inverter, output later	130.0	30.0	1	10.15	
+Inverter, output later	135.0	14.0	1	0.40	
+Inverter, output later	135.0	16.0	1	0.67	
+Inverter, output later	135.0	18.0	1	1.08	
+Inverter, output later	135.0	20.0	1	1.65	
+Inverter, output later	135.0	22.0	1	2.42	
+Inverter, output later	135.0	24.0	1	3.44	
+Inverter, output later	135.0	26.0	1	4.74	
+Inverter, output later	135.0	28.0	1	6.38	
+Inverter, output later	135.0	30.0	1	8.40	
+Inverter, output later	140.0	14.0	1	0.33	
+Inverter, output later	140.0	16.0	1	0.56	
+Inverter, output later	140.0	18.0	1	0.90	
+Inverter, output later	140.0	20.0	1	1.38	
+Inverter, output later	140.0	22.0	1	2.02	
+Inverter, output later	140.0	24.0	1	2.86	
+Inverter, output later	140.0	26.0	1	3.95	
+Inverter, output later	140.0	28.0	1	5.31	
+Inverter, output later	140.0	30.0	1	7.01	
+Inverter, output later	145.0	14.0	1	0.28	
+Inverter, output later	145.0	16.0	1	0.47	
+Inverter, output later	145.0	18.0	1	0.76	
+Inverter, output later	145.0	20.0	1	1.16	
+Inverter, output later	145.0	22.0	1	1.69	
+Inverter, output later	145.0	24.0	1	2.40	
+Inverter, output later	145.0	26.0	1	3.31	
+Inverter, output later	145.0	28.0	1	4.46	
+Inverter, output later	145.0	30.0	1	5.88	
+Inverter, output later	150.0	14.0	1	0.23	
+Inverter, output later	150.0	16.0	1	0.40	
+Inverter, output later	150.0	18.0	1	0.64	
+Inverter, output later	150.0	20.0	1	0.97	
+Inverter, output later	150.0	22.0	1	1.43	
+Inverter, output later	150.0	24.0	1	2.03	
+Inverter, output later	150.0	26.0	1	2.79	
+Inverter, output later	150.0	28.0	1	3.76	
+Inverter, output later	150.0	30.0	1	4.96	

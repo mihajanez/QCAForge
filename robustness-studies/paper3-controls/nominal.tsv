@@ -1,0 +1,25 @@
+layout	vectors	order	samples	substeps	latched	correct	rows	unconverged_samples	wrong(inputs>out)
+majority-diagonal	first-fastest	stored	20	1	0	64	64	0	
+majority-diagonal	first-fastest	reverse	20	1	0	31	64	1	ABA>C DBA>B BCA>A CCA>A BDA>B DDA>A AAB>D CAB>B ACB>D CCB>B ADB>B DDB>B BAC>A CAC>A ABC>B CBC>B ACC>A BCC>B CCC>A DCC>D CDC>B DDC>B BAD>A DAD>A ABD>A DBD>B BCD>A CCD>A DCD>A ADD>A BDD>B CDD>C DDD>A
+majority-diagonal	first-fastest	simultaneous	20	1	0	38	64	22	BCA>A CCA>A BDA>A DDA>A ACB>A CCB>B ADB>B DDB>B BAC>A CAC>A ABC>B CBC>B ACC>A BCC>B CCC>NaN DCC>D BAD>A DAD>A ABD>A DBD>B CCD>A DCD>A ADD>A BDD>B CDD>C DDD>NaN
+majority-diagonal	last-fastest	stored	20	1	0	64	64	0	
+majority-diagonal	last-fastest	reverse	20	1	0	31	64	1	AAB>D ABA>C ABC>B ABD>A ACB>D ACC>A ADB>B ADD>A BAC>A BAD>A BCA>A BCC>B BCD>A BDA>B BDD>B CAB>B CAC>A CBC>B CCA>A CCB>B CCC>A CCD>A CDC>B CDD>C DAD>A DBA>B DBD>B DCC>D DCD>A DDA>A DDB>B DDC>B DDD>A
+majority-diagonal	last-fastest	simultaneous	20	1	0	38	64	22	ABC>B ABD>A ACB>A ACC>A ADB>B ADD>A BAC>A BAD>A BCA>A BCC>B BDA>A BDD>B CAC>A CBC>B CCA>A CCB>B CCC>NaN CCD>A CDD>C DAD>A DBD>B DCC>D DCD>A DDA>A DDB>B DDD>NaN
+majority-diagonal	descending	stored	20	1	0	64	64	0	
+majority-diagonal	descending	reverse	20	1	0	31	64	1	DDD>A DDC>B DDB>B DDA>A DCD>A DCC>D DBD>B DBA>B DAD>A CDD>C CDC>B CCD>A CCC>A CCB>B CCA>A CBC>B CAC>A CAB>B BDD>B BDA>B BCD>A BCC>B BCA>A BAD>A BAC>B ADD>A ADB>B ACC>A ACB>D ABD>A ABC>B ABA>C AAB>D
+majority-diagonal	descending	simultaneous	20	1	0	38	64	20	DDD>NaN DDB>B DDA>A DCD>A DCC>D DBD>B DAD>A CDD>C CCD>A CCC>NaN CCB>B CCA>A CBC>B CAC>A BDD>B BDA>A BCC>B BCA>A BAD>A BAC>A ADD>A ADB>B ACC>A ACB>A ABD>A ABC>B
+inverter	first-fastest	stored	20	1	0	4	4	0	
+inverter	first-fastest	reverse	20	1	0	2	4	0	A>A B>B
+inverter	first-fastest	simultaneous	20	1	0	2	4	0	A>A B>B
+inverter	last-fastest	stored	20	1	0	4	4	0	
+inverter	last-fastest	reverse	20	1	0	2	4	0	A>A B>B
+inverter	last-fastest	simultaneous	20	1	0	2	4	0	A>A B>B
+inverter	descending	stored	20	1	0	4	4	0	
+inverter	descending	reverse	20	1	0	2	4	0	B>B A>A
+inverter	descending	simultaneous	20	1	0	2	4	0	B>B A>A
+majority-diagonal	first-fastest	stored	20	4	1	64	64	0	
+majority-diagonal	first-fastest	reverse	20	4	1	42	64	0	BCA>A CCA>A BDA>A DDA>A ACB>B CCB>B ADB>B DDB>B BAC>A CAC>A ABC>B CBC>B ACC>A BCC>B DCC>A BAD>A DAD>A ABD>B DBD>B ADD>A BDD>B CDD>A
+inverter	first-fastest	stored	20	4	1	2	4	0	A>C B>C
+inverter	first-fastest	reverse	20	4	1	2	4	0	A>C B>C
+inverter	first-fastest	stored	20	4	0	2	4	0	A>C B>C
+inverter	first-fastest	stored	20	1	1	4	4	0	

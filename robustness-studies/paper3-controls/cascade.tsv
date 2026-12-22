@@ -1,0 +1,9 @@
+links	order	samples	substeps	latched	correct_of_27	unconverged_samples	wrong(YXZ>out)
+4	stored	20	1	0	21	0	AAC>C ABA>D ACA>C BBA>D BBC>C BCB>C
+4	reverse	20	1	0	21	0	AAC>C ABA>D ACA>C BBA>D BBC>C BCB>C
+5	stored	20	1	0	23	0	CAC>A CBC>B CCA>A CCB>B
+5	reverse	20	1	0	19	0	AAC>C ACA>C BBC>C BCB>C CAC>A CBC>B CCA>A CCB>B
+6	stored	20	1	0	27	0	
+6	reverse	20	1	0	21	0	AAC>C ABA>D ACA>C BBA>D BBC>C BCB>C
+6	stored	20	4	1	27	0	
+6	reverse	20	4	1	27	0	
