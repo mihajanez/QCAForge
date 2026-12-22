@@ -1,0 +1,4 @@
+merged 1 run files: 18 of 18 points, 0 duplicates, 0 missing
+wrote /shared/workspace/lrss/miha.janez/qcasim-runs/04-paper3-zones-20261221-151559/p3z_inverter_zones-shift/run.json: 0 fully correct, 1 with errors; simulation time 0.19 core-hours, longest slice 43.2 s
+name	points	grid	missing	errors	fully_correct	mean_accuracy	min_accuracy	simulation_core_hours	wall_s	slices	file	invalid	unconverged	sensitive	correct_binary	correct_ternary	correct_quaternary	min_polarization_margin	min_energy_margin_meV
+p3z_inverter_zones-shift	18	18	0	1	0	0.4118	0.0000	0.193	43.2	1	/shared/workspace/lrss/miha.janez/qcasim-runs/04-paper3-zones-20261221-151559/p3z_inverter_zones-shift/run.json	0	0	0	0	0	0	0.1000	0.0005

@@ -1,0 +1,9 @@
+task 0 of 1 on api, 13 CPUs
+qca-sim robustness: p3z_majority-diagonal_e3 (13 of 13 points, 13 threads on api)
+[    60.0 s] 0/13 points (99.9 %), ETA 0 s
+[   120.0 s] 0/13 points (99.9 %), ETA 0 s
+[   180.1 s] 0/13 points (99.9 %), ETA 0 s
+[   240.1 s] 0/13 points (99.9 %), ETA 0 s
+[   300.1 s] 4/13 points (99.9 %), ETA 0 s
+[   325.9 s] 13/13 points (100.0 %)
+wrote /shared/workspace/lrss/miha.janez/qcasim-runs/04-paper3-zones-20261221-151559/p3z_majority-diagonal_e3/parts/run.json: 13 points, 0 errors, wall 325.9 s, simulation time 3984.5 s

@@ -1,0 +1,7 @@
+task 0 of 1 on api, 32 CPUs
+qca-sim robustness: p3z_majority-diagonal-rt2_zones-shift (12 of 12 points, 32 threads on api)
+[    60.0 s] 3/12 points (99.9 %), ETA 0 s
+[   120.0 s] 3/12 points (99.9 %), ETA 0 s
+[   180.1 s] 6/12 points (100.0 %), ETA 0 s
+[   198.9 s] 12/12 points (100.0 %)
+wrote /shared/workspace/lrss/miha.janez/qcasim-runs/04-paper3-zones-20261221-151559/p3z_majority-diagonal-rt2_zones-shift/parts/run.json: 12 points, 3 errors, wall 198.9 s, simulation time 1618.0 s

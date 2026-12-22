@@ -1,0 +1,7 @@
+task 0 of 1 on api, 12 CPUs
+qca-sim robustness: p3ref_majority_numerics (12 of 12 points, 12 threads on api)
+[    60.0 s] 6/12 points (80.9 %), ETA 14 s
+[   120.2 s] 11/12 points (99.4 %), ETA 1 s
+[   125.4 s] 12/12 points (100.0 %)
+wrote /shared/workspace/lrss/miha.janez/qcasim-runs/05-paper3-reference-20261221-151539/p3ref_majority_numerics/parts/run.json: 12 points, 0 errors, wall 125.4 s, simulation time 739.3 s
+warning: 2 points have samples that did not converge within the iteration limit

@@ -1,0 +1,2 @@
+name	points	grid	missing	errors	fully_correct	mean_accuracy	min_accuracy	simulation_core_hours	wall_s	slices	file	invalid	unconverged	sensitive	correct_binary	correct_ternary	correct_quaternary	min_polarization_margin	min_energy_margin_meV
+p3ref_line_e1	189	189	0	0	139	0.8971	0.5000	0.015	1.5	2	/shared/workspace/lrss/miha.janez/qcasim-runs/05-paper3-reference-20261221-151539/p3ref_line_e1/run.json	14	0	0	139	139	139	0.1000	0.0007

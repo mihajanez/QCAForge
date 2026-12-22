@@ -1,0 +1,16 @@
+task 0 of 1 on api, 32 CPUs
+qca-sim robustness: p3z_majority_e2 (52 of 52 points, 32 threads on api)
+[    60.0 s] 1/52 points (59.4 %), ETA 41 s
+[   120.0 s] 1/52 points (63.4 %), ETA 69 s
+[   180.1 s] 1/52 points (63.4 %), ETA 104 s
+[   240.1 s] 1/52 points (63.4 %), ETA 139 s
+[   300.2 s] 9/52 points (74.1 %), ETA 105 s
+[   360.3 s] 18/52 points (82.1 %), ETA 79 s
+[   420.4 s] 26/52 points (99.0 %), ETA 4 s
+[   480.4 s] 26/52 points (100.0 %), ETA 0 s
+[   540.4 s] 34/52 points (100.0 %), ETA 0 s
+[   600.6 s] 42/52 points (100.0 %), ETA 0 s
+[   660.7 s] 50/52 points (100.0 %), ETA 0 s
+[   720.8 s] 51/52 points (100.0 %), ETA 0 s
+[   742.6 s] 52/52 points (100.0 %)
+wrote /shared/workspace/lrss/miha.janez/qcasim-runs/04-paper3-zones-20261221-151559/p3z_majority_e2/parts/run.json: 52 points, 0 errors, wall 742.6 s, simulation time 17258.5 s

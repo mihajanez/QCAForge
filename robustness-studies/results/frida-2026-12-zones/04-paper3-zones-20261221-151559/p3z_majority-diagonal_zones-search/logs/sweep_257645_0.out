@@ -1,0 +1,11 @@
+task 0 of 1 on api, 32 CPUs
+qca-sim robustness: p3z_majority-diagonal_zones-search (156 of 156 points, 32 threads on api)
+[    60.2 s] 32/156 points (25.9 %), ETA 172 s
+[   120.2 s] 64/156 points (50.9 %), ETA 116 s
+[   180.3 s] 96/156 points (71.8 %), ETA 71 s
+[   240.5 s] 117/156 points (80.9 %), ETA 57 s
+[   300.6 s] 118/156 points (87.1 %), ETA 45 s
+[   360.8 s] 124/156 points (93.3 %), ETA 26 s
+[   421.0 s] 150/156 points (98.9 %), ETA 4 s
+[   443.5 s] 156/156 points (100.0 %)
+wrote /shared/workspace/lrss/miha.janez/qcasim-runs/04-paper3-zones-20261221-151559/p3z_majority-diagonal_zones-search/parts/run.json: 156 points, 0 errors, wall 443.5 s, simulation time 12814.7 s

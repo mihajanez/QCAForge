@@ -1,0 +1,6 @@
+task 0 of 2 on api, 32 CPUs
+qca-sim robustness: p3z_inverter-rt2_e1 (95 of 189 points, slice 0/2, 32 threads on api)
+[    60.2 s] slice 0/2: 34/95 points (67.7 %), ETA 29 s
+[   120.3 s] slice 0/2: 78/95 points (99.8 %), ETA 0 s
+[   164.6 s] slice 0/2: 95/95 points (100.0 %)
+wrote /shared/workspace/lrss/miha.janez/qcasim-runs/04-paper3-zones-20261221-151559/p3z_inverter-rt2_e1/parts/run.part-0-of-2.json: 95 points, 0 errors, wall 164.6 s, simulation time 3903.8 s

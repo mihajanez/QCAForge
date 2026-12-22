@@ -1,0 +1,5 @@
+task 0 of 1 on api, 32 CPUs
+qca-sim robustness: p3z_line_zones-shift (8 of 8 points, 32 threads on api)
+[    11.5 s] 9/9 points (100.0 %)
+[    11.5 s] 9/9 points (100.0 %)
+wrote /shared/workspace/lrss/miha.janez/qcasim-runs/04-paper3-zones-20261221-151559/p3z_line_zones-shift/parts/run.json: 8 points, 4 errors, wall 11.5 s, simulation time 36.3 s

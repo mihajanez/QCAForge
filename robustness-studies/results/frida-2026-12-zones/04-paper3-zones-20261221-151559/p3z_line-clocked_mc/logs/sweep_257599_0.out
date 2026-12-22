@@ -1,0 +1,6 @@
+task 0 of 6 on api, 32 CPUs
+qca-sim robustness: p3z_line-clocked_mc (100 of 600 points, slice 0/6, 32 threads on api)
+[    60.1 s] slice 0/6: 65/101 points (88.0 %), ETA 8 s
+[    94.7 s] slice 0/6: 101/101 points (100.0 %)
+[    94.7 s] slice 0/6: 101/101 points (100.0 %)
+wrote /shared/workspace/lrss/miha.janez/qcasim-runs/04-paper3-zones-20261221-151559/p3z_line-clocked_mc/parts/run.part-0-of-6.json: 100 points, 0 errors, wall 94.7 s, simulation time 2597.5 s

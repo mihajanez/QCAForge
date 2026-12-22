@@ -1,0 +1,28 @@
+task 0 of 2 on api, 32 CPUs
+qca-sim robustness: p3z_majority_e1 (95 of 189 points, slice 0/2, 32 threads on api)
+[    60.0 s] slice 0/2: 0/95 points (31.4 %), ETA 131 s
+[   120.0 s] slice 0/2: 0/95 points (33.5 %), ETA 238 s
+[   180.1 s] slice 0/2: 0/95 points (33.7 %), ETA 355 s
+[   240.3 s] slice 0/2: 4/95 points (34.3 %), ETA 460 s
+[   300.3 s] slice 0/2: 13/95 points (44.3 %), ETA 378 s
+[   360.4 s] slice 0/2: 20/95 points (50.3 %), ETA 357 s
+[   420.5 s] slice 0/2: 25/95 points (56.9 %), ETA 319 s
+[   480.5 s] slice 0/2: 27/95 points (59.3 %), ETA 330 s
+[   540.6 s] slice 0/2: 30/95 points (63.5 %), ETA 310 s
+[   600.6 s] slice 0/2: 34/95 points (68.7 %), ETA 274 s
+[   660.8 s] slice 0/2: 37/95 points (70.4 %), ETA 277 s
+[   720.8 s] slice 0/2: 49/95 points (79.8 %), ETA 182 s
+[   780.9 s] slice 0/2: 50/95 points (84.9 %), ETA 139 s
+[   841.0 s] slice 0/2: 52/95 points (86.6 %), ETA 130 s
+[   901.0 s] slice 0/2: 59/95 points (91.4 %), ETA 85 s
+[   961.2 s] slice 0/2: 61/95 points (95.2 %), ETA 48 s
+[  1021.2 s] slice 0/2: 64/95 points (99.5 %), ETA 5 s
+[  1081.3 s] slice 0/2: 70/95 points (100.0 %), ETA 0 s
+[  1141.3 s] slice 0/2: 72/95 points (100.0 %), ETA 0 s
+[  1201.3 s] slice 0/2: 79/95 points (100.0 %), ETA 0 s
+[  1261.5 s] slice 0/2: 87/95 points (100.0 %), ETA 0 s
+[  1321.5 s] slice 0/2: 92/95 points (100.0 %), ETA 0 s
+[  1381.6 s] slice 0/2: 93/95 points (100.0 %), ETA 0 s
+[  1441.7 s] slice 0/2: 94/95 points (100.0 %), ETA 0 s
+[  1453.0 s] slice 0/2: 95/95 points (100.0 %)
+wrote /shared/workspace/lrss/miha.janez/qcasim-runs/04-paper3-zones-20261221-151559/p3z_majority_e1/parts/run.part-0-of-2.json: 95 points, 0 errors, wall 1453.0 s, simulation time 38187.9 s

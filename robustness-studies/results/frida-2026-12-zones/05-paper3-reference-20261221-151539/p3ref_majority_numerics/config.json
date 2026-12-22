@@ -1,0 +1,26 @@
+{
+ "x_axis": {
+  "parameter": "model.update_order",
+  "values": [
+   0,
+   1,
+   2,
+   3
+  ]
+ },
+ "y_axis": {
+  "parameter": "clock.samples_per_input",
+  "values": [
+   20,
+   80,
+   160
+  ]
+ },
+ "expected_behavior": "majority",
+ "cell_clock_delays": {},
+ "thresholds": {
+  "clock": 0.05,
+  "logical": 0.05,
+  "value": 0.8
+ }
+}

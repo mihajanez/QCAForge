@@ -1,0 +1,29 @@
+{
+ "x_axis": {
+  "parameter": "zones.cell",
+  "values": []
+ },
+ "y_axis": {
+  "parameter": "zones.shift",
+  "values": [
+   -1,
+   1
+  ]
+ },
+ "expected_behavior": "reference",
+ "cell_clock_delays": {
+  "Out": 1
+ },
+ "thresholds": {
+  "clock": 0.05,
+  "logical": 0.05,
+  "value": 0.8
+ },
+ "sensitivity": {
+  "update_orders": [
+   1,
+   2,
+   3
+  ]
+ }
+}

@@ -1,0 +1,2 @@
+name	points	grid	missing	errors	fully_correct	mean_accuracy	min_accuracy	simulation_core_hours	wall_s	slices	file	invalid	unconverged	sensitive	correct_binary	correct_ternary	correct_quaternary	min_polarization_margin	min_energy_margin_meV
+p3ref_majority-diagonal_numerics	12	12	0	0	2	0.7682	0.4844	0.140	82.2	1	/shared/workspace/lrss/miha.janez/qcasim-runs/05-paper3-reference-20261221-151539/p3ref_majority-diagonal_numerics/run.json	0	3	0	11	2	2	-0.2333	-0.0044

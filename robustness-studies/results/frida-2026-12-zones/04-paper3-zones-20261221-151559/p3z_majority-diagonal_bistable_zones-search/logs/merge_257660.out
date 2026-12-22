@@ -1,0 +1,4 @@
+merged 1 run files: 156 of 156 points, 0 duplicates, 0 missing
+wrote /shared/workspace/lrss/miha.janez/qcasim-runs/04-paper3-zones-20261221-151559/p3z_majority-diagonal_bistable_zones-search/run.json: 0 fully correct, 0 with errors; simulation time 0.00 core-hours, longest slice 0.1 s
+name	points	grid	missing	errors	fully_correct	mean_accuracy	min_accuracy	simulation_core_hours	wall_s	slices	file	invalid	unconverged	sensitive	correct_binary	correct_ternary	correct_quaternary	min_polarization_margin	min_energy_margin_meV
+p3z_majority-diagonal_bistable_zones-search	156	156	0	0	0	0.9429	0.7273	0.001	0.1	1	/shared/workspace/lrss/miha.janez/qcasim-runs/04-paper3-zones-20261221-151559/p3z_majority-diagonal_bistable_zones-search/run.json	0	3	0	0	0	0	-0.9000	-

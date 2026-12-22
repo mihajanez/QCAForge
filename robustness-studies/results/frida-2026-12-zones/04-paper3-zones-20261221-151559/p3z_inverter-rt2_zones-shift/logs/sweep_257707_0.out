@@ -1,0 +1,4 @@
+task 0 of 1 on api, 32 CPUs
+qca-sim robustness: p3z_inverter-rt2_zones-shift (18 of 18 points, 32 threads on api)
+[    38.0 s] 18/18 points (100.0 %)
+wrote /shared/workspace/lrss/miha.janez/qcasim-runs/04-paper3-zones-20261221-151559/p3z_inverter-rt2_zones-shift/parts/run.json: 18 points, 3 errors, wall 38.0 s, simulation time 527.2 s

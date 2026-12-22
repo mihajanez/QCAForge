@@ -1,0 +1,9 @@
+task 0 of 1 on api, 32 CPUs
+qca-sim robustness: p3z_majority_del (32 of 32 points, 32 threads on api)
+[    60.0 s] 1/32 points (99.3 %), ETA 0 s
+[   120.1 s] 9/32 points (99.9 %), ETA 0 s
+[   180.2 s] 14/32 points (100.0 %), ETA 0 s
+[   240.4 s] 23/32 points (100.0 %), ETA 0 s
+[   300.4 s] 31/32 points (100.0 %), ETA 0 s
+[   306.8 s] 32/32 points (100.0 %)
+wrote /shared/workspace/lrss/miha.janez/qcasim-runs/04-paper3-zones-20261221-151559/p3z_majority_del/parts/run.json: 32 points, 0 errors, wall 306.8 s, simulation time 5675.9 s

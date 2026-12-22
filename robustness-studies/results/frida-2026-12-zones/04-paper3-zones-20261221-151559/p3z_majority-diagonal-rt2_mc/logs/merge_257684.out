@@ -1,0 +1,4 @@
+merged 6 run files: 600 of 600 points, 0 duplicates, 0 missing
+wrote /shared/workspace/lrss/miha.janez/qcasim-runs/04-paper3-zones-20261221-151559/p3z_majority-diagonal-rt2_mc/run.json: 419 fully correct, 0 with errors; simulation time 56.83 core-hours, longest slice 1248.3 s
+name	points	grid	missing	errors	fully_correct	mean_accuracy	min_accuracy	simulation_core_hours	wall_s	slices	file	invalid	unconverged	sensitive	correct_binary	correct_ternary	correct_quaternary	min_polarization_margin	min_energy_margin_meV
+p3z_majority-diagonal-rt2_mc	600	600	0	0	419	0.9692	0.4062	56.831	1248.3	6	/shared/workspace/lrss/miha.janez/qcasim-runs/04-paper3-zones-20261221-151559/p3z_majority-diagonal-rt2_mc/run.json	0	0	5	476	446	419	0.1000	0.0008

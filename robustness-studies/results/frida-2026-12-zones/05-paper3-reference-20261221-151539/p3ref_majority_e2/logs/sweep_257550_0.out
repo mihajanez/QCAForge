@@ -1,0 +1,4 @@
+task 0 of 1 on api, 32 CPUs
+qca-sim robustness: p3ref_majority_e2 (52 of 52 points, 32 threads on api)
+[    21.5 s] 52/52 points (100.0 %)
+wrote /shared/workspace/lrss/miha.janez/qcasim-runs/05-paper3-reference-20261221-151539/p3ref_majority_e2/parts/run.json: 52 points, 0 errors, wall 21.5 s, simulation time 423.9 s

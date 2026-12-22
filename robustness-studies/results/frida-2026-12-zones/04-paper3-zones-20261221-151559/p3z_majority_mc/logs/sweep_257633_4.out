@@ -1,0 +1,36 @@
+task 4 of 6 on api, 32 CPUs
+qca-sim robustness: p3z_majority_mc (100 of 600 points, slice 4/6, 32 threads on api)
+[    60.0 s] slice 4/6: 0/100 points (25.4 %), ETA 177 s
+[   120.0 s] slice 4/6: 0/100 points (32.0 %), ETA 255 s
+[   180.1 s] slice 4/6: 0/100 points (32.0 %), ETA 383 s
+[   240.1 s] slice 4/6: 0/100 points (32.0 %), ETA 511 s
+[   300.1 s] slice 4/6: 0/100 points (32.0 %), ETA 638 s
+[   360.1 s] slice 4/6: 0/100 points (32.0 %), ETA 766 s
+[   420.1 s] slice 4/6: 0/100 points (32.0 %), ETA 894 s
+[   480.2 s] slice 4/6: 0/100 points (32.0 %), ETA 1022 s
+[   540.3 s] slice 4/6: 10/100 points (33.5 %), ETA 1072 s
+[   600.3 s] slice 4/6: 28/100 points (46.0 %), ETA 705 s
+[   660.4 s] slice 4/6: 32/100 points (61.9 %), ETA 406 s
+[   720.4 s] slice 4/6: 32/100 points (64.0 %), ETA 406 s
+[   780.5 s] slice 4/6: 32/100 points (64.0 %), ETA 439 s
+[   840.5 s] slice 4/6: 32/100 points (64.0 %), ETA 473 s
+[   900.5 s] slice 4/6: 32/100 points (64.0 %), ETA 507 s
+[   960.5 s] slice 4/6: 32/100 points (64.0 %), ETA 541 s
+[  1020.5 s] slice 4/6: 32/100 points (64.0 %), ETA 575 s
+[  1080.6 s] slice 4/6: 32/100 points (64.0 %), ETA 608 s
+[  1140.6 s] slice 4/6: 50/100 points (71.8 %), ETA 447 s
+[  1200.7 s] slice 4/6: 63/100 points (87.9 %), ETA 165 s
+[  1260.8 s] slice 4/6: 64/100 points (95.4 %), ETA 61 s
+[  1320.8 s] slice 4/6: 64/100 points (96.0 %), ETA 55 s
+[  1380.9 s] slice 4/6: 64/100 points (96.0 %), ETA 58 s
+[  1440.9 s] slice 4/6: 64/100 points (96.0 %), ETA 60 s
+[  1500.9 s] slice 4/6: 64/100 points (96.0 %), ETA 63 s
+[  1560.9 s] slice 4/6: 64/100 points (96.0 %), ETA 65 s
+[  1620.9 s] slice 4/6: 64/100 points (96.0 %), ETA 68 s
+[  1681.1 s] slice 4/6: 74/100 points (97.7 %), ETA 39 s
+[  1741.2 s] slice 4/6: 94/100 points (100.0 %), ETA 0 s
+[  1801.2 s] slice 4/6: 96/100 points (100.0 %), ETA 0 s
+[  1861.3 s] slice 4/6: 96/100 points (100.0 %), ETA 0 s
+[  1921.3 s] slice 4/6: 96/100 points (100.0 %), ETA 0 s
+[  1958.3 s] slice 4/6: 100/100 points (100.0 %)
+wrote /shared/workspace/lrss/miha.janez/qcasim-runs/04-paper3-zones-20261221-151559/p3z_majority_mc/parts/run.part-4-of-6.json: 100 points, 0 errors, wall 1958.3 s, simulation time 55396.2 s

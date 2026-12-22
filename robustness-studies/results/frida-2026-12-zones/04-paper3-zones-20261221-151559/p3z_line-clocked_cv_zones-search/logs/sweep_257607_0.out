@@ -1,0 +1,4 @@
+task 0 of 1 on api, 32 CPUs
+qca-sim robustness: p3z_line-clocked_cv_zones-search (16 of 16 points, 32 threads on api)
+[     3.9 s] 17/17 points (100.0 %)
+wrote /shared/workspace/lrss/miha.janez/qcasim-runs/04-paper3-zones-20261221-151559/p3z_line-clocked_cv_zones-search/parts/run.json: 16 points, 0 errors, wall 3.9 s, simulation time 27.8 s

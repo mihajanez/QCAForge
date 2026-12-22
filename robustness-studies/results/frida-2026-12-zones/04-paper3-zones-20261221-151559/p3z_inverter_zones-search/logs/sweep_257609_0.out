@@ -1,0 +1,11 @@
+task 0 of 1 on api, 32 CPUs
+qca-sim robustness: p3z_inverter_zones-search (768 of 768 points, 32 threads on api)
+[    60.2 s] 227/768 points (31.6 %), ETA 130 s
+[   120.3 s] 439/768 points (59.0 %), ETA 84 s
+[   180.3 s] 579/768 points (78.1 %), ETA 50 s
+[   240.3 s] 640/768 points (85.3 %), ETA 41 s
+[   300.4 s] 703/768 points (92.8 %), ETA 23 s
+[   360.5 s] 758/768 points (99.8 %), ETA 1 s
+[   362.3 s] 768/768 points (100.0 %)
+[   362.3 s] 768/768 points (100.0 %)
+wrote /shared/workspace/lrss/miha.janez/qcasim-runs/04-paper3-zones-20261221-151559/p3z_inverter_zones-search/parts/run.json: 768 points, 0 errors, wall 362.3 s, simulation time 11415.7 s

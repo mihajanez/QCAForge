@@ -1,0 +1,4 @@
+task 0 of 1 on api, 12 CPUs
+qca-sim robustness: p3ref_line-clocked_numerics (12 of 12 points, 12 threads on api)
+[     8.1 s] 13/13 points (100.0 %)
+wrote /shared/workspace/lrss/miha.janez/qcasim-runs/05-paper3-reference-20261221-151539/p3ref_line-clocked_numerics/parts/run.json: 12 points, 0 errors, wall 8.1 s, simulation time 37.5 s

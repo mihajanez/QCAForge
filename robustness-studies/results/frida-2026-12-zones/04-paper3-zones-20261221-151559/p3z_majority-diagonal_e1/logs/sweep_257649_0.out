@@ -1,0 +1,25 @@
+task 0 of 2 on api, 32 CPUs
+qca-sim robustness: p3z_majority-diagonal_e1 (95 of 189 points, slice 0/2, 32 threads on api)
+[    60.0 s] slice 0/2: 0/95 points (33.5 %), ETA 119 s
+[   120.0 s] slice 0/2: 0/95 points (33.7 %), ETA 237 s
+[   180.2 s] slice 0/2: 14/95 points (40.0 %), ETA 270 s
+[   240.2 s] slice 0/2: 25/95 points (51.2 %), ETA 229 s
+[   300.3 s] slice 0/2: 30/95 points (61.5 %), ETA 188 s
+[   360.4 s] slice 0/2: 32/95 points (66.2 %), ETA 184 s
+[   420.6 s] slice 0/2: 38/95 points (67.7 %), ETA 201 s
+[   480.8 s] slice 0/2: 42/95 points (76.6 %), ETA 147 s
+[   541.0 s] slice 0/2: 47/95 points (80.5 %), ETA 131 s
+[   601.0 s] slice 0/2: 52/95 points (86.8 %), ETA 91 s
+[   661.2 s] slice 0/2: 57/95 points (89.6 %), ETA 77 s
+[   721.2 s] slice 0/2: 63/95 points (99.0 %), ETA 7 s
+[   781.2 s] slice 0/2: 66/95 points (99.9 %), ETA 1 s
+[   841.4 s] slice 0/2: 73/95 points (100.0 %), ETA 0 s
+[   901.4 s] slice 0/2: 82/95 points (100.0 %), ETA 0 s
+[   961.5 s] slice 0/2: 89/95 points (100.0 %), ETA 0 s
+[  1021.7 s] slice 0/2: 93/95 points (100.0 %), ETA 0 s
+[  1081.7 s] slice 0/2: 94/95 points (100.0 %), ETA 0 s
+[  1141.7 s] slice 0/2: 94/95 points (100.0 %), ETA 0 s
+[  1201.8 s] slice 0/2: 94/95 points (100.0 %), ETA 0 s
+[  1254.8 s] slice 0/2: 95/95 points (100.0 %)
+wrote /shared/workspace/lrss/miha.janez/qcasim-runs/04-paper3-zones-20261221-151559/p3z_majority-diagonal_e1/parts/run.part-0-of-2.json: 95 points, 0 errors, wall 1254.8 s, simulation time 28475.7 s
+warning: 2 points have samples that did not converge within the iteration limit

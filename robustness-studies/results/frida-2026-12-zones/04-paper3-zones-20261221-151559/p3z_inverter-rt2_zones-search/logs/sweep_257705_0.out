@@ -1,0 +1,12 @@
+task 0 of 1 on api, 32 CPUs
+qca-sim robustness: p3z_inverter-rt2_zones-search (1044 of 1044 points, 32 threads on api)
+[    60.1 s] 239/1044 points (24.3 %), ETA 188 s
+[   120.1 s] 473/1044 points (47.2 %), ETA 135 s
+[   180.3 s] 695/1044 points (67.5 %), ETA 87 s
+[   240.5 s] 815/1044 points (78.7 %), ETA 65 s
+[   300.5 s] 861/1044 points (84.1 %), ETA 57 s
+[   360.7 s] 922/1044 points (89.8 %), ETA 41 s
+[   420.7 s] 979/1044 points (95.2 %), ETA 21 s
+[   474.5 s] 1044/1044 points (100.0 %)
+wrote /shared/workspace/lrss/miha.janez/qcasim-runs/04-paper3-zones-20261221-151559/p3z_inverter-rt2_zones-search/parts/run.json: 1044 points, 0 errors, wall 474.5 s, simulation time 14955.1 s
+warning: 2 points have samples that did not converge within the iteration limit

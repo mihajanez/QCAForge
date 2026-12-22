@@ -1,0 +1,4 @@
+task 0 of 1 on api, 32 CPUs
+qca-sim robustness: p3z_line_e2 (52 of 52 points, 32 threads on api)
+[    25.9 s] 53/53 points (100.0 %)
+wrote /shared/workspace/lrss/miha.janez/qcasim-runs/04-paper3-zones-20261221-151559/p3z_line_e2/parts/run.json: 52 points, 0 errors, wall 25.9 s, simulation time 562.6 s

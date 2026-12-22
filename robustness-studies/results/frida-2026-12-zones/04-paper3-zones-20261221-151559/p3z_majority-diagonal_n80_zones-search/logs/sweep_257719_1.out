@@ -1,0 +1,7 @@
+task 1 of 2 on api, 32 CPUs
+qca-sim robustness: p3z_majority-diagonal_n80_zones-search (78 of 156 points, slice 1/2, 32 threads on api)
+[    60.1 s] slice 1/2: 57/78 points (78.1 %), ETA 17 s
+[   120.2 s] slice 1/2: 63/78 points (97.9 %), ETA 3 s
+[   129.0 s] slice 1/2: 78/78 points (100.0 %)
+wrote /shared/workspace/lrss/miha.janez/qcasim-runs/04-paper3-zones-20261221-151559/p3z_majority-diagonal_n80_zones-search/parts/run.part-1-of-2.json: 78 points, 0 errors, wall 129.0 s, simulation time 3133.3 s
+warning: 4 points have samples that did not converge within the iteration limit

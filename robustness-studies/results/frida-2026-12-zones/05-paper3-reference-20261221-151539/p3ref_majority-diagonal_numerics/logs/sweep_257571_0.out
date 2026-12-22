@@ -1,0 +1,6 @@
+task 0 of 1 on api, 12 CPUs
+qca-sim robustness: p3ref_majority-diagonal_numerics (12 of 12 points, 12 threads on api)
+[    60.0 s] 8/12 points (94.3 %), ETA 4 s
+[    82.2 s] 12/12 points (100.0 %)
+wrote /shared/workspace/lrss/miha.janez/qcasim-runs/05-paper3-reference-20261221-151539/p3ref_majority-diagonal_numerics/parts/run.json: 12 points, 0 errors, wall 82.2 s, simulation time 505.6 s
+warning: 3 points have samples that did not converge within the iteration limit

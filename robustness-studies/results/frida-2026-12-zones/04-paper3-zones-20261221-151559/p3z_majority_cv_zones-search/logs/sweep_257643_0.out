@@ -1,0 +1,6 @@
+task 0 of 1 on api, 32 CPUs
+qca-sim robustness: p3z_majority_cv_zones-search (40 of 40 points, 32 threads on api)
+[    60.0 s] 32/40 points (87.8 %), ETA 8 s
+[    80.6 s] 40/40 points (100.0 %)
+[    80.6 s] 40/40 points (100.0 %)
+wrote /shared/workspace/lrss/miha.janez/qcasim-runs/04-paper3-zones-20261221-151559/p3z_majority_cv_zones-search/parts/run.json: 40 points, 0 errors, wall 80.6 s, simulation time 1796.2 s
