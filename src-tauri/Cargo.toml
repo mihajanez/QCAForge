@@ -1,6 +1,6 @@
 [package]
 name = "app"
-version = "1.5.1"
+version = "1.5.2"
 description = "QCA designer and simulator"
 authors = ["Miha Krajnc"]
 license = ""
