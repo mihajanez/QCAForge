@@ -1,0 +1,8 @@
+\documentclass{standalone}\input{figstyle}\begin{document}\begin{tikzpicture}[scale=1.2,font=\fm]
+\draw[gray] (1,0)--(0,1)--(-1,0)--(0,-1)--cycle;
+\draw[line width=.8pt] (0,-1.4)--(0,1.4) node[above] {$S_0$}; \draw[line width=.8pt] (-1.4,0)--(1.4,0) node[right] {$S_2$};
+\draw[line width=.8pt,dashed] (-1.05,-1.05)--(1.05,1.05) node[above right,inner sep=1pt] {$S_1'$};
+\draw[line width=.8pt,dashed] (-1.05,1.05)--(1.05,-1.05) node[below right,inner sep=1pt] {$S_1$};
+\foreach \a/\s/\g in {0/C/01,90/B/11,180/D/10,270/A/00} {\fill[st\s] (\a:1) circle (.21); \node[font=\fm\bfseries] at (\a:1) {\s};}
+\draw[->,line width=.8pt] (30:.5) arc (30:150:.5); \node[inner sep=0] at (116:.3) {$R$};
+\end{tikzpicture}\end{document}

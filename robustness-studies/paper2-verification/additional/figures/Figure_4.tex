@@ -1,0 +1,10 @@
+\documentclass{standalone}\input{figstyle}\begin{document}\begin{tikzpicture}
+% {x offset}{sign of y}{x_Q}{y_Q}{x_F}{caption}
+\newcommand{\lay}[6]{\begin{scope}[xshift=#1cm]
+ \foreach \x/\y/\c/\l/\z in {-120/0/qin/X/0,0/-120/qin/Z/0,-60/0/qc0//0,0/-60/qc0//0,0/0/qc1/M/1,60/0/qc2/N/2,#3/#4/qout/Q/3,#5/60/qc0/F/0} {
+  \cell{.0166*\x}{.0166*#2*\y}{1}{\c}{-1}{\l} \node[inner sep=0,text=white,font=\fs\bfseries] at (.0166*\x+.38,.0166*#2*\y-.37) {\z};}
+ \node[font=\fm,anchor=north] at (-.33,-2.65) {#6};\end{scope}}
+\lay{0}{1}{60}{60}{0}{(a) latch}\lay{5.45}{1}{78}{58}{5}{(b) forward counter}\lay{11.2}{-1}{78}{58}{5}{(c) mirrored counter}
+\foreach \o/\s in {5.45/1,11.2/-1} {\begin{scope}[xshift=\o cm]\begin{scope}[scale=.0166]\draw[qsel,line width=1.2pt,shorten <=6pt,shorten >=6pt] (60,0)--(78,\s*58);\draw[qsel,line width=.8pt,dashed,shorten <=6pt] (60,0)--(60,\s*58);\end{scope}
+ \node[text=qsel,anchor=west,font=\fm] at (1.56,\s*.27) {$17^\circ$};\end{scope}}
+\end{tikzpicture}\end{document}

@@ -1,0 +1,11 @@
+\documentclass{standalone}\input{figstyle}\begin{document}\begin{tikzpicture}[x=.315cm,y=.42cm]
+\newcommand{\row}[3]{\node[anchor=east,font=\fm] at (0,#1+.45) {$#2$}; \foreach \s [count=\i from 0] in {#3} {\fill[st\s] (\i+.03,#1) rectangle (\i+.97,#1+.9); \node[inner sep=0,font=\fs\bfseries] at (\i+.5,#1+.45) {\s};}}
+\node[anchor=west,font=\fm] at (-.3,8.75) {(a) latch}; \node[anchor=west,font=\fm] at (-.3,3.75) {(b) forward counter};
+\row{7.2}{X}{A,A,A,C,C,B,B,A,A,C,C,B,C,A,A,C,C,B,D,A,A,C,C,B}
+\row{6.2}{Z}{A,B,B,D,D,A,B,B,B,D,D,A,C,B,B,D,D,A,D,B,B,D,D,A}
+\row{5}{Q}{A,A,A,A,A,A,B,B,B,B,B,B,C,C,C,C,C,C,D,D,D,D,D,D}
+\row{2.2}{X}{A,A,A,A,A,A,B,A,A,A,A,A,C,A,A,A,A,A,D,A,A,A,A,A}
+\row{1.2}{Z}{A,B,B,B,B,B,B,B,B,B,B,B,C,B,B,B,B,B,D,B,B,B,B,B}
+\row{0}{Q}{D,B,C,A,D,B,C,A,D,B,C,A,A,D,B,C,A,D,B,C,A,D,B,C}
+\foreach \i in {1,4,7,10,13,16,19,22} \node[anchor=north] at (\i-.5,0) {\i}; \node[anchor=north,font=\fm] at (12,-.75) {clock cycle};
+\end{tikzpicture}\end{document}

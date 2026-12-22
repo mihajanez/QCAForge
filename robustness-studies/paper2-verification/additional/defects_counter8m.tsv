@@ -1,0 +1,6 @@
+ordinal	cell	label	x	y	defects	failing	criticality	mean_accuracy	failing_defects
+0	0-2		-60	0	5	5	1.0000	0.4000	missing,stuck at A,stuck at B,stuck at C,stuck at D
+1	0-3		0	60	5	5	1.0000	0.4083	missing,stuck at A,stuck at B,stuck at C,stuck at D
+2	0-4	M	0	0	5	5	1.0000	0.2417	missing,stuck at A,stuck at B,stuck at C,stuck at D
+3	0-5	N	60	0	5	5	1.0000	0.2417	missing,stuck at A,stuck at B,stuck at C,stuck at D
+4	0-7	F	5	-60	5	5	1.0000	0.3667	missing,stuck at A,stuck at B,stuck at C,stuck at D

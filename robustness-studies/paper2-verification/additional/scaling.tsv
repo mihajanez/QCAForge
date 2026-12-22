@@ -1,0 +1,6 @@
+pitch 30 nm eps 12.9 k=2 icha 24 24 0
+pitch 30 nm eps 12.9 k=2 cv T=0.2 K 24 24 0
+pitch 30 nm eps 12.9 k=2 cv T=0.5 K 4 0 24
+pitch 2 nm eps 1.0 k=387 icha 24 24 0
+pitch 2 nm eps 1.0 k=387 cv T=38.7 K 24 24 0
+pitch 2 nm eps 1.0 k=387 cv T=96.8 K 4 0 24

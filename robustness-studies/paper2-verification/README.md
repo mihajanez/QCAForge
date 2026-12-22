@@ -26,6 +26,9 @@ settings of the designs (hold-phase latching, four sub-steps, 20 samples).
   (`c8def.json`; `qca-sim robustness criticality c8def.json`): every defect of
   every normal cell breaks the trace.
 
+* `additional/`: 12-cell variants, coupling map, energy dissipation, size
+  scaling, defect enumeration of the latch and the mirrored counter, and the
+  sources of the figures (see `additional/README.md`).
 * `rerun/`: the wire, temperature and full-circuit placement tests and the
   cross-model table, recomputed with the released QCASim 1.5.0 (see
   `rerun/README.md`).

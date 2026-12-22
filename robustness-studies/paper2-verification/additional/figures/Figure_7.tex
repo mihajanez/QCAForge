@@ -1,0 +1,13 @@
+\documentclass{standalone}\input{figstyle}\begin{document}\begin{tikzpicture}[x=.36cm,y=.36cm]
+\newcommand{\row}[2]{\foreach \h [count=\i from 0] in {#2} {\ifnum\h=24 \fill[c4] (\i+.03,#1+.03) rectangle (\i+.97,#1+.97); \node[inner sep=0,text=white] at (\i+.5,#1+.5) {\h}; \else \fill[c2!12] (\i+.03,#1+.03) rectangle (\i+.97,#1+.97); \node[inner sep=0] at (\i+.5,#1+.5) {\h};\fi}}
+\newcommand{\axes}[3]{\foreach \n/\v in {0/-12,2/-6,4/0,6/6,8/12} {\node[anchor=north] at (\n+.5,.05) {$\v$}; \node[anchor=east] at (.1,\n+.5) {$\v$};}
+ \node[anchor=north,font=\fm] at (4.5,-.8) {$\Delta x_F$ (nm)}; \node[rotate=90,anchor=south,font=\fm] at (-1.1,4.5) {#2}; \node[anchor=south,font=\fm] at (4.5,9) {#1}; \draw[qsel,line width=1pt] (4,4) rectangle (5,5);}
+\row{0}{8,8,3,5,5,6,5,7,7}\row{1}{8,7,4,5,5,5,5,7,7}\row{2}{8,8,4,7,6,6,5,6,6}\row{3}{8,8,7,9,24,7,7,9,8}\row{4}{9,10,12,24,24,10,10,9,8}
+\row{5}{9,10,12,24,24,10,10,10,9}\row{6}{9,10,10,12,24,10,10,10,9}\row{7}{9,10,10,10,12,10,9,10,10}\row{8}{9,10,10,10,10,9,10,10,10}
+\axes{(a) $Q$ fixed}{$\Delta y_F$ (nm)}{}
+\begin{scope}[xshift=4.2cm]
+\row{0}{0,0,0,0,0,0,0,0,4}\row{1}{1,1,1,1,1,1,1,3,4}\row{2}{2,3,3,3,3,2,2,3,4}\row{3}{9,10,24,24,24,10,10,9,8}\row{4}{9,10,12,24,24,10,10,9,8}
+\row{5}{9,9,10,24,24,10,10,9,8}\row{6}{9,9,10,10,24,10,10,9,8}\row{7}{9,9,9,10,10,10,10,9,8}\row{8}{9,9,9,10,10,10,10,9,8}
+\axes{(b) both heights fixed}{$\Delta x_Q$ (nm)}{}
+\end{scope}
+\end{tikzpicture}\end{document}
