@@ -199,7 +199,7 @@ table('t:tunnel', r'Gap to the first excited state and polarization of each cell
 
 w(r'''\clearpage
 \section{Location of the data and scripts}\label{s:data}
-All data are in the folder \path{robustness-studies} of the QCAForge repository (\url{https://github.com/mihajanez/QCAForge}). The folder names are those of version 1.5.4, archived on Zenodo (\href{https://doi.org/10.5281/zenodo.24394041}{10.5281/zenodo.24394041}). Table~\ref{t:data} lists the subfolders. Their README files describe the file formats and give the commands to repeat the runs.''')
+All data are in the folder \path{robustness-studies} of the QCAForge repository (\url{https://github.com/mihajanez/QCAForge}). The folder names are those of version 1.5.5, archived on Zenodo (\href{https://doi.org/10.5281/zenodo.24394041}{10.5281/zenodo.24394041}). Table~\ref{t:data} lists the subfolders. Their README files describe the file formats and give the commands to repeat the runs.''')
 P = lambda s: r'\path{%s}' % s
 table('t:data', 'Subfolders, their content and the version of QCASim that produced the results.', r'>{\raggedright\arraybackslash}p{6.6cm}>{\raggedright\arraybackslash}p{7.4cm}l', 'Subfolder & Content & QCASim', [
     [P('results/frida-2026-12-zones/05-*'), 'Sweeps in the reference protocol (Figs.~2--4 of the article)', '1.6.0'],

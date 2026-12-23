@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Tables of Paper 3 from the FRIDA campaigns 04 (refined protocol, clock
+"""Tables of the clock-zone study from the FRIDA campaigns 04 (refined protocol, clock
 zones) and 05 (reference protocol). Run in this folder:
 
-    python3 paper3_tables.py
+    python3 clock_zones_tables.py
 
 Scoring rules applied here, on top of the run files:
 * a point is order-robust when its quaternary truth table is correct in
@@ -19,8 +19,8 @@ import collections
 import glob
 import json
 
-R4 = glob.glob('04-paper3-zones-*')[0]
-R5 = glob.glob('05-paper3-reference-*')[0]
+R4 = glob.glob('04-clock-zones-*')[0]
+R5 = glob.glob('05-clock-zones-reference-*')[0]
 
 
 def load(path):

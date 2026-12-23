@@ -1,5 +1,5 @@
-# Paper 3: refined protocol (20 samples x 8 sub-steps, hold-phase latching), clock-zone search and sensitivity, geometry, single-cell offsets, permittivity, Monte Carlo displacement and every deletion pattern of the five structures and of the retimed diagonal gate and inverter; every defect point also in the three other update orders; bistable and coherence-vector clock-zone searches.
-# Submit from this directory:  ~/QCASim/hpc/frida/submit-campaign.sh 04-paper3-zones.tsv
+# Clock-zone study: refined protocol (20 samples x 8 sub-steps, hold-phase latching), clock-zone search and sensitivity, geometry, single-cell offsets, permittivity, Monte Carlo displacement and every deletion pattern of the five structures and of the retimed diagonal gate and inverter; every defect point also in the three other update orders; bistable and coherence-vector clock-zone searches.
+# Submit from this directory:  ~/QCASim/hpc/frida/submit-campaign.sh 04-clock-zones.tsv
 # name                                         design                                         configuration                                        options
 p3z_line_zones-search                          designs/refined/line.qcd                       sweeps/refined/zones-search_line.json                -n 1 -c 32 -t 02:00:00
 p3z_line_zones-shift                           designs/refined/line.qcd                       sweeps/refined/zones-shift_line.json                 -n 1 -c 32 -t 02:00:00

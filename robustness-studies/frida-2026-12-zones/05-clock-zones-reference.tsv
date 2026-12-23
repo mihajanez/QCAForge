@@ -1,5 +1,5 @@
-# Paper 3: the paper's reference protocol (20 samples, one step, no latching) rerun with QCASim 1.6.
-# Submit from this directory:  ~/QCASim/hpc/frida/submit-campaign.sh 05-paper3-reference.tsv
+# Clock-zone study: reference protocol (20 samples, one step, no latching) rerun with QCASim 1.6.
+# Submit from this directory:  ~/QCASim/hpc/frida/submit-campaign.sh 05-clock-zones-reference.tsv
 # name                                         design                                         configuration                                        options
 p3ref_line_e1                                  designs/ref/line.qcd                           sweeps/ref/e1_line.json                              -c 32 -t 02:00:00
 p3ref_line_e2                                  designs/ref/line.qcd                           sweeps/ref/e2_line.json                              -n 1 -c 32 -t 02:00:00

@@ -6,8 +6,8 @@ five quaternary structures in `src/` (copies of `../frida-2026-12/designs/p3`).
 
 | Table | Content | Sweeps |
 |---|---|---|
-| `04-paper3-zones.tsv` | refined protocol: 20 samples x 8 sub-steps, hold-phase latching (`hold_latch_energy` 0); five structures and four retimed layouts | 73 |
-| `05-paper3-reference.tsv` | the reference protocol (20 samples, one step, no latching), rerun with 1.6 | 29 |
+| `04-clock-zones.tsv` | refined protocol: 20 samples x 8 sub-steps, hold-phase latching (`hold_latch_energy` 0); five structures and four retimed layouts | 73 |
+| `05-clock-zones-reference.tsv` | the reference protocol (20 samples, one step, no latching), rerun with 1.6 | 29 |
 
 Layouts (`designs/refined/`):
 
@@ -60,9 +60,13 @@ export QCASIM_RUNS=$W/qcasim-runs
 export QCASIM_BIN=$W/qcasim-1.6.0/bin/qca-sim-x86_64
 $QCASIM_BIN --version        # qca-sim 1.6.0
 cd $W/frida-2026-12-zones
-~/QCASim/hpc/frida/submit-campaign.sh 05-paper3-reference.tsv
-~/QCASim/hpc/frida/submit-campaign.sh 04-paper3-zones.tsv
+~/QCASim/hpc/frida/submit-campaign.sh 05-clock-zones-reference.tsv
+~/QCASim/hpc/frida/submit-campaign.sh 04-clock-zones.tsv
 ```
 
 The results go to `$QCASIM_RUNS/<campaign>-<date>/`; copy them to
 `robustness-studies/results/frida-2026-12-zones/`.
+
+The results are in `04-clock-zones-20261221-151559` and `05-clock-zones-reference-20261221-151539`. The logs and
+tables inside them show the paths at the time of the run, where the folders were named `04-paper3-zones-20261221-151559`
+and `05-paper3-reference-20261221-151539`.

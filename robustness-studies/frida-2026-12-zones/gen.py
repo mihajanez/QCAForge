@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Writes the FRIDA campaign frida-2026-12-zones (Paper 3: clock-zone
+"""Writes the FRIDA campaign frida-2026-12-zones (clock-zone
 assignment and defect sensitivity; QCASim 1.6.0 or later).
 
 Run from this directory:  python3 gen.py  (reads src/, writes designs/,
@@ -211,13 +211,13 @@ for name in ('majority-diagonal', 'inverter'):
         '-n 2 -c 32 -t 02:00:00')
 
 HEAD = {
-    '04': 'Paper 3: refined protocol (20 samples x 8 sub-steps, hold-phase latching), clock-zone search and sensitivity, '
+    '04': 'Clock-zone study: refined protocol (20 samples x 8 sub-steps, hold-phase latching), clock-zone search and sensitivity, '
           'geometry, single-cell offsets, permittivity, Monte Carlo displacement and every deletion pattern of the five '
           'structures and of the retimed diagonal gate and inverter; every defect point also in the three other update '
           'orders; bistable and coherence-vector clock-zone searches.',
-    '05': "Paper 3: the paper's reference protocol (20 samples, one step, no latching) rerun with QCASim 1.6.",
+    '05': "Clock-zone study: reference protocol (20 samples, one step, no latching) rerun with QCASim 1.6.",
 }
-FILES = {'04': '04-paper3-zones.tsv', '05': '05-paper3-reference.tsv'}
+FILES = {'04': '04-clock-zones.tsv', '05': '05-clock-zones-reference.tsv'}
 for tab, lines in rows.items():
     with open(os.path.join(HERE, FILES[tab]), 'w') as f:
         f.write(f'# {HEAD[tab]}\n# Submit from this directory:  ~/QCASim/hpc/frida/submit-campaign.sh {FILES[tab]}\n')
