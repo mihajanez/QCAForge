@@ -1,4 +1,4 @@
-# FRIDA campaign 2026-12-zones: clock-zone assignment and defect sensitivity (Paper 3)
+# FRIDA campaign 2026-12-zones: clock-zone assignment and defect sensitivity
 
 Needs QCASim 1.6.0 or later (`zones.*` and `defects.mask` parameters).
 `python3 gen.py` writes `designs/`, `sweeps/` and the two tables from the
@@ -7,7 +7,7 @@ five quaternary structures in `src/` (copies of `../frida-2026-12/designs/p3`).
 | Table | Content | Sweeps |
 |---|---|---|
 | `04-paper3-zones.tsv` | refined protocol: 20 samples x 8 sub-steps, hold-phase latching (`hold_latch_energy` 0); five structures and four retimed layouts | 73 |
-| `05-paper3-reference.tsv` | the paper's reference protocol (20 samples, one step, no latching), rerun with 1.6 | 29 |
+| `05-paper3-reference.tsv` | the reference protocol (20 samples, one step, no latching), rerun with 1.6 | 29 |
 
 Layouts (`designs/refined/`):
 

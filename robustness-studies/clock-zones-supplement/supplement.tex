@@ -1,0 +1,384 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}\usepackage[margin=2.3cm]{geometry}\usepackage{stix}\usepackage{booktabs,titlesec,amsmath,array,float,microtype}
+\usepackage[hyphens]{xurl}\usepackage[labelfont=bf,font=small,justification=justified,singlelinecheck=false]{caption}
+\usepackage{fancyhdr,lastpage}\usepackage[hidelinks,pdftitle={Supplementary Material},pdfauthor={M. Janez, M. Krajnc, M. Mraz, I. Lebar Bajec}]{hyperref}
+\newcommand{\st}[1]{\mathsf{#1}}\renewcommand{\thetable}{S\arabic{table}}\renewcommand{\thesection}{S\arabic{section}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}\setlength{\headheight}{14pt}\raggedbottom
+\titlespacing*{\section}{0pt}{12pt}{3pt}
+\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{.3pt}
+\fancyhead[L]{\small Supplementary Material}\fancyhead[R]{\small Clock zones and defect sensitivity of eight-dot QCA}\fancyfoot[C]{\small\thepage\ of \pageref{LastPage}}
+\begin{document}
+\thispagestyle{plain}
+{\LARGE\bfseries Supplementary Material\par}\vspace{6pt}
+{\large\bfseries Clock-zone assignment and defect sensitivity of binary, ternary and quaternary logic in eight-dot quantum-dot cellular automata\par}\vspace{6pt}
+Miha Jane\v{z}, Miha Krajnc, Miha Mraz, Iztok Lebar Bajec\\
+{\small University of Ljubljana, Faculty of Computer and Information Science, Ve\v{c}na pot 113, 1000 Ljubljana, Slovenia}
+
+\section{Overview and notation}
+This document gives the detailed results behind the summary statements of the article.
+\begin{center}\small\begin{tabular}{@{}lll@{}}\toprule
+Section & Content & Supports\\ \midrule
+\ref{s:pilot} & Ten-seed displacement pilot & Section 5.4\\
+\ref{s:audit} & Convergence audit of the refined sweeps & Section 5.4\\
+\ref{s:cascade} & Two-gate circuit & Section 4.2, Table 3\\
+\ref{s:nominal} & Checks at nominal geometry & Sections 5.1--5.3 and 5.5\\
+\ref{s:exact} & Exact ground states & Section 5.5, Table 12\\
+\ref{s:data} & Location of the data and scripts & Data availability\\ \bottomrule\end{tabular}\end{center}
+The terms are those of the article.
+\begin{itemize}\setlength{\itemsep}{0pt}\setlength{\parskip}{2pt}\setlength{\topsep}{2pt}
+\item $\st{A}$, $\st{B}$, $\st{C}$ and $\st{D}$ are the four cell states. B, T and Q are the binary, ternary and quaternary tests. Majority inputs are listed in the order $(Y,X,Z)$.
+\item $(N,k)$ gives the clock samples per period and the steps per sample. The \emph{reference protocol} uses $(20,1)$ without hold latching and the stored update order. The \emph{refined protocol} uses $(20,8)$ with hold latching and all four update schemes: stored, reverse, shuffled and simultaneous.
+\item A \emph{convergence flag} marks a run in which at least one sample or step reached the iteration limit.
+\item $\sigma$ is the standard deviation of the displacement in each coordinate, $d$ the cell pitch and $r$ the dot placement radius. The nominal geometry is $d=60$\,nm and $r=14$\,nm.
+\end{itemize}
+Table~\ref{t:layouts} lists the layouts. A layout is named by the clock zones of its cells, one digit per cell. The cells are ordered as follows, with coordinates in units of $d$.
+\begin{itemize}\setlength{\itemsep}{0pt}\setlength{\parskip}{2pt}\setlength{\topsep}{2pt}
+\item Wires: from the input to the output.
+\item Orthogonal gate: three input arms, centre, output.
+\item Diagonal gate: input arms $(-1,-1)$, $(-1,1)$, $(1,-1)$, centre $(0,0)$, output arm $(1,1)$, output cell $(2,2)$.
+\item Inverter: wire end $(-2,0)$, branch entrances $(-2,1)$, $(-2,-1)$, branch cells $(-1,-1)$, $(-1,1)$, $(0,-1)$, $(0,1)$, junction $(1,0)$, output cell $(2,0)$.
+\end{itemize}
+\begin{table}[H]\centering\caption{Layouts and clock-zone assignments. The last column gives the number of cells moved from their original zone.}\label{t:layouts}\vspace{3pt}\small\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lllc@{}}\toprule
+Component & Clock zones & Assignment & Moved\\ \midrule
+Wire & 0000 & original & --\\
+Clocked wire & 1234 & original & --\\
+Orthogonal gate & 00012 & original & --\\
+\addlinespace[3pt]
+Diagonal gate & 000111 & original & --\\
+ & 000112 & output cell delayed & 1\\
+ & 000122 & output arm delayed & 2\\
+ & 000123 & output arm delayed, output cell delayed twice & 2\\
+\addlinespace[3pt]
+Inverter & 011111111 & original & --\\
+ & 000111111 & branch entrances advanced & 2\\
+ & 000111122 & entrances advanced, junction and output delayed & 4\\
+ & 011222222 & all cells after the entrances delayed & 6\\
+ & 011222223 & as above, output cell delayed twice & 6\\
+\bottomrule\end{tabular}\end{table}
+\section{Ten-seed displacement pilot}\label{s:pilot}
+Table~\ref{t:pilot} compares two cases on the same ten displaced layouts (seeds 0--9) in stored update order: the original assignment in the reference protocol, and the retimed assignment (000111122 for the inverter, 000122 for the diagonal gate) in the refined protocol. \emph{Lost} and \emph{Gained} count the changes from pass to fail and from fail to pass among the 60 combinations of seed and $\sigma$.
+\begin{table}[H]\centering\caption{Passing layouts out of ten in the pilot.}\label{t:pilot}\vspace{3pt}\small\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}llrrrrrrrr@{}}\toprule
+Test & Case & \multicolumn{6}{c}{$\sigma$ (nm)} & Lost & Gained\\ \cmidrule(lr){3-8} & & 0.5 & 1 & 1.5 & 2 & 2.5 & 3 & &\\ \midrule
+\multicolumn{10}{@{}l}{\emph{Inverter}}\\
+\quad B & original & 10 & 10 & 10 & 9 & 6 & 4 &  & \\
+ & retimed & 10 & 7 & 4 & 3 & 1 & 1 & 23 & 0\\
+\quad T & original & 10 & 10 & 10 & 9 & 6 & 4 &  & \\
+ & retimed & 10 & 7 & 4 & 3 & 1 & 1 & 23 & 0\\
+\quad Q & original & 10 & 10 & 10 & 9 & 6 & 4 &  & \\
+ & retimed & 10 & 7 & 4 & 3 & 1 & 1 & 23 & 0\\
+\addlinespace[3pt]\multicolumn{10}{@{}l}{\emph{Diagonal gate}}\\
+\quad B & original & 10 & 10 & 9 & 8 & 7 & 6 &  & \\
+ & retimed & 10 & 10 & 9 & 8 & 7 & 7 & 0 & 1\\
+\quad T & original & 10 & 10 & 9 & 8 & 7 & 6 &  & \\
+ & retimed & 10 & 10 & 9 & 8 & 7 & 6 & 0 & 0\\
+\quad Q & original & 10 & 10 & 9 & 8 & 6 & 3 &  & \\
+ & retimed & 10 & 10 & 9 & 8 & 6 & 3 & 0 & 0\\
+\bottomrule\end{tabular}\end{table}
+\section{Convergence audit of the refined sweeps}\label{s:audit}
+Table~\ref{t:audit} counts the convergence flags in all component sweeps of the refined protocol. \emph{Flag, stored} refers to the stored order and \emph{Flag, other} to at least one of the other three schemes. \emph{Both} is their overlap, so that $39+586-36=589$ points have a flag. A point passes if its complete quaternary table is correct in all four schemes. Table~\ref{t:flagged} lists the geometries that pass with a flag.
+\begin{table}[H]\centering\caption{Evaluated points, convergence flags and passes in the refined sweeps.}\label{t:audit}\vspace{3pt}\footnotesize\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}llrrrrrr@{}}\toprule
+Layout & Sweep & Points & \multicolumn{3}{c}{Flag} & \multicolumn{2}{c}{Passes}\\ \cmidrule(lr){4-6}\cmidrule(l){7-8} & & & Stored & Other & Both & All & With flag\\ \midrule
+Wire & geometry & 175 & 0 & 0 & 0 & 115 & 0\\
+ & single cell & 52 & 0 & 0 & 0 & 14 & 0\\
+ & permittivity & 13 & 0 & 0 & 0 & 13 & 0\\
+ & displacement & 600 & 0 & 4 & 0 & 193 & 1\\
+\addlinespace[1.2pt]
+Clocked wire & geometry & 175 & 0 & 1 & 0 & 159 & 0\\
+ & permittivity & 13 & 0 & 1 & 0 & 13 & 1\\
+ & displacement & 600 & 0 & 9 & 0 & 532 & 9\\
+ & deletion & 8 & 0 & 1 & 0 & 1 & 0\\
+\addlinespace[1.2pt]
+Orthogonal gate & geometry & 175 & 2 & 24 & 2 & 124 & 4\\
+ & single cell & 50 & 0 & 4 & 0 & 11 & 0\\
+ & permittivity & 13 & 1 & 5 & 1 & 13 & 5\\
+ & displacement & 600 & 7 & 120 & 6 & 165 & 26\\
+ & deletion & 32 & 0 & 0 & 0 & 2 & 0\\
+\addlinespace[3pt]\multicolumn{8}{@{}l}{\emph{Diagonal gate}}\\
+\quad 000111 & geometry & 189 & 5 & 62 & 3 & 0 & 0\\
+ & single cell & 52 & 0 & 23 & 0 & 0 & 0\\
+ & permittivity & 13 & 0 & 0 & 0 & 0 & 0\\
+ & displacement & 600 & 1 & 33 & 1 & 0 & 0\\
+ & deletion & 32 & 0 & 2 & 0 & 0 & 0\\
+\addlinespace[1.2pt]
+\quad 000112 & geometry & 189 & 2 & 9 & 2 & 10 & 0\\
+ & single cell & 52 & 0 & 27 & 0 & 1 & 0\\
+ & permittivity & 13 & 0 & 0 & 0 & 13 & 0\\
+ & displacement & 600 & 0 & 0 & 0 & 45 & 0\\
+ & deletion & 32 & 0 & 0 & 0 & 2 & 0\\
+\addlinespace[1.2pt]
+\quad 000122 & geometry & 189 & 3 & 23 & 3 & 163 & 4\\
+ & single cell & 52 & 0 & 0 & 0 & 14 & 0\\
+ & permittivity & 13 & 1 & 1 & 1 & 13 & 1\\
+ & displacement & 600 & 0 & 2 & 0 & 419 & 0\\
+ & deletion & 32 & 0 & 0 & 0 & 2 & 0\\
+\addlinespace[3pt]\multicolumn{8}{@{}l}{\emph{Inverter}}\\
+\quad 011111111 & geometry & 175 & 0 & 6 & 0 & 41 & 0\\
+ & single cell & 52 & 0 & 7 & 0 & 19 & 0\\
+ & permittivity & 13 & 0 & 2 & 0 & 0 & 0\\
+ & displacement & 600 & 3 & 49 & 3 & 0 & 0\\
+ & deletion & 256 & 0 & 8 & 0 & 5 & 0\\
+\addlinespace[1.2pt]
+\quad 000111111 & geometry & 175 & 2 & 18 & 2 & 106 & 6\\
+ & single cell & 52 & 0 & 5 & 0 & 33 & 1\\
+ & permittivity & 13 & 0 & 0 & 0 & 13 & 0\\
+ & displacement & 600 & 2 & 60 & 2 & 165 & 14\\
+ & deletion & 256 & 0 & 10 & 0 & 6 & 0\\
+\addlinespace[1.2pt]
+\quad 000111122 & geometry & 175 & 4 & 13 & 4 & 114 & 4\\
+ & single cell & 52 & 0 & 0 & 0 & 37 & 0\\
+ & permittivity & 13 & 0 & 0 & 0 & 13 & 0\\
+ & displacement & 600 & 6 & 45 & 6 & 251 & 13\\
+ & deletion & 256 & 0 & 12 & 0 & 15 & 0\\
+\midrule
+Total &  & 8452 & 39 & 586 & 36 & 2855 & 89\\
+\bottomrule\end{tabular}\end{table}
+\begin{table}[H]\centering\caption{Geometries that pass in all four schemes with at least one convergence flag. The last four columns give the number of unconverged samples.}\label{t:flagged}\vspace{3pt}\small\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lrrrrrr@{}}\toprule
+Layout & $d$ (nm) & $r$ (nm) & Stored & Reverse & Shuffled & Simultaneous\\ \midrule
+Orthogonal gate & 105 & 22 & 0 & 0 & 0 & 8\\
+ & 100 & 24 & 0 & 1 & 1 & 3\\
+ & 125 & 28 & 0 & 0 & 0 & 1\\
+ & 150 & 30 & 0 & 0 & 0 & 2\\
+\addlinespace[3pt]\multicolumn{7}{@{}l}{\emph{Diagonal gate}}\\
+\quad 000122 & 70 & 14 & 0 & 0 & 0 & 8\\
+ & 50 & 18 & 0 & 0 & 0 & 2\\
+ & 75 & 26 & 0 & 0 & 0 & 1\\
+ & 95 & 26 & 0 & 0 & 0 & 1\\
+\addlinespace[3pt]\multicolumn{7}{@{}l}{\emph{Inverter}}\\
+\quad 000111111 & 100 & 14 & 0 & 0 & 0 & 2\\
+ & 75 & 16 & 0 & 2 & 1 & 2\\
+ & 85 & 16 & 0 & 2 & 1 & 2\\
+ & 125 & 20 & 0 & 0 & 0 & 2\\
+ & 140 & 24 & 0 & 0 & 0 & 2\\
+ & 125 & 28 & 0 & 0 & 0 & 2\\
+\addlinespace[1.2pt]
+\quad 000111122 & 65 & 16 & 0 & 0 & 0 & 4\\
+ & 75 & 18 & 0 & 2 & 2 & 4\\
+ & 105 & 22 & 0 & 0 & 0 & 1\\
+ & 100 & 24 & 0 & 0 & 0 & 2\\
+\bottomrule\end{tabular}\end{table}
+\section{Two-gate circuit}\label{s:cascade}
+Two orthogonal gates lie on a horizontal axis at the nominal pitch, their centres $h$ links apart. The first gate receives $Y$ from the left and the constants $\st{A}$ and $\st{B}$ from above and below. A straight route takes its output to the second gate, which receives $X$ from above and $Z$ from below. Every input is two links from the centre of its gate. The clock zones are:
+\begin{center}\small\begin{tabular}{@{}lc@{}}\toprule Cells & Zone\\ \midrule Input arms of the first gate & 0\\ Centre of the first gate & 1\\ First two cells of the route & 2\\ Other cells of the route, vertical arms of the second gate & 3\\ Centre of the second gate & 0\\ Two output cells & 1\\ \bottomrule\end{tabular}\end{center}
+Each of the 27 triples of $\{\st{A},\st{B},\st{C}\}$ is applied for two periods, and the second period is compared with the ternary median. Table~\ref{t:cascade} lists every wrong row as inputs $\to$ physical output. For $h=5$ in stored order these are the four rows predicted from the odd number of links.
+\begin{table}[H]\centering\caption{Correct ternary outputs of the two-gate circuit out of 27, and all wrong rows. All samples converged.}\label{t:cascade}\vspace{3pt}\small\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}clcr>{\raggedright\arraybackslash}p{9.9cm}@{}}\toprule
+$h$ & Protocol & Order & Correct & Wrong rows $(Y,X,Z)\to$ output\\ \midrule
+4 & reference & stored & 21 & $\st{AAC}\!\to\!\st{C}$, $\st{ABA}\!\to\!\st{D}$, $\st{ACA}\!\to\!\st{C}$, $\st{BBA}\!\to\!\st{D}$, $\st{BBC}\!\to\!\st{C}$, $\st{BCB}\!\to\!\st{C}$\\
+ &  & reverse & 21 & $\st{AAC}\!\to\!\st{C}$, $\st{ABA}\!\to\!\st{D}$, $\st{ACA}\!\to\!\st{C}$, $\st{BBA}\!\to\!\st{D}$, $\st{BBC}\!\to\!\st{C}$, $\st{BCB}\!\to\!\st{C}$\\
+\addlinespace[3pt]
+5 & reference & stored & 23 & $\st{CAC}\!\to\!\st{A}$, $\st{CBC}\!\to\!\st{B}$, $\st{CCA}\!\to\!\st{A}$, $\st{CCB}\!\to\!\st{B}$\\
+ &  & reverse & 19 & $\st{AAC}\!\to\!\st{C}$, $\st{ACA}\!\to\!\st{C}$, $\st{BBC}\!\to\!\st{C}$, $\st{BCB}\!\to\!\st{C}$, $\st{CAC}\!\to\!\st{A}$, $\st{CBC}\!\to\!\st{B}$, $\st{CCA}\!\to\!\st{A}$, $\st{CCB}\!\to\!\st{B}$\\
+\addlinespace[3pt]
+6 & reference & stored & 27 & none\\
+ &  & reverse & 21 & $\st{AAC}\!\to\!\st{C}$, $\st{ABA}\!\to\!\st{D}$, $\st{ACA}\!\to\!\st{C}$, $\st{BBA}\!\to\!\st{D}$, $\st{BBC}\!\to\!\st{C}$, $\st{BCB}\!\to\!\st{C}$\\
+\addlinespace[3pt]
+6 & latched, $(20,4)$ & stored & 27 & none\\
+ &  & reverse & 27 & none\\
+\bottomrule\end{tabular}\end{table}
+\section{Checks at nominal geometry}\label{s:nominal}
+\paragraph{Input sequence and numerical settings.} Table~\ref{t:nominal} tests the five original layouts with different orders of the input vectors. In the ascending sequence of a gate either $Y$ or $Z$ changes fastest. The descending sequence starts with $\st{DDD}$. The scores of a layout do not depend on the sequence. The inverter inverts $\st{C}$ and $\st{D}$ correctly in every run. Its two errors are $\st{A}\to\st{A}$ and $\st{B}\to\st{B}$ with one step per sample, and $\st{A}\to\st{C}$ and $\st{B}\to\st{C}$ with four.
+\begin{table}[H]\centering\caption{Correct quaternary rows of the original layouts. Numbers in parentheses give unconverged samples. A dash marks a combination that was not run.}\label{t:nominal}\vspace{3pt}\small\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lllcrrrr@{}}\toprule
+Layout & Input sequence & $(N,k)$ & Latched & Rows & Stored & Reverse & Simult.\\ \midrule
+Wire & ascending & $(20,1)$ & no & 4 & 4 & 4 & 4 (12)\\
+ & descending & $(20,1)$ & no & 4 & 4 & 4 & 4\\
+ & ascending & $(20,4)$ & yes & 4 & 4 & 4 & --\\
+\addlinespace[3pt]
+Clocked wire & ascending & $(20,1)$ & no & 4 & 4 & 4 & 4\\
+ & descending & $(20,1)$ & no & 4 & 4 & 4 & 4 (1)\\
+ & ascending & $(20,4)$ & yes & 4 & 4 & 4 & --\\
+\addlinespace[3pt]
+Orthogonal gate & ascending, $Y$ fastest & $(20,1)$ & no & 64 & 64 & 64 & 64 (9)\\
+ & ascending, $Z$ fastest & $(20,1)$ & no & 64 & 64 & 64 & 64 (9)\\
+ & descending & $(20,1)$ & no & 64 & 64 & 64 & 64 (1)\\
+ & ascending, $Y$ fastest & $(20,4)$ & yes & 64 & 64 & 64 & --\\
+\addlinespace[3pt]
+Diagonal gate & ascending, $Y$ fastest & $(20,1)$ & no & 64 & 64 & 31 (1) & 38 (22)\\
+ & ascending, $Z$ fastest & $(20,1)$ & no & 64 & 64 & 31 (1) & 38 (22)\\
+ & descending & $(20,1)$ & no & 64 & 64 & 31 (1) & 38 (20)\\
+ & ascending, $Y$ fastest & $(20,4)$ & yes & 64 & 64 & 42 & --\\
+\addlinespace[3pt]
+Inverter & ascending & $(20,1)$ & no & 4 & 4 & 2 & 2\\
+ & descending & $(20,1)$ & no & 4 & 4 & 2 & 2\\
+ & ascending & $(20,4)$ & yes & 4 & 2 & 2 & --\\
+ & ascending & $(20,4)$ & no & 4 & 2 & -- & --\\
+ & ascending & $(20,1)$ & yes & 4 & 4 & -- & --\\
+\bottomrule\end{tabular}\end{table}
+\paragraph{Clock-zone assignments at a second time resolution.} Table~\ref{t:n80} repeats six assignments of the diagonal gate at $(80,1)$ with hold latching. Two additional clock periods after the last input vector make its response available also for outputs in zone~3. All assignments except 000112 give the complete table in every scheme.
+\begin{table}[H]\centering\caption{Correct rows out of 64 for the diagonal gate at $(80,1)$. Numbers in parentheses give unconverged samples.}\label{t:n80}\vspace{3pt}\small\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Clock zones & Stored & Reverse & Shuffled & Simultaneous\\ \midrule
+000112 & 64 & 56 & 60 & 64 (1)\\
+000122 & 64 & 64 & 64 & 64 (4)\\
+000123 & 64 & 64 & 64 & 64\\
+001123 & 64 & 64 & 64 & 64\\
+010123 & 64 & 64 & 64 & 64\\
+111233 & 64 & 64 & 64 & 64 (4)\\
+\bottomrule\end{tabular}\end{table}
+\paragraph{Mixing weight and iteration limit.} The simultaneous scheme leaves some samples unconverged with its default mixing weight of 0.5. Table~\ref{t:mixing} shows runs with other settings, all with hold latching. A weight of 0.1 and a limit of 5000 iterations remove every flag. The truth tables do not change.
+\begin{table}[H]\centering\caption{Simultaneous scheme with different mixing weights and iteration limits. The unconverged column counts recorded samples; a number after the plus sign counts intermediate steps between samples.}\label{t:mixing}\vspace{3pt}\small\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}llrrrrr@{}}\toprule
+Layout & $(N,k)$ & Weight & Limit & Unconverged & Most iterations & Correct\\ \midrule
+\multicolumn{7}{@{}l}{\emph{Diagonal gate}}\\
+\quad 000111 & $(160,1)$ & 0.1 & 5000 & 0 & 486 & 52/64\\
+\quad 000122 & $(160,1)$ & 0.1 & 5000 & 0 & 273 & 64/64\\
+\addlinespace[3pt]\multicolumn{7}{@{}l}{\emph{Inverter}}\\
+\quad 011222222 & $(20,8)$ & 0.5 & 1000 & 1 & 1000 & 4/4\\
+\quad 011222222 & $(20,8)$ & 0.1 & 1000 & 0 + 6 & 1000 & 4/4\\
+\quad 011222222 & $(20,8)$ & 0.1 & 5000 & 0 & 1414 & 4/4\\
+\quad 011222222 & $(80,1)$ & 0.5 & 1000 & 1 & 1000 & 4/4\\
+\quad 011222222 & $(80,1)$ & 0.1 & 1000 & 3 & 1000 & 4/4\\
+\quad 011222222 & $(80,1)$ & 0.1 & 5000 & 0 & 2011 & 4/4\\
+\bottomrule\end{tabular}\end{table}
+\section{Exact ground states}\label{s:exact}
+Section~3.5 of the article defines the calculation. It minimizes the charge energy of all cells of a clock zone jointly over the four states of each cell, for specified states of the surrounding cells. The cells of the preceding zone hold their states. Cells released earlier are \emph{neutral} in the main calculation. In a second calculation they \emph{keep} their states. The margin is the energy above the ground state of the lowest configuration in which at least one cell of the group has a different state. This change need not alter the logical output.
+\paragraph{Nominal geometry.} Table~\ref{t:exactnom} shows that the treatment of released cells changes some margins but no truth table. For the diagonal gate we repeated the second calculation with all 64 two-electron configurations per cell instead of the four states. The correct rows and the margins are the same.
+\begin{table}[H]\centering\caption{Correct quaternary rows and smallest margins at nominal geometry.}\label{t:exactnom}\vspace{3pt}\small\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+Layout & Rows & \multicolumn{2}{c}{Released cells neutral} & \multicolumn{2}{c}{Released cells keep state}\\ \cmidrule(lr){3-4}\cmidrule(l){5-6} & & Correct & Margin ($\mu$eV) & Correct & Margin ($\mu$eV)\\ \midrule
+Wire & 4 & 4 & 10.25 & 4 & 10.25\\
+Clocked wire & 4 & 4 & 56.04 & 4 & 56.04\\
+Orthogonal gate & 64 & 64 & 25.37 & 64 & 3.69\\
+\addlinespace[3pt]\multicolumn{6}{@{}l}{\emph{Diagonal gate}}\\
+\quad 000111 & 64 & 60 & 0.04 & 60 & 0.04\\
+\quad 000112 & 64 & 64 & 0.75 & 64 & 0.75\\
+\quad 000122 & 64 & 64 & 5.88 & 64 & 2.83\\
+\quad 000123 & 64 & 64 & 5.88 & 64 & 5.45\\
+\addlinespace[3pt]\multicolumn{6}{@{}l}{\emph{Inverter}}\\
+\quad 011111111 & 4 & 2 & 5.98 & 2 & 5.98\\
+\quad 000111111 & 4 & 2 & 7.18 & 2 & 7.18\\
+\quad 000111122 & 4 & 2 & 7.18 & 2 & 7.18\\
+\quad 011222222 & 4 & 4 & 11.44 & 4 & 11.10\\
+\quad 011222223 & 4 & 4 & 22.97 & 4 & 23.30\\
+\bottomrule\end{tabular}\end{table}
+\paragraph{Clock-zone assignments of the inverter.} ICHA and the exact calculation agree on 60 passing assignments out of 192. Table~\ref{t:assign} lists the 23 on which they differ. In all 17 assignments that pass only in ICHA, the first three digits are equal, so the wire end and both branch entrances switch together. Each gives two correct rows of four in the exact calculation, with a margin of 7.18\,$\mu$eV.
+\begin{table}[H]\centering\caption{Inverter assignments with different verdicts. The numbers in parentheses are exact margins in $\mu$eV.}\label{t:assign}\vspace{3pt}\small\setlength{\tabcolsep}{9pt}
+\begin{tabular}{@{}lllll@{}}\toprule
+\multicolumn{5}{@{}l}{Pass in ICHA under all four schemes, fail in the exact calculation (17)}\\ \midrule
+000111111 & 000111112 & 000111122 & 000111123 & 000111222\\
+000111223 & 000112122 & 000112123 & 000112222 & 000112223\\
+000112233 & 111222222 & 111222223 & 111222233 & 111222333\\
+111223233 & 111223333 &  &  & \\
+\midrule \multicolumn{5}{@{}l}{Pass in the exact calculation, fail in ICHA (6)}\\ \midrule
+001111112 (5.39) & 010111112 (5.39) & 011111112 (1.16) & 112222223 (5.39) & 121222223 (5.39)\\
+122222223 (1.16) &  &  &  & \\
+\bottomrule\end{tabular}\end{table}
+\paragraph{Displaced layouts.} Table~\ref{t:exactmc} compares the methods on the same 100 displaced layouts per level (seeds 0--99). An ICHA pass requires a correct table in all four schemes. \emph{Agreement} counts the layouts with the same verdict in ICHA and in the exact calculation with neutral released cells. Assignments 000123 and 011222223 were not tested in ICHA, and 011222222 at three levels only.
+\begin{table}[H]\centering\caption{Passing layouts out of 100 under Gaussian displacement.}\label{t:exactmc}\vspace{3pt}\footnotesize\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}llrrrrrrr@{}}\toprule
+Layout & Method & \multicolumn{6}{c}{$\sigma$ (nm)} & Agreement\\ \cmidrule(lr){3-8} & & 0.5 & 1 & 1.5 & 2 & 2.5 & 3 &\\ \midrule
+Wire & exact, neutral & 100 & 69 & 41 & 25 & 13 & 10 & \\
+ & exact, keep state & 100 & 69 & 41 & 25 & 13 & 10 & \\
+ & ICHA & 79 & 43 & 30 & 19 & 14 & 8 & 433/600\\
+\addlinespace[1.2pt]
+Clocked wire & exact, neutral & 100 & 100 & 100 & 95 & 76 & 66 & \\
+ & exact, keep state & 100 & 100 & 100 & 96 & 78 & 66 & \\
+ & ICHA & 100 & 100 & 100 & 91 & 75 & 66 & 595/600\\
+\addlinespace[1.2pt]
+Orthogonal gate & exact, neutral & 95 & 44 & 16 & 5 & 3 & 1 & \\
+ & exact, keep state & 52 & 17 & 3 & 0 & 0 & 0 & \\
+ & ICHA & 96 & 43 & 16 & 6 & 3 & 1 & 589/600\\
+\addlinespace[3pt]\multicolumn{9}{@{}l}{\emph{Diagonal gate}}\\
+\quad 000111 & exact, neutral & 0 & 0 & 0 & 0 & 0 & 0 & \\
+ & exact, keep state & 0 & 0 & 0 & 0 & 0 & 0 & \\
+ & ICHA & 0 & 0 & 0 & 0 & 0 & 0 & 600/600\\
+\addlinespace[1.2pt]
+\quad 000112 & exact, neutral & 32 & 11 & 5 & 1 & 0 & 0 & \\
+ & exact, keep state & 32 & 11 & 5 & 1 & 0 & 0 & \\
+ & ICHA & 34 & 9 & 1 & 1 & 0 & 0 & 574/600\\
+\addlinespace[1.2pt]
+\quad 000122 & exact, neutral & 100 & 100 & 83 & 69 & 45 & 25 & \\
+ & exact, keep state & 100 & 98 & 77 & 54 & 30 & 15 & \\
+ & ICHA & 100 & 100 & 83 & 66 & 45 & 25 & 597/600\\
+\addlinespace[1.2pt]
+\quad 000123 & exact, neutral & 100 & 100 & 83 & 69 & 45 & 26 & \\
+ & exact, keep state & 100 & 100 & 83 & 68 & 43 & 21 & \\
+\addlinespace[3pt]\multicolumn{9}{@{}l}{\emph{Inverter}}\\
+\quad 011111111 & exact, neutral & 0 & 0 & 0 & 0 & 0 & 0 & \\
+ & exact, keep state & 0 & 0 & 0 & 0 & 0 & 0 & \\
+ & ICHA & 0 & 0 & 0 & 0 & 0 & 0 & 600/600\\
+\addlinespace[1.2pt]
+\quad 000111111 & exact, neutral & 0 & 0 & 0 & 0 & 0 & 0 & \\
+ & exact, keep state & 0 & 0 & 0 & 0 & 0 & 0 & \\
+ & ICHA & 89 & 45 & 20 & 6 & 3 & 2 & 435/600\\
+\addlinespace[1.2pt]
+\quad 000111122 & exact, neutral & 0 & 0 & 0 & 0 & 1 & 0 & \\
+ & exact, keep state & 0 & 0 & 0 & 0 & 1 & 0 & \\
+ & ICHA & 100 & 81 & 41 & 17 & 8 & 4 & 350/600\\
+\addlinespace[1.2pt]
+\quad 011222222 & exact, neutral & 100 & 97 & 78 & 58 & 36 & 18 & \\
+ & exact, keep state & 100 & 93 & 55 & 30 & 16 & 11 & \\
+ & ICHA & -- & 74 & -- & 34 & -- & 11 & 242/300\\
+\addlinespace[1.2pt]
+\quad 011222223 & exact, neutral & 100 & 100 & 99 & 98 & 81 & 58 & \\
+ & exact, keep state & 100 & 100 & 98 & 90 & 66 & 47 & \\
+\bottomrule\end{tabular}\end{table}
+\paragraph{Geometry grid.} Table~\ref{t:exactgeo} covers all tested geometries without overlapping dots. It also counts the exact passes with a margin of at least 1 and 5\,$\mu$eV. The original diagonal gate and the gate with a delayed output cell have no pass with a margin of 1\,$\mu$eV. A dash marks a layout without an ICHA geometry sweep.
+\begin{table}[H]\centering\caption{Passing geometries in the exact calculation and in ICHA. The last column counts the ICHA passes that fail the exact calculation.}\label{t:exactgeo}\vspace{3pt}\small\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lrrrrrrr@{}}\toprule
+Layout & Points & \multicolumn{4}{c}{Exact calculation} & \multicolumn{2}{c}{ICHA}\\ \cmidrule(lr){3-6}\cmidrule(l){7-8} & & Pass & $\ge1\,\mu$eV & $\ge5\,\mu$eV & Largest ($\mu$eV) & Pass & ICHA only\\ \midrule
+Wire & 175 & 118 & 108 & 49 & 11.58 & 115 & 0\\
+Clocked wire & 175 & 167 & 164 & 135 & 140.46 & 159 & 0\\
+Orthogonal gate & 175 & 128 & 119 & 74 & 25.37 & 124 & 0\\
+\addlinespace[3pt]\multicolumn{8}{@{}l}{\emph{Diagonal gate}}\\
+\quad 000111 & 189 & 81 & 0 & 0 & 0.22 & 0 & 0\\
+\quad 000112 & 189 & 117 & 0 & 0 & 0.95 & 10 & 0\\
+\quad 000122 & 189 & 168 & 116 & 50 & 19.91 & 163 & 0\\
+\quad 000123 & 189 & 168 & 116 & 50 & 19.91 & -- & --\\
+\addlinespace[3pt]\multicolumn{8}{@{}l}{\emph{Inverter}}\\
+\quad 011111111 & 175 & 85 & 50 & 0 & 2.47 & 41 & 0\\
+\quad 000111111 & 175 & 87 & 32 & 0 & 1.85 & 106 & 31\\
+\quad 000111122 & 175 & 87 & 32 & 0 & 1.85 & 114 & 36\\
+\quad 011222222 & 175 & 145 & 119 & 53 & 14.47 & -- & --\\
+\quad 011222223 & 175 & 154 & 136 & 89 & 62.04 & -- & --\\
+\bottomrule\end{tabular}\end{table}
+\paragraph{Finite tunnelling.} Table~\ref{t:tunnel} follows the exact ground state of three coupled cells as the tunnelling energy $t$ decreases. The basis contains the states that are symmetric under exchange of the two electrons of a cell. The first group consists of the centre and the two output-arm cells of the original diagonal gate for the input $\st{BCA}$, where the correct output is $\st{C}$. With decreasing $t$ the three cells approach $\st{A}$, $\st{B}$ and $\st{A}$, so the output is wrong. The input $\st{BAD}$ gives the mirror image with $\st{C}$ and $\st{D}$ exchanged. The second group consists of the wire end and both branch entrances of the inverter for input $\st{A}$. All three cells first follow the input and then change to $\st{C}$, $\st{D}$, $\st{D}$. As $t$ approaches zero, the gaps approach the zero-tunnelling margins of 1.20 and 7.18\,$\mu$eV.
+\begin{table}[H]\centering\caption{Gap to the first excited state and polarization of each cell. The states are $\st{A}$: $P_1=-1$, $\st{B}$: $P_1=+1$, $\st{C}$: $P_2=+1$ and $\st{D}$: $P_2=-1$.}\label{t:tunnel}\vspace{3pt}\footnotesize\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lrrrrrrr@{}}\toprule
+$t$ (meV) & Gap ($\mu$eV) & \multicolumn{2}{c}{Cell 1} & \multicolumn{2}{c}{Cell 2} & \multicolumn{2}{c}{Cell 3}\\ \cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(l){7-8} & & $P_1$ & $P_2$ & $P_1$ & $P_2$ & $P_1$ & $P_2$\\ \midrule
+\multicolumn{8}{@{}l}{\emph{Diagonal gate 000111, inputs $\st{BCA}$: centre, output-arm cell, output cell}}\\
+\quad 1.0 & 1009.9 & 0.00 & 0.01 & 0.00 & 0.00 & 0.00 & 0.00\\
+\quad 0.5 & 475.7 & 0.00 & 0.02 & 0.00 & 0.00 & 0.00 & 0.00\\
+\quad 0.2 & 164.0 & $-$0.01 & 0.06 & 0.01 & $-$0.01 & 0.00 & 0.00\\
+\quad 0.1 & 63.1 & $-$0.02 & 0.14 & 0.04 & $-$0.01 & $-$0.01 & 0.00\\
+\quad 0.07 & 34.1 & $-$0.04 & 0.23 & 0.08 & 0.01 & $-$0.03 & 0.01\\
+\quad 0.06 & 25.1 & $-$0.06 & 0.29 & 0.11 & 0.03 & $-$0.04 & 0.01\\
+\quad 0.05 & 16.7 & $-$0.10 & 0.37 & 0.18 & 0.08 & $-$0.09 & 0.04\\
+\quad 0.04 & 9.6 & $-$0.18 & 0.47 & 0.32 & 0.16 & $-$0.20 & 0.10\\
+\quad 0.03 & 4.5 & $-$0.38 & 0.50 & 0.61 & 0.22 & $-$0.50 & 0.18\\
+\quad 0.02 & 1.8 & $-$0.75 & 0.22 & 0.93 & 0.05 & $-$0.89 & 0.05\\
+\quad 0.01 & 1.2 & $-$0.98 & 0.02 & 1.00 & 0.00 & $-$0.99 & 0.00\\
+\addlinespace[3pt]\multicolumn{8}{@{}l}{\emph{Inverter with one-zone junction, input $\st{A}$: wire end, branch entrances}}\\
+\quad 1.0 & 980.6 & $-$0.04 & 0.01 & 0.01 & 0.00 & 0.01 & 0.00\\
+\quad 0.5 & 443.3 & $-$0.09 & 0.01 & 0.01 & 0.00 & 0.01 & $-$0.01\\
+\quad 0.2 & 132.0 & $-$0.26 & 0.04 & $-$0.02 & $-$0.01 & $-$0.01 & $-$0.04\\
+\quad 0.1 & 38.7 & $-$0.50 & 0.12 & $-$0.21 & $-$0.10 & $-$0.19 & $-$0.15\\
+\quad 0.07 & 16.1 & $-$0.59 & 0.25 & $-$0.39 & $-$0.27 & $-$0.35 & $-$0.31\\
+\quad 0.06 & 9.4 & $-$0.55 & 0.37 & $-$0.40 & $-$0.39 & $-$0.37 & $-$0.42\\
+\quad 0.05 & 4.9 & $-$0.30 & 0.66 & $-$0.23 & $-$0.66 & $-$0.21 & $-$0.68\\
+\quad 0.04 & 4.8 & $-$0.04 & 0.94 & $-$0.02 & $-$0.93 & $-$0.01 & $-$0.94\\
+\quad 0.03 & 6.2 & $-$0.01 & 0.98 & 0.00 & $-$0.98 & 0.00 & $-$0.98\\
+\quad 0.02 & 6.9 & 0.00 & 0.99 & 0.00 & $-$0.99 & 0.00 & $-$0.99\\
+\quad 0.01 & 7.1 & 0.00 & 1.00 & 0.00 & $-$1.00 & 0.00 & $-$1.00\\
+\bottomrule\end{tabular}\end{table}
+\clearpage
+\section{Location of the data and scripts}\label{s:data}
+All data are in the folder \path{robustness-studies} of the QCAForge repository (\url{https://github.com/mihajanez/QCAForge}). The folder names are those of version 1.5.4, archived on Zenodo (\href{https://doi.org/10.5281/zenodo.24394041}{10.5281/zenodo.24394041}). Table~\ref{t:data} lists the subfolders. Their README files describe the file formats and give the commands to repeat the runs.
+\begin{table}[H]\centering\caption{Subfolders, their content and the version of QCASim that produced the results.}\label{t:data}\vspace{3pt}\small\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{6.6cm}>{\raggedright\arraybackslash}p{7.4cm}l@{}}\toprule
+Subfolder & Content & QCASim\\ \midrule
+\path{results/frida-2026-12-zones/05-*} & Sweeps in the reference protocol (Figs.~2--4 of the article) & 1.6.0\\
+\path{results/frida-2026-12-zones/04-*} & Sweeps in the refined protocol; searches at $(20,8)$ and $(80,1)$ and in the bistable and coherence-vector models & 1.6.0\\
+\path{frida-2026-12-zones} & Designs and sweep definitions of these two campaigns & --\\
+\path{results/frida-1.4.0} & Earlier ternary sweeps in eight update orders; fine geometry grid & 1.4.0\\
+\path{clock-zones} & Searches with an additional readout period; time resolution; other models & 1.5.0, 1.6.0\\
+\path{clock-zones-controls} & Two-gate circuit and checks at nominal geometry (Tables~\ref{t:cascade}--\ref{t:mixing}), with the design and truth table of every run & 1.6.0\\
+\path{clock-zones-exact} & Exact calculations (Tables~\ref{t:exactnom}--\ref{t:tunnel}); all 39 and 192 assignments with the verdicts of all models & --\\
+\path{clock-zones-inverter} & ICHA sweeps of inverter assignment 011222222 & 1.6.0\\
+\path{clock-zones-supplement} & Scripts for the figures of the article and for this document & --\\
+\bottomrule\end{tabular}\end{table}
+\end{document}

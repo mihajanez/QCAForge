@@ -34,10 +34,10 @@ diameter 10 nm, dot placement radius 14 nm).
 | `scaling/` | `make_designs.sh` writes large tiled designs (up to 46,400 cells) for timing single simulations with 1 to 64 threads (`hpc/frida/qcasim-threads.sbatch` of QCASim) |
 | `qcadesigner/` | operating regions of four QCADesigner-E example circuits (bistable and coherence vector model) over cell pitch and hold-phase tunnelling energy or temperature; see its README |
 | `memory-cell-models/` | the memorizing cell with the ICHA model in three cell update orders and with the coherence vector model; see its README |
-| `frida-2026-12-zones/`, `results/frida-2026-12-zones/`, `paper3-clockzones/` | clock-zone assignments and defect sensitivity of five components: designs, FRIDA campaigns and local checks; see their READMEs |
-| `paper3-exact/` | exact zero-tunnelling ground states of the cells that switch together, compared with the ICHA verdicts of this study |
-| `paper3-controls/`, `paper3-inverter/` | controls and an additional inverter assignment, computed with QCASim 1.6.0 |
-| `paper3-supplement/` | scripts for the figures and supplementary tables |
+| `frida-2026-12-zones/`, `results/frida-2026-12-zones/`, `clock-zones/` | clock-zone assignments and defect sensitivity of five components: designs, FRIDA campaigns and local checks; see their READMEs |
+| `clock-zones-exact/` | exact zero-tunnelling ground states of the cells that switch together, compared with the ICHA verdicts of this study |
+| `clock-zones-controls/`, `clock-zones-inverter/` | controls and an additional inverter assignment, computed with QCASim 1.6.0 |
+| `clock-zones-supplement/` | scripts for the figures and supplementary tables |
 
 ## Studies
 
