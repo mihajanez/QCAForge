@@ -1,5 +1,5 @@
-# Paper 3 (Microelectronics Reliability): five quaternary structures, campaign of the paper rerun with latching and 4 sub-steps, 100 random layouts per level.
-# Submit from this directory:  ~/QCASim/hpc/frida/submit-campaign.sh 02-paper3.tsv
+# Quaternary components: five structures with latching and 4 sub-steps, 100 random layouts per level.
+# Submit from this directory:  ~/QCASim/hpc/frida/submit-campaign.sh 02-quaternary-components.tsv
 # name                                       design                                         configuration                                    options
 p3_line_e1                                   designs/p3/line.qcd                            sweeps/p3/e1_line.json                           -c 32 -t 04:00:00
 p3_line_e2                                   designs/p3/line.qcd                            sweeps/p3/e2_line.json                           -n 1 -c 32 -t 04:00:00

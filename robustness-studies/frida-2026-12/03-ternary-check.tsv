@@ -1,5 +1,5 @@
-# Paper 1 (Array) check: ternary building blocks, memorizing cell and T flip-flop with latching and sub-steps.
-# Submit from this directory:  ~/QCASim/hpc/frida/submit-campaign.sh 03-paper1-check.tsv
+# Ternary check: ternary building blocks, memorizing cell and T flip-flop with latching and sub-steps.
+# Submit from this directory:  ~/QCASim/hpc/frida/submit-campaign.sh 03-ternary-check.tsv
 # name                                       design                                         configuration                                    options
 p1_line_e1                                   designs/p1/line.qcd                            sweeps/p1/e1_line.json                           -c 32 -t 04:00:00
 p1_line_conv-substeps                        designs/p1/line.qcd                            sweeps/conv/p1_line_substeps.json                -n 1 -c 20 -t 04:00:00

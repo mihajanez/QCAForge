@@ -18,8 +18,8 @@ random cell update order; both are only used by the convergence sweeps.
 |---|---|---|---|---|
 | `00-smoke.tsv` | three short sweeps on `dev`; checks that the binary knows the new settings | 3 | 56 | 0.2 |
 | `01-off-axis-circuits.tsv` | 8-cell latch, counter, mirrored counter | 36 | 12,885 | 29 |
-| `02-paper3.tsv` | five quaternary structures, campaign of Paper 3 with 100 random layouts per level | 49 | 11,318 | 30 |
-| `03-paper1-check.tsv` | ternary building blocks, memorizing cell, T flip-flop with reset (Paper 1) | 43 | 2,074 | 15 |
+| `02-quaternary-components.tsv` | five quaternary structures, 100 random layouts per level | 49 | 11,318 | 30 |
+| `03-ternary-check.tsv` | ternary building blocks, memorizing cell, T flip-flop with reset | 43 | 2,074 | 15 |
 
 \* measured on a 2-vCPU cloud VM; FRIDA's `amd` node is about 1.4 times faster.
 No task should run longer than about one hour.
@@ -36,12 +36,12 @@ Off-axis sequential circuits (`sweeps/p2/`), for `latch8`, `counter8` (Q at (78,
 
 All sweeps of these circuits score against the nominal design (`reference`).
 
-Paper 3 (`sweeps/p3/`): the sweeps e1 (geometry), e2 (one cell), e3
+Quaternary components (`sweeps/p3/`): the sweeps e1 (geometry), e2 (one cell), e3
 (permittivity), mc (displacement 0:0.25:3 nm, 100 layouts) and miss (missing
 cells, 100 layouts) of the paper. They are scored afterwards in the binary,
 ternary and quaternary modalities from the stored truth tables.
 
-Paper 1 (`sweeps/p1/`): e1 geometry sweeps of the five ternary structures, the
+Ternary check (`sweeps/p1/`): e1 geometry sweeps of the five ternary structures, the
 memorizing cell (e5 grid and a fine grid 50:2.5:80 × 10:1:20 nm) and the
 13 × 7 geometry grid of the T flip-flop with reset.
 
@@ -83,3 +83,9 @@ correct points per logic modality and the smallest margins); `run.json` of
 a sweep opens in QCAForge (Robustness → Open results), and
 `scripts/publication.py` of QCASim turns the run files into figures and a
 LaTeX table.
+
+## Results
+
+`../results/frida-2026-12/` holds one folder per table. The logs and tables inside show the paths at the time of the
+run, where the folders were named `01-paper2-20261218-073748`, `02-paper3-20261218-073810` and
+`03-paper1-check-20261218-073858`.

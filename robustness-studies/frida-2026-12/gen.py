@@ -2,7 +2,7 @@
 """Writes the FRIDA campaign frida-2026-12 (designs, sweeps, campaign tables)."""
 import json, os, shutil, sys
 
-W = '/home/claude/work/'  # sources: p2/rob8 (off-axis circuits), p3 (Paper 3), QCAForge/robustness-studies (Paper 1)
+W = '/home/claude/work/'  # sources: p2/rob8 (off-axis circuits), p3 (quaternary components), QCAForge/robustness-studies (ternary check)
 OUT = sys.argv[1] if len(sys.argv) > 1 else W + 'frida-2026-12'
 STUD = W + 'QCAForge/robustness-studies/'
 shutil.rmtree(OUT, ignore_errors=True)
@@ -108,7 +108,7 @@ for tag in P2:
     row('p2', f'p2_{tag}_permittivity-clock', d, 'sweeps/p2/permittivity-clock.json', '-n 1 -c 32 -t 04:00:00')
     conv_rows('p2', f'p2_{tag}', d, '-n 1 -c 20 -t 04:00:00', '-n 1 -c 20 -t 08:00:00', 'p2')
 
-# ---------------- Paper 3: five quaternary structures ----------------
+# ---------------- Quaternary components: five quaternary structures ----------------
 P3 = ['line', 'line-clocked', 'inverter', 'majority', 'majority-diagonal']
 for s in P3:
     variants(W + f'p3/q_{s}.qcd', f'designs/p3/{s}.qcd')
@@ -134,7 +134,7 @@ for s in P3:
         row('p3', f'p3_{s}_{e}', d, f'sweeps/p3/{e}_{s}.json', opts)
     conv_rows('p3', f'p3_{s}', d, '-n 1 -c 20 -t 04:00:00', '-n 1 -c 20 -t 08:00:00')
 
-# ---------------- Paper 1 check: ternary structures, memorizing cell, T flip-flop ----------------
+# ---------------- Ternary check: ternary structures, memorizing cell, T flip-flop ----------------
 P1 = ['line', 'line-clocked', 'inverter', 'majority', 'majority-diagonal', 'memory-cell', 'ternary-flipflop-reset']
 for s in P1:
     variants(STUD + f'designs/{s}.qcd', f'designs/p1/{s}.qcd')
@@ -172,10 +172,10 @@ row('smoke', 'smoke_p1_memory-cell_conv-substeps', 'designs/p1/memory-cell.qcd',
 HEAD = {
     'smoke': 'Smoke test on the dev partition: checks that qca-sim knows hold_latch_energy and time_substeps.',
     'p2': 'Off-axis sequential circuits: 8-cell latch, counter and mirrored counter, ICHA with hold-phase latching and 4 sub-steps.',
-    'p3': 'Paper 3 (Microelectronics Reliability): five quaternary structures, campaign of the paper rerun with latching and 4 sub-steps, 100 random layouts per level.',
-    'p1': 'Paper 1 (Array) check: ternary building blocks, memorizing cell and T flip-flop with latching and sub-steps.',
+    'p3': 'Quaternary components: five structures with latching and 4 sub-steps, 100 random layouts per level.',
+    'p1': 'Ternary check: ternary building blocks, memorizing cell and T flip-flop with latching and sub-steps.',
 }
-FILES = {'smoke': '00-smoke.tsv', 'p2': '01-off-axis-circuits.tsv', 'p3': '02-paper3.tsv', 'p1': '03-paper1-check.tsv'}
+FILES = {'smoke': '00-smoke.tsv', 'p2': '01-off-axis-circuits.tsv', 'p3': '02-quaternary-components.tsv', 'p1': '03-ternary-check.tsv'}
 for tab, fn in FILES.items():
     with open(f'{OUT}/{fn}', 'w') as f:
         f.write(f'# {HEAD[tab]}\n# Submit from this directory:  ~/QCASim/hpc/frida/submit-campaign.sh {fn}\n')
