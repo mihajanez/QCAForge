@@ -20,7 +20,7 @@ def score(circ, table):
 def load(path):
     return json.load(open(path))
 if __name__=='__main__':
-    for path in sorted(glob.glob((sys.argv[1] if len(sys.argv)>1 else '../results/frida-2026-12')+'/01-paper2-*/p2_*/run.json')):
+    for path in sorted(glob.glob((sys.argv[1] if len(sys.argv)>1 else '../results/frida-2026-12')+'/01-off-axis-circuits-*/p2_*/run.json')):
         name=path.split('/')[-2]; circ=name.split('_')[1]
         r=load(path); pts=[p for p in r['points'] if p.get('truth_table')]
         acc=[score(circ,p['truth_table']['rows']) for p in pts]

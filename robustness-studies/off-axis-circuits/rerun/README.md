@@ -1,4 +1,4 @@
-# Paper 2: reruns with QCASim 1.5.0
+# Off-axis sequential circuits: reruns with QCASim 1.5.0
 
 The wire, temperature and full-circuit placement tests and the cross-model
 table, recomputed with the released `qca-sim` 1.5.0 (no build changes). The

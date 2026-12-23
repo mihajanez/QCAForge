@@ -17,7 +17,7 @@ random cell update order; both are only used by the convergence sweeps.
 | Table | Content | Sweeps | Points | Core-h* |
 |---|---|---|---|---|
 | `00-smoke.tsv` | three short sweeps on `dev`; checks that the binary knows the new settings | 3 | 56 | 0.2 |
-| `01-paper2.tsv` | 8-cell latch, counter, mirrored counter (Paper 2) | 36 | 12,885 | 29 |
+| `01-off-axis-circuits.tsv` | 8-cell latch, counter, mirrored counter | 36 | 12,885 | 29 |
 | `02-paper3.tsv` | five quaternary structures, campaign of Paper 3 with 100 random layouts per level | 49 | 11,318 | 30 |
 | `03-paper1-check.tsv` | ternary building blocks, memorizing cell, T flip-flop with reset (Paper 1) | 43 | 2,074 | 15 |
 
@@ -26,7 +26,7 @@ No task should run longer than about one hour.
 
 ## Sweeps
 
-Paper 2 (`sweeps/p2/`), for `latch8`, `counter8` (Q at (78, 58) nm, F at (5, 60) nm) and `counter8m` (mirrored):
+Off-axis sequential circuits (`sweeps/p2/`), for `latch8`, `counter8` (Q at (78, 58) nm, F at (5, 60) nm) and `counter8m` (mirrored):
 
 * `geometry`: cell pitch 50:2.5:80 nm × dot radius 10:1:20 nm;
 * `place-Q`, `place-F`, `place-N`: displacement of one cell, x and y −12:1.5:12 nm;
@@ -34,7 +34,7 @@ Paper 2 (`sweeps/p2/`), for `latch8`, `counter8` (Q at (78, 58) nm, F at (5, 60)
 * `mc-missing`: each cell missing with probability 0, 0.02, 0.05, 0.1, 0.2, 100 layouts per level;
 * `permittivity-clock`: relative permittivity 9:0.5:15 × maximum clock tunnelling energy 1, 1.5, 2, 3, 4 meV.
 
-All Paper 2 sweeps score against the nominal design (`reference`).
+All sweeps of these circuits score against the nominal design (`reference`).
 
 Paper 3 (`sweeps/p3/`): the sweeps e1 (geometry), e2 (one cell), e3
 (permittivity), mc (displacement 0:0.25:3 nm, 100 layouts) and miss (missing

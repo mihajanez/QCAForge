@@ -2,7 +2,7 @@
 """Writes the FRIDA campaign frida-2026-12 (designs, sweeps, campaign tables)."""
 import json, os, shutil, sys
 
-W = '/home/claude/work/'  # sources: p2/rob8 (Paper 2), p3 (Paper 3), QCAForge/robustness-studies (Paper 1)
+W = '/home/claude/work/'  # sources: p2/rob8 (off-axis circuits), p3 (Paper 3), QCAForge/robustness-studies (Paper 1)
 OUT = sys.argv[1] if len(sys.argv) > 1 else W + 'frida-2026-12'
 STUD = W + 'QCAForge/robustness-studies/'
 shutil.rmtree(OUT, ignore_errors=True)
@@ -84,7 +84,7 @@ def variants(src, dst, **kw):
     design(src, dst.replace('.qcd', '_random.qcd'), order=2, **kw)
 
 
-# ---------------- Paper 2: 8-cell latch and counters ----------------
+# ---------------- Off-axis sequential circuits: 8-cell latch and counters ----------------
 P2 = {'latch8': ('latch8.qcd', {(60, 0): 'N', (0, 60): 'F'}),
       'counter8': ('counterB.qcd', {(60, 0): 'N', (5, 60): 'F'}),
       'counter8m': ('counterBm.qcd', {(60, 0): 'N', (5, -60): 'F'})}
@@ -171,11 +171,11 @@ row('smoke', 'smoke_p1_memory-cell_conv-substeps', 'designs/p1/memory-cell.qcd',
 
 HEAD = {
     'smoke': 'Smoke test on the dev partition: checks that qca-sim knows hold_latch_energy and time_substeps.',
-    'p2': 'Paper 2 (Results in Engineering): 8-cell latch, counter and mirrored counter, ICHA with hold-phase latching and 4 sub-steps.',
+    'p2': 'Off-axis sequential circuits: 8-cell latch, counter and mirrored counter, ICHA with hold-phase latching and 4 sub-steps.',
     'p3': 'Paper 3 (Microelectronics Reliability): five quaternary structures, campaign of the paper rerun with latching and 4 sub-steps, 100 random layouts per level.',
     'p1': 'Paper 1 (Array) check: ternary building blocks, memorizing cell and T flip-flop with latching and sub-steps.',
 }
-FILES = {'smoke': '00-smoke.tsv', 'p2': '01-paper2.tsv', 'p3': '02-paper3.tsv', 'p1': '03-paper1-check.tsv'}
+FILES = {'smoke': '00-smoke.tsv', 'p2': '01-off-axis-circuits.tsv', 'p3': '02-paper3.tsv', 'p1': '03-paper1-check.tsv'}
 for tab, fn in FILES.items():
     with open(f'{OUT}/{fn}', 'w') as f:
         f.write(f'# {HEAD[tab]}\n# Submit from this directory:  ~/QCASim/hpc/frida/submit-campaign.sh {fn}\n')

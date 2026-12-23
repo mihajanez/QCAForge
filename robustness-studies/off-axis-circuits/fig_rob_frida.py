@@ -1,7 +1,7 @@
 import json, glob, math, collections
 import os, sys
 R=(sys.argv[1] if len(sys.argv)>1 else '../results/frida-2026-12').rstrip('/')+'/'
-def run(c,k): return json.load(open(glob.glob(R+f'01-paper2-*/p2_{c}_{k}/run.json')[0]))
+def run(c,k): return json.load(open(glob.glob(R+f'01-off-axis-circuits-*/p2_{c}_{k}/run.json')[0]))
 def grid(c,k):
     d=run(c,k); G={}
     for p in d['points']:

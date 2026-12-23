@@ -1,7 +1,7 @@
 """Writes Figure_6.tex (robustness) from the run files of the FRIDA campaign: python3 make_fig6.py <results/frida-2026-12>"""
 import json,glob,sys,collections
 R=sys.argv[1].rstrip('/')
-run=lambda c,k: json.load(open(glob.glob(f'{R}/01-paper2-*/p2_{c}_{k}/run.json')[0]))
+run=lambda c,k: json.load(open(glob.glob(f'{R}/01-off-axis-circuits-*/p2_{c}_{k}/run.json')[0]))
 code=lambda p: 'x' if p.get('invalid') else ('1' if p['accuracy']>=.9999 else '9' if p['accuracy']>=.9 else '7' if p['accuracy']>=.7 else '5' if p['accuracy']>=.5 else '2')
 def rows(c,k,ylim=None):
     P={(p['x'],p['y']):code(p) for p in run(c,k)['points']}; xs=sorted({a for a,b in P}); ys=sorted({b for a,b in P if ylim is None or b>=ylim})

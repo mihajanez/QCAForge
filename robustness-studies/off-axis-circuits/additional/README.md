@@ -1,4 +1,4 @@
-# Paper 2: additional verification (QCASim 1.5.0)
+# Off-axis sequential circuits: additional verification (QCASim 1.5.0)
 
 Set `QCASIM_BIN` to `qca-sim` 1.5.0 (or put it on PATH). The scripts use
 `../rerun/lib.py` and write their designs and `.qcs` files to the current folder.

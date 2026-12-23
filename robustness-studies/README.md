@@ -34,6 +34,7 @@ diameter 10 nm, dot placement radius 14 nm).
 | `scaling/` | `make_designs.sh` writes large tiled designs (up to 46,400 cells) for timing single simulations with 1 to 64 threads (`hpc/frida/qcasim-threads.sbatch` of QCASim) |
 | `qcadesigner/` | operating regions of four QCADesigner-E example circuits (bistable and coherence vector model) over cell pitch and hold-phase tunnelling energy or temperature; see its README |
 | `memory-cell-models/` | the memorizing cell with the ICHA model in three cell update orders and with the coherence vector model; see its README |
+| `off-axis-circuits/`, `frida-2026-12/`, `results/frida-2026-12/` | quaternary latch and modulo-4 counters with off-axis coupling: verification, robustness campaign and figure sources; see their READMEs |
 | `frida-2026-12-zones/`, `results/frida-2026-12-zones/`, `clock-zones/` | clock-zone assignments and defect sensitivity of five components: designs, FRIDA campaigns and local checks; see their READMEs |
 | `clock-zones-exact/` | exact zero-tunnelling ground states of the cells that switch together, compared with the ICHA verdicts of this study |
 | `clock-zones-controls/`, `clock-zones-inverter/` | controls and an additional inverter assignment, computed with QCASim 1.6.0 |

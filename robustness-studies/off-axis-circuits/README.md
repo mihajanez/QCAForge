@@ -1,4 +1,4 @@
-# Paper 2: verification with QCASim 1.5.0
+# Off-axis sequential circuits: verification with QCASim 1.5.0
 
 Computed with QCASim 1.5.0 (commit 12fdb64); every simulation uses the ICHA
 settings of the designs (hold-phase latching, four sub-steps, 20 samples).
@@ -35,9 +35,12 @@ settings of the designs (hold-phase latching, four sub-steps, 20 samples).
 
 ## FRIDA campaign (robustness-studies/results/frida-2026-12)
 
-* `fsm_score.py [results dir]` rescores every Paper 2 sweep against the
+The runs are in `01-off-axis-circuits-20261218-073748`. The logs and tables inside it show the path at the
+time of the run, where the folder was named `01-paper2-20261218-073748`.
+
+* `fsm_score.py [results dir]` rescores every sweep of these circuits against the
   intended 24-cycle sequence (the convergence sweeps on the `_nolatch` and
   `_random` designs were scored by the campaign against their own nominal
   design, which is not the intended sequence).
 * `fig_rob_frida.py [results dir]` writes `fig_rob.tex` (Fig. "Robustness"
-  of the paper) from the run files.
+  in the article) from the run files.

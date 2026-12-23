@@ -1,5 +1,5 @@
-# Paper 2 (Results in Engineering): 8-cell latch, counter and mirrored counter, ICHA with hold-phase latching and 4 sub-steps.
-# Submit from this directory:  ~/QCASim/hpc/frida/submit-campaign.sh 01-paper2.tsv
+# Off-axis sequential circuits: 8-cell latch, counter and mirrored counter, ICHA with hold-phase latching and 4 sub-steps.
+# Submit from this directory:  ~/QCASim/hpc/frida/submit-campaign.sh 01-off-axis-circuits.tsv
 # name                                       design                                         configuration                                    options
 p2_latch8_geometry                           designs/p2/latch8.qcd                          sweeps/p2/geometry.json                          -c 32 -t 04:00:00
 p2_latch8_place-Q                            designs/p2/latch8.qcd                          sweeps/p2/place-Q.json                           -c 32 -t 04:00:00
